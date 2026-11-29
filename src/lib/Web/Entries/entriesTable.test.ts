@@ -27,9 +27,9 @@ import {
  *   real entry in ascending order while claiming they are the oldest.
  * - "no owner" is the column an administrator actually scans for, because an
  *   entry nobody owns is one nobody can edit.
- * - last-modified spans two stores: the graph node's updatedAt and the
- *   Postgres contact rows. The larger of the two is the answer; neither alone
- *   is.
+ * - last-modified spans the graph and Postgres, and is computed by the admin
+ *   endpoint, live. The cached list's updatedAt, up to a day late, is not
+ *   combined with it.
  */
 
 const entry = (over: Partial<AdminEntry> = {}): AdminEntry => ({
@@ -38,8 +38,7 @@ const entry = (over: Partial<AdminEntry> = {}): AdminEntry => ({
 	name: 'Jean Dupont',
 	active: true,
 	createdAt: 1_700_000_000_000,
-	updatedAt: 1_700_000_000_000,
-	contactUpdatedAt: null,
+	lastModified: 1_700_000_000_000,
 	deactivation_reason: null,
 	deactivation_datetime: null,
 	access: 'anonymous',
@@ -108,8 +107,8 @@ describe('sortEntries', () => {
 	});
 
 	it('sorts by last modification', () => {
-		const stale = entry({ uid: 'stale', updatedAt: 1_000 });
-		const fresh = entry({ uid: 'fresh', updatedAt: 5_000 });
+		const stale = entry({ uid: 'stale', lastModified: 1_000 });
+		const fresh = entry({ uid: 'fresh', lastModified: 5_000 });
 
 		const sorted = sortEntries([stale, fresh], 'lastModified', 'desc');
 
@@ -127,24 +126,14 @@ describe('sortEntries', () => {
 });
 
 describe('lastModifiedOf', () => {
-	it('takes the graph timestamp when there is no contact data', () => {
-		expect(lastModifiedOf(entry({ updatedAt: 5_000, contactUpdatedAt: null }))).toBe(5_000);
+	it('is the date the admin endpoint computed, with nothing combined in the browser', () => {
+		// The endpoint reads the graph and Postgres live; the cached list's own
+		// updatedAt, up to a day late, no longer takes part.
+		expect(lastModifiedOf(entry({ lastModified: 5_000 }))).toBe(5_000);
 	});
 
-	it('takes the contact timestamp when it is the later of the two', () => {
-		// Editing a phone number writes a Postgres row and leaves the graph
-		// node alone, so the node's own updatedAt says nothing about it.
-		expect(lastModifiedOf(entry({ updatedAt: 1_000, contactUpdatedAt: 9_000 }))).toBe(9_000);
-	});
-
-	it('takes the graph timestamp when it is the later of the two', () => {
-		// And the reverse: changing the access level touches the node and no
-		// Postgres row at all.
-		expect(lastModifiedOf(entry({ updatedAt: 9_000, contactUpdatedAt: 1_000 }))).toBe(9_000);
-	});
-
-	it('is null when neither side has ever been stamped', () => {
-		expect(lastModifiedOf(entry({ updatedAt: null, contactUpdatedAt: null }))).toBeNull();
+	it('is null when nothing ever stamped the entry', () => {
+		expect(lastModifiedOf(entry({ lastModified: null }))).toBeNull();
 	});
 });
 
@@ -184,7 +173,6 @@ describe('mergeAdmin', () => {
 		entrySlug: 'jean-dupont-mg-69',
 		name: 'Jean Dupont',
 		active: true,
-		updatedAt: 1_000,
 		access: 'staff',
 		effector_type: { uid: 'et-1', name: 'médecin généraliste', slug: 'mg' },
 		facility: { uid: 'f-1', name: 'Cabinet du Centre', slug: 'cabinet' },
@@ -204,7 +192,7 @@ describe('mergeAdmin', () => {
 		const row = mergeAdmin(publicEntry, {
 			uid: 'uid-1',
 			createdAt: 5_000,
-			contactUpdatedAt: 9_000,
+			lastModified: 9_000,
 			deactivation_reason: 'Retraite',
 			deactivation_datetime: '2026-03-01',
 			creators: [{ uid: 'u-1', name: 'Marie' }],
@@ -212,6 +200,7 @@ describe('mergeAdmin', () => {
 		});
 
 		expect(row.createdAt).toBe(5_000);
+		expect(row.lastModified).toBe(9_000);
 		expect(row.deactivation_reason).toBe('Retraite');
 		expect(row.creators[0].name).toBe('Marie');
 	});

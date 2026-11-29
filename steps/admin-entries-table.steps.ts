@@ -3,6 +3,8 @@ import { createBdd } from 'playwright-bdd';
 import { test } from './fixtures';
 import { djangoShell } from './seed';
 import { basePathOf } from './fixtures';
+import { asStaff } from './entry-creation-flow.steps';
+import { ctx as entry } from './entry-effector-type-edit.steps';
 
 const { When, Then } = createBdd(test);
 
@@ -127,4 +129,31 @@ else:
 	expect(expected, 'the directory has no entries to show').toBeGreaterThan(0);
 
 	await expect.poll(() => page.locator('tbody tr').count(), { timeout: 8_000 }).toBe(expected);
+});
+
+When('I sort the table by {string}', async ({ page }, label: string) => {
+	// One click on a column the table is not sorted by: dates start newest first.
+	await expect(page.locator('tbody tr').first()).toBeVisible({ timeout: 8_000 });
+	await page.getByRole('columnheader', { name: new RegExp(label) }).getByRole('button').click();
+	await expect(page.getByRole('columnheader', { name: new RegExp(label) })).toHaveAttribute(
+		'aria-sort',
+		'descending'
+	);
+});
+
+Then('the first row of the table is the entry as {string}', async ({ page }, type: string) => {
+	// The two entries of the scenario share their person and their place; their occupation
+	// tells them apart.
+	await expect(page.locator('tbody tr').first()).toContainText(new RegExp(type, 'i'), {
+		timeout: 8_000
+	});
+});
+
+When('a website is added to that entry', async ({ baseURL }) => {
+	// A Postgres row: the entry's graph node is not written, which is what this is about.
+	await asStaff(new URL(baseURL!).origin, '/api/v2/websites', {
+		url: `https://example.org/e2e-${Date.now().toString(36)}`,
+		roles: ['anonymous'],
+		entry: entry.entryUid
+	});
 });

@@ -11,7 +11,7 @@ export const ssr = false;
 // this is sent to the browser.
 export const load: PageLoad = async ({ fetch }) => {
 	// /admin/entries carries only what page.data.entries lacks — the creation
-	// date, the contact timestamp, the deactivation fields and the names
+	// date, when the page last changed, the deactivation fields and the names
 	// behind the creator/owner uids. The page merges the two by uid.
 	//
 	// Uncached, unlike /entries: five people hold a role that can read it, so

@@ -77,3 +77,25 @@ Feature: The administrative entries table loads
     Given I am signed in with the role "administrator"
     When I open "/web/entries"
     Then the table lists every entry in the graph
+
+  @entry-creation-flow @entry-type-edit
+  Scenario: Editing an entry's contact details moves it to the top of the last-modified sort
+    # The column is the date the backend computes for the entry's page, across the graph
+    # and Postgres. A phone, email or website is a Postgres row, and adding one leaves the
+    # graph node alone: the table used to combine the node's date, from the cached entries
+    # list, with a contact date that a child's save never moved, so such an edit left the
+    # entry where it was.
+    #
+    # Two fresh entries, so the scenario does not depend on the site's data: the one made
+    # second is the more recently changed, until a website is added to the one made first.
+    Given a person and a facility created by a staff member of this site
+    And an entry for them as "ligne d'écoute", created by that staff member
+    And another entry for them as "médecin généraliste", created by that staff member
+    And I am signed in with the role "administrator"
+    When I open "/web/entries"
+    And I sort the table by "Modification"
+    Then the first row of the table is the entry as "médecin généraliste"
+    When a website is added to that entry
+    And I reload the page
+    And I sort the table by "Modification"
+    Then the first row of the table is the entry as "ligne d'écoute"

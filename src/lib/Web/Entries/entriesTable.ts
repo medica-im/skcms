@@ -26,8 +26,8 @@ export type AdminFields = {
 	uid: string;
 	/** Milliseconds since the epoch, like every timestamp in this project. */
 	createdAt: number | null;
-	/** The most recent edit to the Postgres contact rows: phones, emails… */
-	contactUpdatedAt: number | null;
+	/** When the entry's page last changed, graph and Postgres, read live by the endpoint. */
+	lastModified: number | null;
 	deactivation_reason: string | null;
 	deactivation_datetime: string | null;
 	creators: AdminUser[];
@@ -44,8 +44,6 @@ export type AdminEntry = AdminFields & {
 	slug: string | null;
 	name: string | null;
 	active: boolean;
-	/** The graph node's own last write: access level, tags, memberships… */
-	updatedAt: number | null;
 	access: string;
 	effector_type: { uid: string; name: string | null; slug: string | null } | null;
 	facility: { uid: string; name: string | null; slug: string | null } | null;
@@ -65,13 +63,12 @@ export function mergeAdmin(entry: any, fields: AdminFields | undefined): AdminEn
 		slug: entry.entrySlug ?? entry.slug ?? null,
 		name: entry.name ?? entry.label ?? null,
 		active: entry.active ?? true,
-		updatedAt: entry.updatedAt ?? null,
 		access: entry.access ?? 'anonymous',
 		effector_type: entry.effector_type ?? null,
 		facility: entry.facility ?? null,
 		directories: entry.directories ?? [],
 		createdAt: fields?.createdAt ?? null,
-		contactUpdatedAt: fields?.contactUpdatedAt ?? null,
+		lastModified: fields?.lastModified ?? null,
 		deactivation_reason: fields?.deactivation_reason ?? null,
 		deactivation_datetime: fields?.deactivation_datetime ?? null,
 		creators: fields?.creators ?? [],
@@ -83,21 +80,18 @@ export type SortColumn = 'name' | 'createdAt' | 'lastModified' | 'active' | 'typ
 export type { SortDirection };
 
 /**
- * When this entry was last changed, across both stores.
+ * When this entry's page was last changed, as the admin endpoint computed it.
  *
- * An entry's data is split: the graph node holds the access level, tags and
- * memberships, while phones, emails, websites and the avatar are Postgres rows
- * hanging off a Contact. Editing either leaves the other untouched, so neither
- * timestamp alone answers the question and the later of the two is the answer.
+ * An entry is spread over the graph (the node, its person, its address, its
+ * schedules) and Postgres (phones, emails, websites, the avatar), and the
+ * backend reads them all live. Nothing is combined here: the cached list's own
+ * updatedAt is up to a day late and sees neither schedules nor Postgres.
  *
- * Null when neither has ever been stamped — the column shows a dash rather
- * than inventing a date.
+ * Null when nothing ever stamped it — the column shows a dash rather than
+ * inventing a date.
  */
 export function lastModifiedOf(entry: AdminEntry): number | null {
-	const stamps = [entry.updatedAt, entry.contactUpdatedAt].filter(
-		(s): s is number => typeof s === 'number'
-	);
-	return stamps.length ? Math.max(...stamps) : null;
+	return entry.lastModified;
 }
 
 const collator = new Intl.Collator('fr', { sensitivity: 'base', numeric: true });
