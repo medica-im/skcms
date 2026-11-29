@@ -12,7 +12,7 @@
  */
 import { base } from '#lib/utils/base.ts';
 import { APP_URL } from '#lib/utils/appUrl.ts';
-import { entrySlugPageUrl } from '#lib/utils/utils.ts';
+import { entrySlugPageUrl, facilityPageUrl } from '#lib/utils/utils.ts';
 
 export interface SitemapUrl {
 	loc: string;
@@ -72,6 +72,27 @@ export async function directoryUrls(origin: string): Promise<SitemapUrl[]> {
 			lastmod: entry.lastmod ? new Date(entry.lastmod).toISOString() : undefined
 		}))
 	];
+}
+
+/** What /api/v2/sitemap/facilities answers for one facility: its uid, its slug if it has one, and the date (ms) of its page. */
+interface SitemapFacility {
+	uid: string;
+	slug: string | null;
+	lastmod: number;
+}
+
+/**
+ * The page of every facility a visitor can open: the places that have an entry the sitemap
+ * lists. Not the public facilities list, which is cached and carries no date.
+ */
+export async function facilityUrls(origin: string): Promise<SitemapUrl[]> {
+	const { body: facilities } = await fetchJson<SitemapFacility[]>(
+		`${APP_URL}/api/v2/sitemap/facilities`
+	);
+	return facilities.map((facility) => ({
+		loc: `${origin}${facilityPageUrl(facility)}`,
+		lastmod: facility.lastmod ? new Date(facility.lastmod).toISOString() : undefined
+	}));
 }
 
 const escapeXml = (s: string) =>

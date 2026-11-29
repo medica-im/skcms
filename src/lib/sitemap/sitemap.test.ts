@@ -8,7 +8,13 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 vi.mock('$app/paths', () => ({ resolve: (path: string) => `/annuaire/${path}` }));
 vi.mock('#lib/utils/appUrl.ts', () => ({ APP_URL: 'https://api.test' }));
 
-import { directoryUrls, renderSitemap, sitemapResponse, UPSTREAM_TIMEOUT_MS } from './sitemap';
+import {
+	directoryUrls,
+	facilityUrls,
+	renderSitemap,
+	sitemapResponse,
+	UPSTREAM_TIMEOUT_MS
+} from './sitemap';
 import { wordpressUrls } from './wordpress';
 
 const ORIGIN = 'https://unipa.fr';
@@ -40,6 +46,8 @@ const PUBLIC_ENTRY = { slug: 'horel-ipa-93', lastmod: 1790027456687 };
 
 interface StubOptions {
 	entries?: { status?: number; body?: unknown };
+	/** /api/v2/sitemap/facilities: each facility page a visitor can open, with its slug (or none) and date. */
+	facilities?: { status?: number; body?: unknown };
 	/** Never answer the entries request; reject only when it is aborted. */
 	hangEntries?: boolean;
 	/** Hold every response this long, to see how many are in flight at once. */
@@ -51,7 +59,7 @@ let maxInFlight = 0;
 
 function stubFetch(
 	routes: Routes,
-	{ entries = {}, hangEntries = false, delayMs = 0 }: StubOptions = {}
+	{ entries = {}, facilities = {}, hangEntries = false, delayMs = 0 }: StubOptions = {}
 ) {
 	inFlight = maxInFlight = 0;
 	vi.stubGlobal(
@@ -70,6 +78,11 @@ function stubFetch(
 					}
 					return new Response(JSON.stringify(entries.body ?? [PUBLIC_ENTRY]), {
 						status: entries.status ?? 200
+					});
+				}
+				if (url.href.startsWith(`${API}/api/v2/sitemap/facilities`)) {
+					return new Response(JSON.stringify(facilities.body ?? []), {
+						status: facilities.status ?? 200
 					});
 				}
 				const collection = url.pathname.split('/').pop();
@@ -131,6 +144,37 @@ describe('directoryUrls', () => {
 		stubFetch(wordpress, { entries: { body: [{ slug: 'no-date', lastmod: 0 }] } });
 		const [, entry] = await directoryUrls(ORIGIN);
 		expect(entry).toEqual({ loc: `${ORIGIN}/annuaire/e/no-date` });
+	});
+});
+
+describe('facilityUrls', () => {
+	it("lists each facility the endpoint answers, at its page's address under the base path", async () => {
+		stubFetch(wordpress, {
+			facilities: {
+				body: [
+					{ uid: 'f1', slug: 'cabinet-du-centre', lastmod: 1790027456687 },
+					{ uid: 'f2', slug: null, lastmod: 0 }
+				]
+			}
+		});
+		expect(await facilityUrls(ORIGIN)).toEqual([
+			{ loc: `${ORIGIN}/annuaire/sites/cabinet-du-centre`, lastmod: '2026-09-21T21:50:56.687Z' },
+			// A facility with no slug is addressed by its uid, as every link to it is.
+			{ loc: `${ORIGIN}/annuaire/sites/f2` }
+		]);
+	});
+
+	it('asks the sitemap endpoint, which is not cached, and not the public facilities list', async () => {
+		stubFetch(wordpress);
+		await facilityUrls(ORIGIN);
+		const asked = vi.mocked(fetch).mock.calls.map(([url]) => String(url));
+		expect(asked).toEqual([`${API}/api/v2/sitemap/facilities`]);
+	});
+
+	it('answers 503, not a sitemap without its facilities, when the endpoint fails', async () => {
+		stubFetch(wordpress, { facilities: { status: 502 } });
+		const response = await sitemapResponse([directoryUrls(ORIGIN), facilityUrls(ORIGIN)]);
+		expect(response.status).toBe(503);
 	});
 });
 
