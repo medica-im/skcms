@@ -17,13 +17,21 @@ import { siteSources } from '#lib/sitemap/site.ts';
 import { sitemapResponse } from '#lib/sitemap/sitemap.ts';
 import type { RequestHandler } from './$types';
 
+// Where the skvar is served from: every branch has (var)/variables.ts, and its glob key says
+// where. Under routes/(skvar) in a build, in a worktree on a test site server.
+const skvarRoot = Object.keys(import.meta.glob('$var/variables.ts'))[0]?.replace(
+	/\/\(var\)\/variables\.ts$/,
+	''
+);
+
 // Every page the site serves: its own skvar's and the shared ones. Escaped parentheses: in a
 // glob they are syntax.
 const routes = routePaths(
 	Object.keys({
 		...import.meta.glob('$skvar/**/+page.svelte'),
 		...import.meta.glob('/src/routes/\\(common\\)/**/+page.svelte')
-	})
+	}),
+	skvarRoot ? [skvarRoot] : []
 );
 
 const hasOccupationRoute =

@@ -32,13 +32,20 @@ export interface SitemapConfig {
 
 /**
  * The addresses the page files serve, from `import.meta.glob` keys: without route groups,
- * and without routes with a parameter, which answer many addresses rather than one.
+ * and without routes with a parameter, which answer many addresses rather than one. A key
+ * under one of `roots` is read relative to it; any other, relative to its `(skvar)` or
+ * `(common)` folder.
  * `[fallback]/contact` is the shared contact page a site gets when its skvar has none.
  */
-export function routePaths(files: string[]): Set<string> {
+export function routePaths(files: string[], roots: string[] = []): Set<string> {
 	const paths = new Set<string>();
 	for (const file of files) {
-		const route = file.replace(/^.*\((?:skvar|common)\)\//, '');
+		// `roots`: where a skvar is served from when that is not `routes/(skvar)`, as on a
+		// test site server, which reads its tenant's branch from a worktree.
+		const root = roots.find((r) => file.startsWith(`${r}/`));
+		const route = root
+			? file.slice(root.length + 1)
+			: file.replace(/^.*\((?:skvar|common)\)\//, '');
 		const path = route
 			.replace(/^\[fallback\]\//, '')
 			.replace(/\([^)]*\)\//g, '')

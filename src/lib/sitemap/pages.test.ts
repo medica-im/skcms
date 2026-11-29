@@ -80,6 +80,22 @@ describe('routePaths', () => {
 		).toEqual(new Set());
 	});
 
+	it("reads a skvar served from another directory, given that directory's root", () => {
+		// A test site server serves its tenant's skvar from a worktree, so the glob keys carry
+		// the worktree's path and no (skvar) segment at all.
+		const root = '/e2e-sites/lyon3/skvar';
+		expect(
+			routePaths(
+				[
+					`${root}/(programs)/prevention/+page.svelte`,
+					`${root}/+page.svelte`,
+					`${root}/annuaire/[slug]/+page.svelte`
+				],
+				[root]
+			)
+		).toEqual(new Set(['/prevention', '/']));
+	});
+
 	it('serves /contact from the shared fallback when the site has no page of its own', () => {
 		expect(routePaths(['/src/routes/(common)/[fallback]/contact/+page.svelte'])).toEqual(
 			new Set(['/contact'])
