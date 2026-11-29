@@ -1,4 +1,6 @@
 import { variables } from '#lib/utils/constants.ts';
+import { base } from '#lib/utils/base.ts';
+import type { RequestHandler } from './$types';
 
 /**
  * robots.txt, generated per site rather than shipped as a static file.
@@ -14,12 +16,15 @@ import { variables } from '#lib/utils/constants.ts';
  * on the next deploy. Reading VITE_NOINDEX — the same flag the layout's meta
  * tag uses — keeps the two in step by construction.
  */
-export function GET() {
+export const GET: RequestHandler = ({ url }) => {
 	const body = variables.NOINDEX
 		? // Dev: stay out entirely.
 			'User-agent: *\nDisallow: /\n'
-		: // Production: an empty Disallow is the explicit "crawl everything".
-			'User-agent: *\nDisallow:\n';
+		: // Production: an empty Disallow is the explicit "crawl everything", and the sitemap is
+			// named from the address the request came to, as the canonical tag is: PUBLIC_APP_URL
+			// is not the public address of a site served behind another (unipa's is
+			// production.unipa.fr).
+			`User-agent: *\nDisallow:\n\nSitemap: ${url.origin}${base()}/sitemap.xml\n`;
 
 	return new Response(body, {
 		headers: {
@@ -29,7 +34,4 @@ export function GET() {
 			'cache-control': 'public, max-age=300'
 		}
 	});
-}
-
-// Nothing here depends on the request, so it can be prerendered in a build.
-export const prerender = true;
+};

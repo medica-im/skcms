@@ -20,12 +20,13 @@
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
-/** Load the route fresh with NOINDEX forced either way. */
-async function robotsFor(noindex: boolean) {
+/** Load the route fresh with NOINDEX forced either way, served from `origin` under `basePath`. */
+async function robotsFor(noindex: boolean, origin = 'https://site.test', basePath = '') {
 	vi.resetModules();
 	vi.doMock('#lib/utils/constants.ts', () => ({ variables: { NOINDEX: noindex } }));
+	vi.doMock('#lib/utils/base.ts', () => ({ base: () => basePath }));
 	const { GET } = await import('./+server.ts');
-	const response = GET();
+	const response = await GET({ url: new URL(`${origin}${basePath}/robots.txt`) } as never);
 	return {
 		status: response.status,
 		contentType: response.headers.get('content-type'),
@@ -68,5 +69,22 @@ describe('robots.txt on a production site (VITE_NOINDEX unset)', () => {
 		expect(body).toMatch(/^User-agent:\s*\*$/m);
 		// An empty Disallow is the explicit "everything is allowed" form.
 		expect(body).toMatch(/^Disallow:\s*$/m);
+	});
+
+	it('names the sitemap, so a crawler finds the list of pages without being told', async () => {
+		const { body } = await robotsFor(false, 'https://santelyon3.fr');
+		expect(body).toMatch(/^Sitemap:\s*https:\/\/santelyon3\.fr\/sitemap\.xml$/m);
+	});
+
+	it("names the sitemap under the site's base path", async () => {
+		const { body } = await robotsFor(false, 'https://unipa.fr', '/annuaire');
+		expect(body).toMatch(/^Sitemap:\s*https:\/\/unipa\.fr\/annuaire\/sitemap\.xml$/m);
+	});
+});
+
+describe('robots.txt on a dev site: no sitemap to offer', () => {
+	it('does not name one: the site asks to be left alone', async () => {
+		const { body } = await robotsFor(true);
+		expect(body).not.toMatch(/^Sitemap:/m);
 	});
 });
