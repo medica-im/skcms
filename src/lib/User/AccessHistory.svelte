@@ -46,62 +46,54 @@
 	</h2>
 
 		{#if rows && rows.length > 0}
-			<div class="grid grid-cols-1 gap-2">
-				{#each rows as row (row.uid)}
-					<div
-						class="card variant-ghost p-4"
-						data-testid="history-row"
-						data-role={row.role}
-					>
-						<div class="grid grid-cols-1 gap-3 md:grid-cols-3">
-							<div>
-								<span class="text-sm text-surface-500">
-									{row.active ? m.ROLE_CHANGE_HISTORY_CURRENT() : m.COL_ROLE()}
-								</span>
-								<p><RoleBadge role={row.role} full /></p>
-							</div>
-							<div>
-								<span class="text-sm text-surface-500">
-									{row.active ? '' : m.ROLE_CHANGE_HISTORY_UNTIL()}
-								</span>
-								<p>
-									{row.active
-										? formatDateTime(row.createdAt)
-										: formatDateTime(row.supersededAt)}
-								</p>
-							</div>
-							<div>
-								<!-- The actor's role at the time, not their role now. -->
-								{#if row.createdByName || row.createdByRole}
-									<span class="text-sm text-surface-500">
-										{m.ROLE_CHANGE_HISTORY_BY()}
-									</span>
-									<p class="flex flex-wrap items-center gap-2">
-										{#if row.createdByName}
-											<span>{row.createdByName}</span>
-										{/if}
-										{#if row.createdByRole}
-											<!-- The role carried as an attribute as well
-												 as a badge: the badge's text is a
-												 translation, so anything reading it would
-												 be asserting on the UI language rather
-												 than on who acted. -->
-											<span data-actor-role={row.createdByRole}>
-												<RoleBadge role={row.createdByRole} />
-											</span>
-										{/if}
-									</p>
-								{/if}
-							</div>
-						</div>
-					</div>
-				{/each}
+			<div class="table-container">
+				<table class="table table-hover">
+					<thead>
+						<tr>
+							<th>{m.COL_ROLE()}</th>
+							<th>{m.ROLE_CHANGE_HISTORY_ON()}</th>
+							<th>{m.ROLE_CHANGE_HISTORY_BY()}</th>
+						</tr>
+					</thead>
+					<tbody>
+						{#each rows as row (row.uid)}
+							<tr data-testid="history-row" data-role={row.role}>
+								<td><RoleBadge role={row.role} full /></td>
+								<!-- Only when it began: a role ends when the next one is granted, at
+									 the same instant, so its end is the date on the row above. -->
+								<td class="whitespace-nowrap">{formatDateTime(row.createdAt)}</td>
+								<td>
+									<!-- The actor's role at the time, not their role now. -->
+									{#if row.createdByName || row.createdByRole}
+										<span class="flex flex-wrap items-center gap-2">
+											{#if row.createdByName}
+												<span>{row.createdByName}</span>
+											{/if}
+											{#if row.createdByRole}
+												<!-- The role carried as an attribute as well
+													 as a badge: the badge's text is a
+													 translation, so anything reading it would
+													 be asserting on the UI language rather
+													 than on who acted. -->
+												<span data-actor-role={row.createdByRole}>
+													<RoleBadge role={row.createdByRole} />
+												</span>
+											{/if}
+										</span>
+									{:else}
+										—
+									{/if}
+								</td>
+							</tr>
+						{/each}
+					</tbody>
+				</table>
 			</div>
 		{:else if rows === undefined}
 			<p class="text-warning-700-200-token" data-testid="history-error">
 				{m.ROLE_CHANGE_HISTORY_ERROR()}
 			</p>
 		{:else}
-			<p class="text-surface-500">{m.ROLE_CHANGE_HISTORY_EMPTY()}</p>
+			<p>{m.ROLE_CHANGE_HISTORY_EMPTY()}</p>
 		{/if}
 </section>

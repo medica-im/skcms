@@ -619,3 +619,55 @@ db.cypher_query("MATCH (i:Invitee {uid: $uid}) WHERE i.${SEED_TAG} = true DETACH
 print("CLEANED")
 `);
 }
+
+/**
+ * A user of this site of our own, with an address nobody shares, who signed in with the
+ * invitation `inviteeUid` (or with none). The test users are shared by every worker site, so
+ * a scenario that changes one user's record would race the others.
+ *
+ * Tagged, and removed by uid with removeUser.
+ */
+export async function seedUser(options: {
+	siteDomain: string;
+	name: string;
+	inviteeUid: string | null;
+}): Promise<{ uid: string; email: string }> {
+	const email = `e2e-user-${Date.now()}-${Math.random().toString(36).slice(2, 6)}@example.org`;
+	const out = await djangoShell(`
+import uuid
+from neomodel import db
+from facility.models import Organization
+
+org_uid = Organization.objects.get(site__domain=${JSON.stringify(options.siteDomain)}).neomodel_uid.hex
+uid = uuid.uuid4().hex
+rows, _ = db.cypher_query("""
+MATCH (e:Entry {uid: $org})
+CREATE (u:User {uid: $uid, email: $email, name: $name, ${SEED_TAG}: true})
+CREATE (a:Access {uid: $access, role: 'registered', active: true,
+                  activeKey: $uid + ':' + e.uid, ${SEED_TAG}: true})
+CREATE (u)-[:HAS_ACCESS]->(a)-[:ACCESS_TO]->(e)
+WITH u
+FOREACH (_ IN CASE WHEN $invitee IS NULL THEN [] ELSE [1] END | SET u.invitee = $invitee)
+RETURN u.uid
+""", {"org": org_uid, "uid": uid, "access": uuid.uuid4().hex, "email": ${JSON.stringify(email)},
+      "name": ${JSON.stringify(options.name)}, "invitee": ${options.inviteeUid === null ? 'None' : JSON.stringify(options.inviteeUid)}})
+assert rows, "no organization Entry for this site"
+print("USER_SEEDED", rows[0][0])
+`);
+	const match = out.match(/USER_SEEDED (\S+)/);
+	if (!match) throw new Error(`seeding a user failed: ${out}`);
+	return { uid: match[1], email };
+}
+
+/** Deletes one seeded user and its access, by uid and tag. */
+export async function removeUser(uid: string): Promise<void> {
+	await djangoShell(`
+from neomodel import db
+db.cypher_query("""
+MATCH (u:User {uid: $uid}) WHERE u.${SEED_TAG} = true
+OPTIONAL MATCH (u)-[:HAS_ACCESS]->(a:Access) WHERE a.${SEED_TAG} = true
+DETACH DELETE a, u
+""", {"uid": ${JSON.stringify(uid)}})
+print("CLEANED")
+`);
+}

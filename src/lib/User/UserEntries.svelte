@@ -36,7 +36,7 @@
 	<div>
 		<!-- Column Headers -->
 		<div
-			class="grid grid-cols-1 sm:grid-cols-[1fr_80px_80px_80px] items-center gap-2 px-3 pb-2 text-sm font-semibold text-surface-500"
+			class="grid grid-cols-1 sm:grid-cols-[1fr_80px_80px_80px] items-center gap-2 px-3 pb-2 font-semibold"
 		>
 			<span
 				>{entriesHeading()} <span class="badge variant-soft-primary ml-1">{userEntries.length}</span></span
@@ -69,7 +69,7 @@
 							{/if}
 							<div class="min-w-0">
 								<p class="font-semibold truncate">{entry.name}</p>
-								<p class="text-sm text-surface-500 italic truncate">{entry.effector_type?.label}</p>
+								<p class="italic truncate">{entry.effector_type?.label}</p>
 							</div>
 							<div class="">
 								<ul>

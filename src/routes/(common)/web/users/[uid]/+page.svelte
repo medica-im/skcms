@@ -71,7 +71,7 @@
 
         {#if userDetail}
             <!-- User summary card -->
-            <UserCard user={userDetail} showLink={false} />
+            <UserCard user={userDetail} showLink={false} showInvitation />
 
             <!-- Accounts section -->
             <section class="mt-8">
@@ -85,15 +85,15 @@
                             <div class="card variant-ghost p-4">
                                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
                                     <div>
-                                        <span class="text-sm text-surface-500">Fournisseur</span>
+                                        <span>Fournisseur</span>
                                         <p class="font-semibold">{account.iss || '—'}</p>
                                     </div>
                                     <div>
-                                        <span class="text-sm text-surface-500">Identifiant</span>
-                                        <p class="font-mono text-sm truncate">{account.sub}</p>
+                                        <span>Identifiant</span>
+                                        <p class="font-mono truncate">{account.sub}</p>
                                     </div>
                                     <div>
-                                        <span class="text-sm text-surface-500">Créé le</span>
+                                        <span>Créé le</span>
                                         <p>{formatDateTime(account.createdAt)}</p>
                                     </div>
                                 </div>
@@ -101,7 +101,7 @@
                         {/each}
                     </div>
                 {:else}
-                    <p class="text-surface-500">Aucun compte associé.</p>
+                    <p>Aucun compte associé.</p>
                 {/if}
             </section>
 
@@ -132,7 +132,7 @@
                             <div class="card variant-ghost p-4">
                                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
                                     <div>
-                                        <span class="text-sm text-surface-500">Rôle</span>
+                                        <span>Rôle</span>
                                         <!-- The pencil sits beside the value it
                                              changes, and only in edit mode: a
                                              role-change control on screen at all
@@ -151,7 +151,7 @@
                                         </p>
                                     </div>
                                     <div>
-                                        <span class="text-sm text-surface-500">Statut</span>
+                                        <span>Statut</span>
                                         <!-- Colour on the dot, not the words. Green text on the
                                              card background is close to unreadable — success-500
                                              is a mid-green chosen to sit under white badge text,
@@ -192,7 +192,7 @@
                                         </p>
                                     </div>
                                     <div>
-                                        <span class="text-sm text-surface-500">Créé le</span>
+                                        <span>Créé le</span>
                                         <p>{formatDateTime(access.createdAt)}</p>
                                     </div>
                                 </div>
@@ -200,7 +200,7 @@
                         {/each}
                     </div>
                 {:else}
-                    <p class="text-surface-500">Aucun accès enregistré.</p>
+                    <p>Aucun accès enregistré.</p>
                 {/if}
             </section>
 
