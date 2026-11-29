@@ -1,5 +1,5 @@
 import { test } from '@playwright/test';
-import { requireSite, type SiteName } from './sites';
+import { requireSite } from './sites';
 import { checkSitemap } from './sitemapCheck';
 
 /**
@@ -7,7 +7,7 @@ import { checkSitemap } from './sitemapCheck';
  * See sitemapCheck.ts.
  */
 
-const SITE: SiteName = 'sante-gadagne.fr';
+const SITE = 'sante-gadagne.fr';
 
 test.beforeAll(async () => await requireSite(SITE));
 
