@@ -48,4 +48,9 @@ export interface User {
     createdAt: number | null;
     accounts: AccountOut[];
     access: AccessOut[];
+    /**
+     * The invitation this user signed in with, when it still exists and belongs to this
+     * site. Only the single-user endpoint sends it.
+     */
+    invitationUid?: string | null;
 }

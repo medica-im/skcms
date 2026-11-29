@@ -7,15 +7,44 @@
     import SortHeader from '#lib/components/Table/SortHeader.svelte';
     import SortSelect from '#lib/components/Table/SortSelect.svelte';
     import { sortByDateTime, type SortDirection } from '#lib/utils/dateTimeSort.ts';
+    import UserRoleFilter from '#lib/User/UserRoleFilter.svelte';
+    import {
+        countByRole,
+        filterUsers,
+        roleFromParam,
+        roleToParam,
+        type RoleFilter
+    } from '#lib/User/userFilter.ts';
+    import { goto } from '$app/navigation';
     import * as m from '$msgs';
     import type { PageData } from './$types';
 
     let { data }: { data: PageData } = $props();
     let users = $derived(data.users);
+
+    // The typed term stays on the page, like the invitations list's. The role is in
+    // the address (?role=), so the back button, a reload and a shared link keep it.
+    let searchTerm = $state('');
+    const roleFilter = $derived(roleFromParam(page.url.searchParams.get('role')));
+    const roleCounts = $derived(countByRole(users ?? []));
+
+    async function setRoleFilter(filter: RoleFilter) {
+        const url = new URL(page.url.href);
+        const param = roleToParam(filter);
+        if (param) url.searchParams.set('role', param);
+        else url.searchParams.delete('role');
+        await goto(url);
+    }
+
+    const filteredUsers = $derived(
+        users ? filterUsers(users, { term: searchTerm, role: roleFilter }) : users
+    );
+    const filtering = $derived(searchTerm.trim() !== '' || roleFilter !== 'all');
+
     // Newest first, like the invitations: the API returns users in no order.
     let createdDirection = $state<SortDirection>('desc');
     let sortedUsers = $derived(
-        users ? sortByDateTime(users, (u) => u.createdAt, createdDirection) : users
+        filteredUsers ? sortByDateTime(filteredUsers, (u) => u.createdAt, createdDirection) : filteredUsers
     );
 
     const isSuperuser = $derived(page.data?.user?.role === 'superuser');
@@ -27,9 +56,14 @@
     let selectedUids = $state<Set<string>>(new Set());
     let exporting = $state(false);
 
+    // Export works on the users the list shows: what a filter hides is neither counted nor
+    // sent, even if it was selected before the filter changed.
+    const visibleUids = $derived((sortedUsers ?? []).map((u) => u.uid));
+    const selectedVisible = $derived(visibleUids.filter((uid) => selectedUids.has(uid)));
+
     function updateSelectionForExportMode() {
         if (exportMode && users) {
-            selectedUids = new Set(users.map((u) => u.uid));
+            selectedUids = new Set(visibleUids);
         } else {
             selectedUids = new Set();
         }
@@ -37,11 +71,13 @@
 
     function toggleAll() {
         if (!users) return;
-        if (selectedUids.size === users.length) {
-            selectedUids = new Set();
+        const next = new Set(selectedUids);
+        if (allSelected) {
+            for (const uid of visibleUids) next.delete(uid);
         } else {
-            selectedUids = new Set(users.map((u) => u.uid));
+            for (const uid of visibleUids) next.add(uid);
         }
+        selectedUids = next;
     }
 
     function toggleUser(uid: string) {
@@ -55,14 +91,14 @@
     }
 
     async function exportCsv() {
-        if (selectedUids.size === 0) return;
+        if (selectedVisible.length === 0) return;
         exporting = true;
         try {
             const response = await fetch(`${ORIGIN}/api/v2/users/export/listmonk`, {
                 credentials: 'include',
                 method: 'POST',
                 headers: { 'content-type': 'application/json' },
-                body: JSON.stringify({ user_uids: [...selectedUids] })
+                body: JSON.stringify({ user_uids: selectedVisible })
             });
             if (!response.ok) {
                 throw new Error(`Export failed: ${response.status}`);
@@ -85,7 +121,7 @@
     }
 
     let allSelected = $derived(
-        users != null && users.length > 0 && selectedUids.size === users.length
+        visibleUids.length > 0 && selectedVisible.length === visibleUids.length
     );
 </script>
 
@@ -98,14 +134,30 @@
         <header class="mb-6 flex items-center justify-between">
             <div>
                 <h1 class="h1 mb-2">{m.user_noun({ count: 2 })}</h1>
-                <p class="text-surface-600">
-                    {users?.length ?? 0} {m.user_noun({ count: users?.length ?? 0 })}
+                <p class="text-surface-600" data-testid="users-count">
+                    {#if filtering}
+                        {m.USERS_FILTERED_COUNT({ shown: sortedUsers?.length ?? 0, total: users?.length ?? 0 })}
+                        {m.user_noun({ count: users?.length ?? 0 })}
+                    {:else}
+                        {users?.length ?? 0} {m.user_noun({ count: users?.length ?? 0 })}
+                    {/if}
                 </p>
             </div>
             {#if isSuperuser}
                 <ExportModeToggle bind:checked={exportMode} onchange={updateSelectionForExportMode} />
             {/if}
         </header>
+
+        <div class="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center">
+            <input
+                type="search"
+                class="input min-h-11 w-full max-w-sm"
+                aria-label="{m['INVITEE_COL_NAME']()} / {m['INVITEE_COL_EMAIL']()}"
+                placeholder="{m['INVITEE_COL_NAME']()} / {m['INVITEE_COL_EMAIL']()}..."
+                bind:value={searchTerm}
+            />
+            <UserRoleFilter value={roleFilter} counts={roleCounts} onchange={setRoleFilter} />
+        </div>
 
         {#if exportMode}
             <div class="mb-4 flex items-center gap-4">
@@ -121,14 +173,14 @@
                     </span>
                 </label>
                 <span class="text-sm text-surface-500">
-                    {m.USERS_SELECTED_COUNT({ selected: selectedUids.size, total: users?.length ?? 0 })}
+                    {m.USERS_SELECTED_COUNT({ selected: selectedVisible.length, total: visibleUids.length })}
                 </span>
                 <button
                     class="btn variant-filled-primary ml-auto"
-                    disabled={selectedUids.size === 0 || exporting}
+                    disabled={selectedVisible.length === 0 || exporting}
                     onclick={exportCsv}
                 >
-                    {exporting ? m.USERS_EXPORTING() : m.USERS_EXPORT_SELECTION({ count: selectedUids.size })}
+                    {exporting ? m.USERS_EXPORTING() : m.USERS_EXPORT_SELECTION({ count: selectedVisible.length })}
                 </button>
             </div>
         {/if}
@@ -161,11 +213,17 @@
             <span></span>
         </div>
 
+        {#if users?.length && sortedUsers?.length === 0}
+            <p class="mt-4 text-surface-600" data-testid="users-no-result">{m.USERS_NO_RESULT()}</p>
+        {/if}
+
         <div class="grid grid-cols-1 gap-2">
             {#if sortedUsers}
                 {#each sortedUsers as user (user.uid)}
                     {#if exportMode}
-                        <div class="flex items-center gap-2">
+                        <!-- A label, and no link in the card: in export mode a click on the
+                             row picks it rather than leaving the selection behind. -->
+                        <label class="flex cursor-pointer items-center gap-2">
                             <input
                                 type="checkbox"
                                 class="checkbox flex-shrink-0"
@@ -173,9 +231,9 @@
                                 onchange={() => toggleUser(user.uid)}
                             />
                             <div class="flex-1">
-                                <UserCard {user} />
+                                <UserCard {user} showLink={false} />
                             </div>
-                        </div>
+                        </label>
                     {:else}
                         <UserCard {user} />
                     {/if}
