@@ -13,7 +13,6 @@
 import { base } from '#lib/utils/base.ts';
 import { APP_URL } from '#lib/utils/appUrl.ts';
 import { entrySlugPageUrl } from '#lib/utils/utils.ts';
-import type { Entry } from '#lib/store/directoryStoreInterface.ts';
 
 export interface SitemapUrl {
 	loc: string;
@@ -50,20 +49,28 @@ export async function fetchJson<T>(url: string): Promise<{ body: T; totalPages: 
 	}
 }
 
-/** The directory root and the page of every active entry. */
+/** What /api/v2/sitemap/entries answers for one entry: its slug and when its page last changed (ms). */
+interface SitemapEntry {
+	slug: string;
+	lastmod: number;
+}
+
+/**
+ * The directory root and the page of every entry a visitor can open.
+ *
+ * Which entries those are is the backend's call: an inactive or staff-only page
+ * answers 404, and each one listed is a sitemap error in Search Console. The
+ * cached /api/v2/entries list is not read for this: it does not follow edits to
+ * emails, websites or schedules, so its dates ran up to a day late.
+ */
 export async function directoryUrls(origin: string): Promise<SitemapUrl[]> {
-	const { body: entries } = await fetchJson<Entry[]>(`${APP_URL}/api/v2/entries`);
+	const { body: entries } = await fetchJson<SitemapEntry[]>(`${APP_URL}/api/v2/sitemap/entries`);
 	return [
 		{ loc: `${origin}${base()}/` },
-		// Active only, and strictly: the anonymous API returns inactive entries
-		// too, and their pages answer 404 -- each one a sitemap error in Search
-		// Console. `null` (never activated) is not active either.
-		...entries
-			.filter((entry) => entry.active === true)
-			.map((entry) => ({
-				loc: `${origin}${entrySlugPageUrl(entry)}`,
-				lastmod: entry.updatedAt ? new Date(entry.updatedAt).toISOString() : undefined
-			}))
+		...entries.map((entry) => ({
+			loc: `${origin}${entrySlugPageUrl({ entrySlug: entry.slug })}`,
+			lastmod: entry.lastmod ? new Date(entry.lastmod).toISOString() : undefined
+		}))
 	];
 }
 

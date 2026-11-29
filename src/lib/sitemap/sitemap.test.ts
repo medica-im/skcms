@@ -35,7 +35,8 @@ const wordpress: Routes = {
 	}
 };
 
-const ACTIVE = { entrySlug: 'horel-ipa-93', active: true, updatedAt: 1790027456687 };
+// What /api/v2/sitemap/entries answers: a page a visitor can open, and when it last changed (ms).
+const PUBLIC_ENTRY = { slug: 'horel-ipa-93', lastmod: 1790027456687 };
 
 interface StubOptions {
 	entries?: { status?: number; body?: unknown };
@@ -61,13 +62,13 @@ function stubFetch(
 			maxInFlight = Math.max(maxInFlight, inFlight);
 			try {
 				if (delayMs) await new Promise((resolve) => setTimeout(resolve, delayMs));
-				if (url.href.startsWith(`${API}/api/v2/entries`)) {
+				if (url.href.startsWith(`${API}/api/v2/sitemap/entries`)) {
 					if (hangEntries) {
 						return await new Promise<Response>((_, reject) =>
 							init?.signal?.addEventListener('abort', () => reject(init.signal!.reason))
 						);
 					}
-					return new Response(JSON.stringify(entries.body ?? [ACTIVE]), {
+					return new Response(JSON.stringify(entries.body ?? [PUBLIC_ENTRY]), {
 						status: entries.status ?? 200
 					});
 				}
@@ -103,23 +104,33 @@ describe('directoryUrls', () => {
 	});
 
 	/*
-	 * The anonymous entries API returns inactive entries too, and their pages
-	 * answer 404. Listed, every one is a sitemap error in Search Console: on
-	 * 27 Sep 2026 unipa's sitemap carried five, among them one named
-	 * jean-dupont-test.
+	 * Which entries have a public page is the backend's call, made where the
+	 * access level and the active flag are known: an inactive or staff-only page
+	 * answers 404, and every one listed is a sitemap error in Search Console (on
+	 * 27 Sep 2026 unipa's sitemap carried five). The cached entries list is not
+	 * asked: it does not follow edits to emails, websites or schedules, so its
+	 * dates ran up to a day late.
 	 */
-	it('leaves out an entry that is not active', async () => {
+	it('lists exactly what the sitemap endpoint answers, and never reads the cached entries list', async () => {
 		stubFetch(wordpress, {
 			entries: {
-				body: [
-					ACTIVE,
-					{ entrySlug: 'jean-dupont-test-ipa-01', active: false, updatedAt: 1 },
-					{ entrySlug: 'never-activated-ipa-01', active: null, updatedAt: 1 }
-				]
+				body: [PUBLIC_ENTRY, { slug: 'the-syndicate', lastmod: 1790000000000 }]
 			}
 		});
 		const locs = (await directoryUrls(ORIGIN)).map((u) => u.loc);
-		expect(locs).toEqual([`${ORIGIN}/annuaire/`, `${ORIGIN}/annuaire/e/horel-ipa-93`]);
+		expect(locs).toEqual([
+			`${ORIGIN}/annuaire/`,
+			`${ORIGIN}/annuaire/e/horel-ipa-93`,
+			`${ORIGIN}/annuaire/e/the-syndicate`
+		]);
+		const asked = vi.mocked(fetch).mock.calls.map(([url]) => String(url));
+		expect(asked.some((url) => url.startsWith(`${API}/api/v2/entries`))).toBe(false);
+	});
+
+	it('leaves lastmod out for an entry that has none', async () => {
+		stubFetch(wordpress, { entries: { body: [{ slug: 'no-date', lastmod: 0 }] } });
+		const [, entry] = await directoryUrls(ORIGIN);
+		expect(entry).toEqual({ loc: `${ORIGIN}/annuaire/e/no-date` });
 	});
 });
 
