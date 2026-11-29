@@ -35,7 +35,7 @@
 				<!--svelte:fragment slot="lead">(icon)</svelte:fragment-->
 				{tag.labelShort}
 				<button
-					class="btn btn-sm variant-ghost p-1"
+					class="relative z-10 btn btn-sm variant-ghost p-1"
 					use:popup={{
 						event: 'hover',
 						target: 'popupHover-' + i,

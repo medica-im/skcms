@@ -3,7 +3,6 @@
 	import FacilityLink from '#lib/Facility/FacilityLink.svelte';
 	import Avatar from '#lib/components/Effector/Avatar/Avatar.svelte';
 	import { page } from '$app/state';
-	import { goto } from '$app/navigation';
 	import CommunityAddress from '#lib/Address/CommunityAddress.svelte';
 	import Tag from '#lib/Tag/Tag.svelte';
 	import { entrySlugPageUrl } from '#lib/utils/utils.ts';
@@ -19,22 +18,14 @@
 		}
 		return entry.name;
 	}
-
-	const goTo = () => {
-		const url = entrySlugPageUrl(entry);
-		goto(url);
-	};
 </script>
 
-<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-<div
-	onclick={() => {
-		goTo();
-	}}
-	style="all: unset; cursor: pointer;"
->
+<div style="all: unset;">
+	<!-- Positioned so the name's link can stretch over the card (see the h3 below). -->
 	<div
-		class="flex flex-col items-top rounded lg:rounded-lg lg:flex-row variant-soft-surface m-4 w-full"
+		data-testid="entry-card"
+		data-entry-uid={entry.uid}
+		class="relative flex flex-col items-top rounded lg:rounded-lg lg:flex-row variant-soft-surface m-4 w-full"
 	>
 		{#if displayAvatar == true}
 			<div class="p-4 lg:p-0">
@@ -43,7 +34,16 @@
 		{/if}
 		<div class="p-4 space-y-1 flex-1">
 			<div class="flex items-center justify-between">
-				<h3 class="h3">{displayName(entry)}</h3>
+				<!-- The one link to the entry. Its ::after covers the whole card, so a click anywhere
+					 opens the entry while this stays a real link: new tab, keyboard, screen reader.
+					 The controls below sit above it (relative z-10) and keep their own targets. -->
+				<h3 class="h3">
+					<a
+						href={entrySlugPageUrl(entry)}
+						class="after:absolute after:inset-0 after:rounded lg:after:rounded-lg"
+						>{displayName(entry)}</a
+					>
+				</h3>
 				{#if entry.active === false}
 					<span class="badge variant-filled-error badge-sm" title={m.ENTRY_INACTIVE()}
 						>{m.INACTIVE()}</span
@@ -61,14 +61,14 @@
 			</div>
 
 			{#if entry.phones?.length}
-				<Phones data={entry.phones} />
+				<div class="relative z-10 w-fit"><Phones data={entry.phones} /></div>
 			{/if}
 			{#if page.data.organization.category.name == 'cpts'}
 				<CommunityAddress data={entry.address} />
 			{:else}
 				<div class="space-y-1">
 					{#if entry.facility}
-						<div><FacilityLink data={entry.facility} /></div>
+						<div class="relative z-10 w-fit"><FacilityLink data={entry.facility} /></div>
 					{/if}
 				</div>
 			{/if}
