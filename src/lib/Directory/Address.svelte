@@ -9,6 +9,7 @@
 	} from '@fortawesome/free-solid-svg-icons';
 	import type { Address } from '#lib/interfaces/facility.interface.ts';
 	import Distance from './Distance.svelte';
+	import { osmUrl } from '#lib/Address/osmUrl.ts';
 	let { data, distance=true }:{ data:Address; distance:boolean; }=$props();
 </script>
 
@@ -44,8 +45,7 @@
 				<div class="flex space-x-4">
 					<div>
 						<a
-							href="https://www.openstreetmap.org/#map={data.zoom ||
-								19}/{data.latitude}/{data.longitude}"
+							href={osmUrl(data)}
 							class="unstyled"
 						>
 							<button type="button" class="btn variant-ghost-secondary btn-sm">

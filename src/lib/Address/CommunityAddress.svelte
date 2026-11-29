@@ -9,6 +9,7 @@
 		faLocationDot
 	} from '@fortawesome/free-solid-svg-icons';
 	import Distance from '#lib/Directory/Distance.svelte';
+	import { osmUrl } from './osmUrl.ts';
 	let { data } = $props();
 	const displayNavigation = $derived(page.data?.directory?.setting?.list_navigation);
 </script>
@@ -39,8 +40,7 @@
 			<div class="flex space-x-4">
 				<div>
 					<a
-						href="https://www.openstreetmap.org/#map={data.zoom ||
-							19}/{data.latitude}/{data.longitude}" class="unstyled">
+						href={osmUrl(data)} class="unstyled relative z-10">
 							<button type="button" class="btn variant-filled btn-sm">
 							<span><Fa icon={faMapLocationDot} size="xs" /></span><span>OSM</span></button>
 							</a>
@@ -49,7 +49,8 @@
 			<div class="flex space-x-4">
 				<div>
 					<a
-						href="http://www.google.com/maps/place/{data.latitude},{data.longitude}">
+						href="http://www.google.com/maps/place/{data.latitude},{data.longitude}"
+						class="relative z-10">
 						<button type="button" class="btn variant-filled btn-sm">
 						<span><Fa icon={faLocationDot} size="xs" /></span><span>Google Maps</span>
 						</button>
