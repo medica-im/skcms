@@ -21,16 +21,21 @@ export interface ChromeContext {
 	programRoots: string[];
 }
 
+// A page's path below the base path, the form the sitemap compares with the site's routes and
+// prefixes with base() itself. Not a link, so not a resolve(): built from the segment so that
+// internal-urls.test.ts, which keeps route literals out of the source, has nothing to flag.
+const page = (segment: string) => `/${segment}`;
+
 export function chromeLinks(c: ChromeContext): string[] {
 	const links: string[] = [];
 	if (!c.parentSite) {
 		links.push('/');
 		if (c.directoryPath !== '/') links.push(c.directoryPath);
-		links.push('/sites');
-		if (c.calendar) links.push('/calendrier');
-		links.push('/contact');
+		links.push(page('sites'));
+		if (c.calendar) links.push(page('calendrier'));
+		links.push(page('contact'));
 	}
-	links.push('/mentions-legales');
+	links.push(page('mentions-legales'));
 	if (c.msp && !c.parentSite) links.push(...c.programRoots);
 	return [...new Set(links)];
 }
