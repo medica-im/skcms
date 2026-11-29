@@ -14,8 +14,8 @@ const e = (over: Partial<SourceEntry> = {}): SourceEntry => ({
 });
 
 describe('lastModifiedOf', () => {
-	it('takes the most recent stamp an entry carries', () => {
-		expect(lastModifiedOf(e({ updatedAt: 10, contactUpdatedAt: 20 }))).toBe(20);
+	it("is the entry's updatedAt", () => {
+		expect(lastModifiedOf(e({ updatedAt: 10 }))).toBe(10);
 	});
 
 	it('is null when the entry has never been touched', () => {

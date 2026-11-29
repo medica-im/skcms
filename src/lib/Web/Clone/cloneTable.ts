@@ -10,7 +10,6 @@ export type SourceEntry = {
 	avatar?: { sm?: string; raw?: string } | null;
 	createdAt?: number;
 	updatedAt?: number;
-	contactUpdatedAt?: number;
 	active?: boolean;
 };
 
@@ -27,12 +26,9 @@ export type SortDirection = 'asc' | 'desc';
  */
 export const DEFAULT_PAGE_SIZE = 50;
 
-/** The most recent of the timestamps an entry carries. */
+/** When the entry last changed, or null when it never has: 0 would sort as 1970. */
 export function lastModifiedOf(entry: SourceEntry): number | null {
-	const stamps = [entry.updatedAt, entry.contactUpdatedAt].filter(
-		(s): s is number => typeof s === 'number'
-	);
-	return stamps.length ? Math.max(...stamps) : null;
+	return typeof entry.updatedAt === 'number' ? entry.updatedAt : null;
 }
 
 /** The address as one line, or empty when the entry carries none. */
