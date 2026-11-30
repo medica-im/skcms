@@ -22,6 +22,7 @@
 		LineLayer
 	} from 'svelte-maplibre';
 	import { openStreetMap } from '#lib/MapLibre/style/openStreetMap.ts';
+	import { framingOf, pointsKey } from '#lib/components/Map/framing.ts';
 
 	let {
 		data,
@@ -82,6 +83,40 @@
 				duration: 400
 			});
 		}
+	});
+
+	/**
+	 * Put the view over the markers again when the set of places changes.
+	 *
+	 * The directory keeps one map mounted and hands it a new list each time a
+	 * filter changes. The camera is only ever computed at setup (see below), so
+	 * a narrower list left the map zoomed out over places that had lost their
+	 * marker, and a wider one could put a marker outside the frame.
+	 *
+	 * Keyed on the places, not on `data`: the array is rebuilt whenever the
+	 * entries are, and refitting on each rebuild would undo a pan or a zoom for
+	 * nothing. `framedKey` is a plain variable, so nothing this effect writes is
+	 * something it reads — the shape that looped before (see `highlight`).
+	 */
+	let framedKey = pointsKey(data);
+
+	$effect(() => {
+		const key = pointsKey(data);
+		const mapInstance = mapInstanceState;
+		if (!mapInstance || key === framedKey) return;
+		framedKey = key;
+		untrack(() => {
+			const framing = framingOf(
+				data,
+				target ? [target.geometry.coordinates[0], target.geometry.coordinates[1]] : undefined
+			);
+			if (!framing) return;
+			if (framing.kind === 'bounds') {
+				mapInstance.fitBounds(framing.bounds, FIT_OPTIONS);
+			} else {
+				mapInstance.easeTo({ center: framing.lngLat, zoom: framing.zoom, duration: 400 });
+			}
+		});
 	});
 
 	let targetLngLat: LngLatLike | undefined = $derived(
