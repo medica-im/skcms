@@ -11,6 +11,7 @@
 		getSelectFacility
 	} from '#lib/components/Directory/context.ts';
 	import { normalize } from '#lib/helpers/stringHelpers.ts';
+	import { parseUidList } from '#lib/components/Directory/parseUidList.ts';
 	import type { Type } from '#lib/store/directoryStoreInterface.ts';
 
 	let { categoryOf }: { categoryOf: Type[] } = $props();
@@ -32,7 +33,6 @@
 	const label = 'label';
 	const itemId = 'uid';
 	let focused = $state(false);
-	let listOpen = $state(false);
 	let srcElement: HTMLElement | undefined = $state();
 
 	let selCatVal = getSelCatVal();
@@ -41,9 +41,7 @@
 	let directoryRedirect = getDirectoryRedirect();
 
 	const selectionFromUrl: Type | null = $derived.by(() => {
-		const typesParam = page.url.searchParams.get('types');
-		if (!typesParam) return null;
-		const types: string[] = JSON.parse(typesParam);
+		const types = parseUidList(page.url.searchParams.get('types'));
 		const effector_type = categoryOf.find((e) => types.includes(e.uid));
 		return effector_type || null;
 	});
@@ -71,7 +69,6 @@
 
 	function handleFocus(e: FocusEvent) {
 		focused = true;
-		listOpen = true;
 		srcElement = e.target as HTMLElement;
 	}
 
@@ -147,7 +144,6 @@
 			itemId={itemId}
 			items={items}
 			focused={focused}
-			listOpen={listOpen}
 			searchable={true}
 			onfocus={handleFocus}
 			onchange={handleChange}

@@ -4,6 +4,7 @@
 	import Select from '#lib/Web/Select.svelte';
 	import * as m from '$msgs';
 	import { getSelectedCommunesUids, getSelectedCommunesChoices } from './context';
+	import { parseUidList } from './parseUidList.ts';
 	import type { Commune } from '#lib/interfaces/geography.interface.ts';
 	import type { SelectType } from '#lib/interfaces/select.ts';
 
@@ -31,9 +32,7 @@
 	}
 
 	const selectionFromUrl: SelectType | SelectType[] | null = $derived.by(() => {
-		const communesParam = page.url.searchParams.get('communes');
-		if (!communesParam) return null;
-		const communeUids: string[] = JSON.parse(communesParam);
+		const communeUids = parseUidList(page.url.searchParams.get('communes'));
 		const choices = getChoices(communeUids, communeOf);
 		if (!choices.length) return null;
 		if (multiple) {
@@ -44,9 +43,8 @@
 	});
 
 	$effect(() => {
-		const communesParam = page.url.searchParams.get('communes');
-		if (communesParam) {
-			const communeUids: string[] = JSON.parse(communesParam);
+		const communeUids = parseUidList(page.url.searchParams.get('communes'));
+		if (communeUids.length) {
 			$selectedCommunes = communeUids;
 			$selectedCommunesChoices = getChoices(communeUids, communeOf);
 		} else {

@@ -78,6 +78,14 @@ describe('Tout effacer', () => {
 		expect(get(facetSelection)).toEqual(NO_FACETS);
 	});
 
+	// The map is how the list is shown, not a filter: erasing the filters on the
+	// map used to drop `map` with them and put the reader back on the list.
+	it('keeps the map view open', async () => {
+		mount('?map=&age=17&access=anyone', { ...NO_FACETS, age: 17, access: 'anyone' });
+		await button().click();
+		await expect.poll(lastUrl).toBe('?map=');
+	});
+
 	it('is enabled by a concern alone, and clears it', async () => {
 		const { selectConcern } = mount('?concern=c-alc', NO_FACETS, 'c-alc');
 		await expect.element(button()).toBeEnabled();

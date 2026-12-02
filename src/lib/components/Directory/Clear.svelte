@@ -79,13 +79,12 @@
 
 	function erase() {
 		resetDirectory();
-		let query = new URLSearchParams(page.url.searchParams.toString());
-		page.url.searchParams.forEach((value, key) => {
-			query.delete(key);
-		});
+		// The map is how the list is shown, not a filter: it stays open.
+		const query = new URLSearchParams();
+		if (page.url.searchParams.has('map')) query.set('map', '');
 		goto(`?${query.toString()}`);
 		if (page.url.pathname != dirPath && $directoryRedirect) {
-			goto(dirPath);
+			goto(query.size ? `${dirPath}?${query.toString()}` : dirPath);
 		}
 	}
 </script>

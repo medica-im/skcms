@@ -143,3 +143,28 @@ describe('SelectCategoriesR with a single type offered', () => {
 		expect(get(selectCategories)).toEqual([]);
 	});
 });
+
+/**
+ * The field opens on the click that reaches it, like any select. Its first click
+ * used to give it the focus and nothing else -- the list opened on focus and the
+ * same click's own toggle closed it -- so a visitor clicked twice, or gave up.
+ */
+describe('SelectCategoriesR with several types offered', () => {
+	const items = () => document.querySelectorAll('.svelte-select-list .item').length;
+
+	it('opens its list on the first click', async () => {
+		mount([IPA, NURSE]);
+		await expect.poll(disabled).toBe(false);
+		await userEvent.click(input()!);
+		await expect.poll(items).toBe(2);
+	});
+
+	it('closes it on the next one', async () => {
+		mount([IPA, NURSE]);
+		await expect.poll(disabled).toBe(false);
+		await userEvent.click(input()!);
+		await expect.poll(items).toBe(2);
+		await userEvent.click(input()!);
+		await expect.poll(items).toBe(0);
+	});
+});

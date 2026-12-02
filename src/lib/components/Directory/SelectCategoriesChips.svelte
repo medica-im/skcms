@@ -2,6 +2,7 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { getSelectCategories } from './context';
+	import { parseUidList } from './parseUidList.ts';
 	import * as m from '$msgs';
 	import Fa from 'svelte-fa';
 	import { faCheck } from '@fortawesome/free-solid-svg-icons';
@@ -47,21 +48,13 @@
 	});
 
 	const categoryFromUrl: string = $derived.by(() => {
-		const typesParam = page.url.searchParams.get('types');
-		if (!typesParam) return '';
-		const types: string[] = JSON.parse(typesParam);
+		const types = parseUidList(page.url.searchParams.get('types'));
 		const effectorType = categories.find((e) => types.includes(e.uid));
 		return effectorType?.name || '';
 	});
 
 	$effect(() => {
-		const typesParam = page.url.searchParams.get('types');
-		if (typesParam) {
-			const types: string[] = JSON.parse(typesParam);
-			$selectCategories = types;
-		} else {
-			$selectCategories = [];
-		}
+		$selectCategories = parseUidList(page.url.searchParams.get('types'));
 	});
 
 	function select(c: string, effectorTypes: Type[]): void {
