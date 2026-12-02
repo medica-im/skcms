@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeAll, beforeEach } from 'vitest';
 
 /**
  * Who the owner/creator panel on an entry page is told about.
@@ -146,6 +146,10 @@ async function runLoad(
 		globalThis.fetch = original;
 	}
 }
+
+beforeAll(async () => {
+	await import('../routes/(common)/e/[slug]/+page.server.ts');
+}, 60_000);
 
 beforeEach(() => {
 	vi.resetModules();
