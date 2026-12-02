@@ -5,7 +5,7 @@
  * in the data is never shown as "no", and a section with nothing to say is not shown.
  * The level of care has its own component (CareSteps).
  */
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { page as screen } from 'vitest/browser';
 import * as m from '$msgs';
@@ -14,6 +14,9 @@ import { AA_TEXT, inScheme, legibility } from '#lib/testing/contrast.ts';
 import '../../../app.postcss';
 
 document.body.dataset.theme = 'wintry';
+
+vi.mock('../../../entry.remote', () => ({ patchCommand: vi.fn() }));
+vi.mock('$app/navigation', () => ({ invalidate: vi.fn() }));
 
 const none = {
 	age_min: null,
@@ -78,6 +81,40 @@ describe('EntryFacts', () => {
 		render(EntryFacts, { props: { entry: { ...none, who_can_contact: 'anyone' } } });
 		await expect.element(screen.getByText(m.DIRECTORY_ACCESS_ANYONE())).toBeVisible();
 		expect(m.DIRECTORY_ACCESS_ANYONE()).toBe('Accès direct');
+	});
+});
+
+describe('EntryFacts in edit mode', () => {
+	const pen = () => screen.getByRole('button', { name: m.ENTRY_ACCESS_EDIT() });
+
+	it('offers no pen outside edit mode, even for an entry that says something', async () => {
+		render(EntryFacts, { props: { entry: { ...none, free: true }, entryUid: 'e1', editMode: false } });
+		await expect.element(screen.getByText(m.DIRECTORY_FACET_FREE())).toBeVisible();
+		await expect.element(pen()).not.toBeInTheDocument();
+	});
+
+	it('shows Accès with its pen even before anything is said, so a first value can be set', async () => {
+		render(EntryFacts, { props: { entry: none, entryUid: 'e1', editMode: true } });
+		await expect.element(section(m.DIRECTORY_ENTRY_ACCESS())).toBeVisible();
+		await expect.element(pen()).toBeVisible();
+	});
+
+	it('puts the pen in the title of Accès, beside what is already said', async () => {
+		render(EntryFacts, { props: { entry: { ...none, free: true }, entryUid: 'e1', editMode: true } });
+		await expect
+			.element(section(m.DIRECTORY_ENTRY_ACCESS()).getByRole('listitem').getByText(m.DIRECTORY_FACET_FREE()))
+			.toBeVisible();
+		await expect.element(section(m.DIRECTORY_ENTRY_ACCESS()).getByRole('button', { name: m.ENTRY_ACCESS_EDIT() })).toBeVisible();
+	});
+
+	it('still shows nothing under Public when the entry says nothing of it', async () => {
+		render(EntryFacts, { props: { entry: none, entryUid: 'e1', editMode: true } });
+		await expect.element(screen.getByText(m.DIRECTORY_ENTRY_PUBLIC())).not.toBeInTheDocument();
+	});
+
+	it('offers no pen without an entry to save to', async () => {
+		render(EntryFacts, { props: { entry: none, editMode: true } });
+		await expect.element(pen()).not.toBeInTheDocument();
 	});
 });
 

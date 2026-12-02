@@ -88,6 +88,8 @@ const Patch = z.object({
 	access: z.string().optional(),
 	description: z.nullable(z.string().max(2000)).optional(),
 	offers: z.nullable(z.array(z.enum(OFFERS))).optional(),
+	free: z.nullable(z.boolean()).optional(),
+	anonymous_care: z.nullable(z.boolean()).optional(),
 	coverage: z.nullable(z.array(z.string())).optional()
 });
 

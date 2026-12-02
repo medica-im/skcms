@@ -149,7 +149,7 @@
 		{#if $editMode}<EntryQuality problems={data.quality ?? []} />{/if}
 		<EntryDescription entryUid={fullentry.uid} description={fullentry.description} editMode={$editMode} />
 		<EntryOffers offers={fullentry.offers} entryUid={fullentry.uid} editMode={$editMode} />
-		<EntryFacts entry={fullentry} />
+		<EntryFacts entry={fullentry} entryUid={fullentry.uid} editMode={$editMode} />
 		<CareSteps levels={fullentry.care_levels} />
 		<EntryRelated runBy={fullentry.run_by} services={fullentry.services} />
 		{#if data.schedules?.length || $editMode}
