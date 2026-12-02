@@ -51,9 +51,6 @@ const testDir = defineBddConfig({
  * evaluated inside each worker, where the index is set.
  */
 
-// How many worker sites are served at their root. The rest carry a base path.
-// Mirrors ROOT_WORKERS in scripts/e2e-workers.sh, which does the serving; the
-// two are one setting expressed in two places and must agree.
 /**
  * Machine-local settings, the same file scripts/test-all.sh reads.
  *
@@ -130,7 +127,6 @@ const PIXEL_SENSITIVE = [
 ];
 
 const pixelMatch = new RegExp(`(${PIXEL_SENSITIVE.join('|')})\\.feature`);
-const ROOT_WORKERS = Math.ceil(E2E_WORKERS / 2);
 
 export default defineConfig({
 	testDir,
@@ -222,11 +218,8 @@ export default defineConfig({
 	// destroys another's data mid-run. workerSlot() in steps/fixtures.ts throws
 	// rather than share, so a run asking for too many fails loudly.
 	//
-	// The two chromium projects own opposite halves and playwright interleaves
-	// them (they declare no `dependencies`), so at PLAYWRIGHT_WORKERS=4 each
-	// project's half is fully busy and all 8 sites are in use at once. Wanting
-	// more parallelism than that means seeding more sites, not packing more
-	// workers onto the ones that exist.
+	// Wanting more parallelism than the number of worker sites means seeding
+	// more sites, not packing more workers onto the ones that exist.
 	workers: setting('PLAYWRIGHT_WORKERS') ? Number(setting('PLAYWRIGHT_WORKERS')) : undefined,
 	// No webServer: the suite needs one dev server *per worker*, each with its
 	// own .env and its own site, which a single command cannot express. They are
@@ -251,19 +244,17 @@ export default defineConfig({
 		trace: 'on-first-retry'
 	},
 	projects: inPhase([
-		// One chromium project over ALL the worker sites, not one per shape.
+		// One chromium project over ALL the worker sites: 8 sites means 8
+		// workers, each owning one site outright.
 		//
-		// Half the sites are served under a base path and half at their root
-		// (scripts/e2e-workers.sh), so a worker exercises whichever shape its own
-		// site has. Every scenario therefore runs in both shapes across a run,
-		// without splitting the pool: 8 sites means 8 workers, each owning one
-		// site outright.
-		//
-		// The earlier arrangement gave each SHAPE its own project with half the
-		// sites, which capped parallelism at 4 and left the other 4 vite servers
-		// idle -- playwright runs projects one after another, so the halves never
-		// overlapped. Splitting by shape was the mistake; the shape belongs to
-		// the site, not to the project.
+		// The worker sites are all in one LAYOUT at a time (base path, where the
+		// directory page is, which tenant's skvar: scripts/e2e-workers.sh), and
+		// scripts/test-all.sh runs this project once per layout, restarting the
+		// servers between passes. The layout belongs to the site, never to the
+		// project: a worker's site is its playwright worker index, which a
+		// project cannot choose, and a scenario's shape cannot be left to which
+		// worker happened to pick it up. A run started by hand is in whatever
+		// layout the servers were last started in (E2E_LAYOUT, default route).
 		{
 			name: 'chromium',
 			testDir,

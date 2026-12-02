@@ -36,10 +36,12 @@ Feature: Renaming a facility
 
     # The slug is what /sites/<slug> resolves, so duplicates send both buttons
     # to the same facility — the visitor cannot reach one of them at all.
+    @welcome-page
     Scenario: Every facility button points to its own page
       Given I open the home page
       Then no two facility buttons share the same link
 
+    @welcome-page
     Scenario: Renaming a facility does not collide with another slug
       Given I open the facility page for "Pharmacie des Félibres"
       When I rename the facility to "Pharmacie des Félibres Test"

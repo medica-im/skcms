@@ -1,3 +1,4 @@
+@welcome-page
 Feature: Occupation button labels
 
   The team page shows one button per effector type. Type names can be very long

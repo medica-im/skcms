@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { createSessionCookie, sessionCookieName } from '../fixtures/session';
 import { directoryPathFor, originFor, requireSite, type SiteName } from './sites';
 
 /**
@@ -98,6 +99,28 @@ async function offeredCategories(page: Page): Promise<string[]> {
 	return labels;
 }
 
+/**
+ * The labels of the types that have no premises (a help line, an association's
+ * volunteers). Their entries get no marker, by design (createEntriesMapData), so
+ * choosing one empties the map and leaves the camera nothing to frame.
+ */
+async function placelessTypes(): Promise<Set<string>> {
+	const response = await fetch(`${new URL(ORIGIN).origin}/api/v2/effector-types`);
+	expect(response.ok, `GET /api/v2/effector-types -> ${response.status}`).toBe(true);
+	const types = (await response.json()) as {
+		name_fr?: string | null;
+		label_fr?: string | null;
+		immaterial?: boolean;
+	}[];
+	return new Set(
+		types
+			.filter((t) => t.immaterial)
+			.flatMap((t) => [t.name_fr, t.label_fr])
+			.filter((s): s is string => !!s)
+			.map((s) => s.trim().toLowerCase())
+	);
+}
+
 async function choose(page: Page, label: string) {
 	const input = page.getByPlaceholder(PLACEHOLDER).last();
 	const list = page.locator('.svelte-select-list');
@@ -126,10 +149,13 @@ async function followsEveryChoice(page: Page, path: string) {
 	await openMap(page, path);
 	await expectFramed(page, 'on opening');
 
-	const categories = (await offeredCategories(page)).slice(0, CATEGORIES);
+	const placeless = await placelessTypes();
+	const categories = (await offeredCategories(page))
+		.filter((label) => !placeless.has(label.toLowerCase()))
+		.slice(0, CATEGORIES);
 	test.skip(
 		!categories.length,
-		`${SITE} ${path} offers no category to choose: its list cannot be narrowed here`
+		`${SITE} ${path} offers no category with a place to choose: its map cannot be narrowed here`
 	);
 
 	let spread = distinctPlaces(await markerPlaces(page)) > 1;
@@ -158,8 +184,15 @@ test('the main directory page', async ({ page }) => {
 	await followsEveryChoice(page, directoryPath);
 });
 
-// A directory of its own on the site that has one, with its own filters.
+// A directory of its own on the site that has one, with its own filters. It is
+// reserved to the site's staff (its +page.server.ts sends anyone else to sign in),
+// so it is browsed as a staff member.
 test('the santé mentale directory page', async ({ page }) => {
 	test.skip(SITE !== 'santelyon3.fr', 'only santelyon3.fr has this page');
+	await page
+		.context()
+		.addCookies([
+			{ name: sessionCookieName(ORIGIN), value: await createSessionCookie('staff', ORIGIN), url: ORIGIN }
+		]);
 	await followsEveryChoice(page, '/parcours-pluriprofessionnels/sante-mentale/annuaire');
 });

@@ -1,3 +1,4 @@
+@directory-page
 Feature: An entry's card in the address book is a link to the entry
 
   Each card in the list used to be a div that called goto() when clicked: it looked clickable but

@@ -1,5 +1,5 @@
 import { test as base } from 'playwright-bdd';
-import { apiOrigin, siteBasePath } from '../tests/fixtures/session';
+import { apiOrigin, directoryPathOn, siteBasePath } from '../tests/fixtures/session';
 
 /**
  * Entries a scenario may adopt as its own subject.
@@ -73,17 +73,11 @@ export function selectableEntries<T extends { entrySlug?: string; active?: boole
 /**
  * Which worker SITE this test runs against.
  *
- * Not the same as playwright's parallelIndex. The suite runs every scenario
- * twice -- once against a site served at its root, once against one under a
- * base path -- as two projects over one pool of worker sites, whose lower half
- * is baseless and upper half prefixed (scripts/e2e-workers.sh). A project
- * declares which half it draws from with `workerOffset` in its `use`, and that
- * offset is added here.
- *
- * Without it both projects would address the same lower-half sites and the
- * base-path project would silently test the root shape twice -- passing, while
- * proving nothing, which is the failure mode this whole arrangement exists to
- * remove.
+ * The playwright worker's index, bounded by the number of sites that exist.
+ * The pool of worker sites is in one layout at a time (scripts/e2e-workers.sh:
+ * base path, directory page, tenant), and the suite is run once per layout
+ * (scripts/test-all.sh), so the site a scenario lands on decides nothing about
+ * the shape it is tested in.
  */
 function workerSlot(testInfo: import('@playwright/test').TestInfo): number {
 	const poolSize = Number(
@@ -92,12 +86,9 @@ function workerSlot(testInfo: import('@playwright/test').TestInfo): number {
 
 	// One site per playwright worker, and the worker index IS the site index.
 	//
-	// No offset and no wrapping. Half the sites are served under a base path and
-	// half at their root, so a worker exercises whichever shape its own site
-	// has; the shape belongs to the SITE, not to the project. An earlier version
-	// gave each shape its own project over half the pool, which capped
-	// parallelism at half the sites and left the rest idle, because playwright
-	// runs projects one after another rather than interleaving them.
+	// No offset and no wrapping: the shape belongs to the SITE, never to a
+	// project. An earlier version gave each shape its own project over half the
+	// pool, which capped parallelism at half the sites and left the rest idle.
 	//
 	// A site is not shareable: SEED_TAG derives from it and the cleanup helpers
 	// delete by that tag -- `MATCH (n) WHERE n.e2eSeed0 = true DETACH DELETE n`
@@ -119,16 +110,31 @@ function workerSlot(testInfo: import('@playwright/test').TestInfo): number {
  * The base path the site under test is served under, for a step that needs it.
  *
  * Derived from `baseURL` -- the origin this test's own fixture resolved -- and
- * NOT from siteBasePath() with no argument. That form falls back to
- * TEST_PARALLEL_INDEX, which is the playwright worker slot and knows nothing
- * about a project's workerOffset: in chromium-base-path the slot is 0 while the
- * browser is on w4, so it reported '' and every prefixed URL assertion failed
- * against a pattern built for the root.
+ * NOT from siteBasePath() with no argument, which falls back to
+ * TEST_PARALLEL_INDEX: a step is handed the site it runs on, and has no reason
+ * to trust a second source for it.
  */
 export function basePathOf(baseURL: string | undefined): string {
 	if (!baseURL) return '';
 	const worker = new URL(baseURL).hostname.match(/^w(\d+)\./);
 	return worker ? siteBasePath(Number(worker[1])) : siteBasePath();
+}
+
+/**
+ * The directory page of the site under test, base path included, so the `page`
+ * fixture passes it through untouched.
+ *
+ * Read from the site's directory, not written in the step: santelyon3 lists at
+ * /annuaire behind a welcome page while annuaire.medica.im and unipa list on
+ * their home, and a hardcoded path is right on one tenant only.
+ */
+export async function directoryPath(baseURL: string | undefined): Promise<string> {
+	const response = await fetch(`${new URL(baseURL!).origin}/api/v1/directory/`, {
+		headers: { Accept: 'application/json', 'Cache-Control': 'no-cache' }
+	});
+	if (!response.ok) throw new Error(`GET /api/v1/directory/ -> ${response.status}`);
+	const body = (await response.json()) as { setting?: { path?: string | null } };
+	return directoryPathOn(basePathOf(baseURL), body.setting?.path ?? '');
 }
 
 export const test = base.extend<{ baseURL: string; page: import('@playwright/test').Page }>({
@@ -141,8 +147,8 @@ export const test = base.extend<{ baseURL: string; page: import('@playwright/tes
 		const slot = workerSlot(testInfo);
 		// Published into the environment as well as returned, because eleven step
 		// files resolve their API origin at MODULE scope --
-		// `const API_ORIGIN = apiOrigin()` -- where no fixture exists yet and the
-		// project's workerOffset cannot be seen. Those files then fetched and
+		// `const API_ORIGIN = apiOrigin()` -- where no fixture exists yet. Those
+		// files then fetched and
 		// seeded against w0 while the browser drove w4, so a scenario looked for
 		// data on a site where it had never been created. That single mismatch
 		// accounts for most of the base-path failures on 15 Sep: the eleven files

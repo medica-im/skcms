@@ -90,6 +90,13 @@ SERVERS_STARTED_BY_RUN=0
 # nothing had bound since — the guard above was dead code and the 11 failures it
 # describes came back.
 SITE_CONTEXT="${SITE_CONTEXT:-lyon3}"
+
+# The layouts the BDD scenarios run in, one pass of the worker sites each
+# (scripts/e2e-workers.sh says what a layout is). route and proxied run every
+# scenario: a base path is a bug class of its own and only shows under one. home
+# runs the scenarios about the directory page only (@directory-page), because
+# that page moves between layouts and the rest of the suite does not care.
+BDD_LAYOUTS="${BDD_LAYOUTS:-route proxied home}"
 E2E_STOP_DEV_SERVER="${E2E_STOP_DEV_SERVER:-0}"
 PKG_MANAGER="${PKG_MANAGER:-pnpm}"
 
@@ -288,7 +295,10 @@ Key variables (override via env or $FRONTEND_DIR/.env.test-all):
   BACKEND_TEST_SERVICE=$BACKEND_TEST_SERVICE
   E2E_WORKERS=$E2E_WORKERS  E2E_STOP_AFTER=$E2E_STOP_AFTER
   PLAYWRIGHT_WORKERS=${PLAYWRIGHT_WORKERS:-<half the cores>}  (scenarios run at once; the limit is RAM)
-  BDD_PROJECT=${BDD_PROJECT:-<all>}  (one shape only: chromium-base-path | chromium-root)
+  BDD_PROJECT=${BDD_PROJECT:-<all>}  (one playwright project: chromium, chromium-serial, sites-<tenant>...)
+  BDD_LAYOUTS=$BDD_LAYOUTS  (the layouts of the worker sites the scenarios run in: route proxied home;
+             see scripts/e2e-workers.sh. @directory-page scenarios run on all three,
+             @welcome-page ones on route only, the rest on route and proxied)
   BDD_GREP=${BDD_GREP:-<all>}  (only the scenarios whose title matches; the run counts as partial)
   TEE_LOG=${TEE_LOG-<logs/test-all-DATE.log>}  (the run is also written here; follow it with
              tail -f logs/test-all-latest.log. TEE_LOG= turns it off)
@@ -869,7 +879,53 @@ release_servers() {
 trap 'start_dev_server' INT TERM
 trap 'start_dev_server; release_servers; restore_staging' EXIT
 
+# Make the worker sites one layout: their directories' Setting.path now, and
+# E2E_LAYOUT for e2e-workers.sh, which serves the layout's base path and skvar
+# (ensure_e2e_workers restarts them when the layout changed).
+use_layout() {
+    local layout="$1" row directory_path
+    row="$("$FRONTEND_DIR/scripts/e2e-workers.sh" layout "$layout")" || {
+        fail "unknown layout '$layout' in BDD_LAYOUTS"; return 1
+    }
+    directory_path="$(sed -n 's/^directory_path=//p' <<<"$row")"
+    export E2E_LAYOUT="$layout"
+    info "layout $layout: the worker directories are at '$directory_path'"
+    compose exec -T -e DIRECTORY_PATH="$directory_path" "$BACKEND_SHELL_SERVICE" \
+        python manage.py shell < "$FRONTEND_DIR/tests/fixtures/set_worker_directory_path.py" >/dev/null || {
+        fail "could not set the worker directories' path for the $layout layout"; return 1
+    }
+}
+
+# The playwright arguments that choose a layout's scenarios, one per line.
+# Every scenario runs on route and proxied; the ones about the welcome page
+# (@welcome-page) only where there is one; the ones about the directory page
+# (@directory-page) on all three. BDD_GREP narrows each further.
+layout_grep_args() {
+    local layout="$1" pattern="${BDD_GREP:-}"
+    case "$layout" in
+        home)
+            if [[ -n "$pattern" ]]; then
+                printf '%s\n' --grep "(?=.*@directory-page)(?=.*(?:$pattern))"
+            else
+                printf '%s\n' --grep "@directory-page"
+            fi
+            ;;
+        *)
+            [[ -n "$pattern" ]] && printf '%s\n' --grep "$pattern"
+            [[ "$layout" == "proxied" ]] && printf '%s\n' --grep-invert "@welcome-page"
+            ;;
+    esac
+    return 0
+}
+
 ensure_e2e_workers() {
+    # Servers up in another layout serve that layout's base path and skvar.
+    local current
+    current="$(cat "$FRONTEND_DIR/.e2e-workers/layout" 2>/dev/null)"
+    if [[ -n "$current" && "$current" != "${E2E_LAYOUT:-route}" ]]; then
+        info "worker dev servers serve the $current layout: restarting them as ${E2E_LAYOUT:-route}"
+        "$FRONTEND_DIR/scripts/e2e-workers.sh" stop >/dev/null 2>&1 || true
+    fi
     # Reused only if they serve this run's code: workers left up by a run in
     # another checkout — the developer's, or the snapshot worktree — answer
     # just the same, and the scenarios would test that tree instead.
@@ -966,9 +1022,10 @@ suite_typecheck() {
 # and the browser files are simply absent from the totals — 22 of 27 collected,
 # with nothing in the summary saying which five went missing.
 #
-# Emptying it costs the unit project nothing: its tests import `base` and assert
-# the relationship rather than a literal, so they hold at either value, and
-# scripts/typecheck-baselines.sh still exercises the real one per site.
+# Emptying it costs the unit project nothing, because the unit project runs a
+# second time under /annuaire (below), so each of its tests holds at a root and
+# at a base path. scripts/typecheck-baselines.sh still exercises the real one
+# per site.
 #
 # $1 = all runs the whole suite; $1 = own only the tests the checked-out skvar
 # branch carries (scripts/skvar-tests.sh). The rest give the same answer on
@@ -981,7 +1038,14 @@ suite_typecheck() {
 suite_unit() {
     local own runner=(npx vitest run)
     command -v xvfb-run >/dev/null 2>&1 && runner=(xvfb-run -a npx vitest run)
-    [[ "${1:-all}" == "all" ]] && { (cd "$FRONTEND_DIR" && BASE_PATH= "${runner[@]}"); return; }
+    if [[ "${1:-all}" == "all" ]]; then
+        (cd "$FRONTEND_DIR" && BASE_PATH= "${runner[@]}") || return 1
+        # A second pass of the unit project alone, under a base path: a test that
+        # builds a URL must hold at a domain root and under /annuaire, and the
+        # pass above only ever sees the first.
+        (cd "$FRONTEND_DIR" && BASE_PATH=/annuaire "${runner[@]}" --project unit)
+        return
+    fi
     own="$(cd "$FRONTEND_DIR" && scripts/skvar-tests.sh)" || return 1
     [[ -z "$own" ]] && { info "no tests of its own on this branch"; return 0; }
     local files
@@ -1047,18 +1111,15 @@ suite_bdd() {
     # rather than on anything it was written to check. Chromium is unaffected by
     # running under a display, so this is applied to the whole run rather than
     # to one project.
-    # BDD_PROJECT narrows the run to one playwright project, which is how you
-    # ask for a single SHAPE: chromium-base-path runs the 169 scenarios against
-    # the worker sites served under a prefix, chromium-root against those at
-    # their root. Unset, every project runs and each scenario is exercised in
-    # both shapes -- which is the point of the pair, so this is for iterating on
-    # one of them, not for a full check before a release.
+    # BDD_PROJECT narrows the run to one playwright project (chromium,
+    # chromium-serial, firefox-cropper, specs, sites-<tenant>...). The shape a
+    # scenario runs in is not a project but a LAYOUT of the worker sites, below.
     local project_args=()
     [[ -n "${BDD_PROJECT:-}" ]] && project_args=(--project "$BDD_PROJECT")
     # BDD_GREP narrows it to the scenarios whose title matches, for the same
     # purpose: the worker servers serve the snapshot, so a playwright run of
-    # one feature from the working tree would test the last run's code.
-    [[ -n "${BDD_GREP:-}" ]] && project_args+=(--grep "$BDD_GREP")
+    # one feature from the working tree would test the last run's code. It is
+    # joined to each layout's own filter in layout_grep_args.
 
     # No tee of its own: the whole run, this stage included, is already written
     # to the run log (see "Run log" below the argument parsing).
@@ -1069,7 +1130,7 @@ suite_bdd() {
         warn "xvfb-run not found; Firefox scenarios will fail without a display"
         info "install it with: sudo apt-get install xvfb"
     fi
-    # A phase BDD_GREP matches nothing in has not failed.
+    # A phase or a layout BDD_GREP matches nothing in has not failed.
     [[ -n "${BDD_GREP:-}" ]] && project_args+=(--pass-with-no-tests)
 
     # Two phases, never at once (PLAYWRIGHT_PHASE in playwright.config.ts): the
@@ -1083,12 +1144,16 @@ suite_bdd() {
     fi
 
     if (( run_workers )); then
-        if ensure_e2e_workers; then
-            info "playwright: every project but the site ones"
-            (cd "$FRONTEND_DIR" && PLAYWRIGHT_PHASE=workers "${runner[@]}" "${project_args[@]}") || rc=$?
-        else
-            rc=1
-        fi
+        local layout layout_args
+        for layout in $BDD_LAYOUTS; do
+            if use_layout "$layout" && ensure_e2e_workers; then
+                mapfile -t layout_args < <(layout_grep_args "$layout")
+                info "playwright: every project but the site ones, on the $layout layout"
+                (cd "$FRONTEND_DIR" && PLAYWRIGHT_PHASE=workers "${runner[@]}" "${project_args[@]}" "${layout_args[@]}") || rc=$?
+            else
+                rc=1
+            fi
+        done
         # Idle from here on: stopped now, so the site servers have the box.
         if (( run_sites )) && [[ "$E2E_STOP_AFTER" == "1" ]]; then
             info "stopping worker dev servers"

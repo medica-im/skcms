@@ -1,6 +1,6 @@
 import { expect } from '@playwright/test';
 import { createBdd } from 'playwright-bdd';
-import { test, basePathOf } from './fixtures';
+import { test, directoryPath } from './fixtures';
 import { cloneEntry, removeClonedEntry, seedPhone, clearApiCache, type ClonedEntry } from './seed';
 
 const { Given, When, Then, After } = createBdd(test);
@@ -39,7 +39,7 @@ const card = (page: Page) =>
 	page.locator(`[data-testid="entry-card"][data-entry-uid="${ctx.clone!.uid}"]`);
 
 When('I open the address book', async ({ page, baseURL }) => {
-	await page.goto(`${basePathOf(baseURL)}/annuaire`, { waitUntil: 'domcontentloaded' });
+	await page.goto(await directoryPath(baseURL), { waitUntil: 'domcontentloaded' });
 	// The list is filled in the browser: the card is there once the entries have arrived.
 	await expect(card(page)).toBeVisible({ timeout: 15_000 });
 });
@@ -104,9 +104,10 @@ Then("that entry's page opens", async ({ page }) => {
 
 // The card's own click handler navigates a moment after the control's: the page is given that
 // long to leave before it is called stayed.
-Then('I am still on the address book', async ({ page }) => {
+Then('I am still on the address book', async ({ page, baseURL }) => {
 	await expect(page.waitForURL(/\/e\//, { timeout: 1_500 })).rejects.toThrow();
-	await expect(page).toHaveURL(/\/annuaire\/?(\?.*)?$/);
+	const directory = (await directoryPath(baseURL)).replace(/\/$/, '');
+	await expect(page).toHaveURL((url) => url.pathname.replace(/\/$/, '') === directory);
 });
 
 Then("the facility's page opens", async ({ page }) => {

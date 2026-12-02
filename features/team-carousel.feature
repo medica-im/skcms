@@ -1,3 +1,4 @@
+@welcome-page
 Feature: Team carousel navigation
 
   The home page team carousel lets visitors browse the team. When there is more

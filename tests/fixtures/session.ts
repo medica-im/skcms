@@ -122,8 +122,8 @@ export function apiOrigin(workerIndex?: number): string {
 	// worker SITES were seeded: at 12 playwright workers this named w8..w11,
 	// which do not exist, and every step that seeds through the django shell
 	// died with "Site matching query does not exist". 17 call sites take this
-	// fallback -- most at module scope, where the project's workerOffset cannot
-	// be seen -- so the guard belongs here rather than at each of them.
+	// fallback -- most at module scope, where no fixture has run yet -- so the
+	// guard belongs here rather than at each of them.
 	//
 	// A caller that knows its own site (from baseURL) should still pass the
 	// index: clamping keeps the domain resolvable, it does not make it the
@@ -156,6 +156,15 @@ export function siteBasePath(workerIndex?: number): string {
 	const trimmed = raw.trim().replace(/\/$/, '');
 	if (!trimmed || trimmed === '/') return '';
 	return trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+}
+
+/**
+ * The directory page's path on a site: its base path, then the directory's
+ * Setting.path, which the app reads as the home page when empty
+ * (MobileSidebar.svelte). Tested in src/lib/e2e-directory-path.test.ts.
+ */
+export function directoryPathOn(basePath: string, settingPath: string): string {
+	return `${basePath}${settingPath || '/'}`;
 }
 
 /**

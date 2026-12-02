@@ -1,6 +1,6 @@
 import { expect } from '@playwright/test';
 import { createBdd } from 'playwright-bdd';
-import { test, basePathOf } from './fixtures';
+import { test, directoryPath } from './fixtures';
 import { cloneEntry, removeClonedEntry, clearApiCache, djangoShell, SEED_TAG, type ClonedEntry } from './seed';
 import { pick } from './entry-creation-flow.steps';
 
@@ -75,7 +75,7 @@ const map = (page: Page) => page.locator('.maplibregl-map').first();
 const markers = (page: Page) => page.locator('.maplibregl-marker');
 
 When('I open the address book on the map', async ({ page, baseURL }) => {
-	await page.goto(`${basePathOf(baseURL)}/annuaire?map`, { waitUntil: 'domcontentloaded' });
+	await page.goto(`${await directoryPath(baseURL)}?map`, { waitUntil: 'domcontentloaded' });
 	await expect(map(page).locator('canvas.maplibregl-canvas')).toBeVisible({ timeout: 15_000 });
 	// Two places on the map: the far entry's and the site's own.
 	await expect.poll(() => markers(page).count(), { timeout: 15_000 }).toBeGreaterThan(1);

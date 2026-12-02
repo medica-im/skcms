@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, basePathOf } from '../steps/fixtures';
 
 /**
  * Google is the only way to sign in.
@@ -7,8 +7,8 @@ import { test, expect } from '@playwright/test';
  * when no button shows it, so the list Auth.js serves is what is checked, not
  * the sign-in page.
  */
-test('the site offers Google sign-in and nothing else', async ({ request }) => {
-	const response = await request.get('/auth/providers');
+test('the site offers Google sign-in and nothing else', async ({ request, baseURL }) => {
+	const response = await request.get(`${basePathOf(baseURL)}/auth/providers`);
 	expect(response.ok()).toBe(true);
 	expect(Object.keys(await response.json())).toEqual(['google']);
 });

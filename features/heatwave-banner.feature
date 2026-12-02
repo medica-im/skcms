@@ -1,3 +1,4 @@
+@welcome-page
 Feature: Dismissing the heatwave banner
 
   During a heatwave, Météo France vigilance is announced by a banner on the home

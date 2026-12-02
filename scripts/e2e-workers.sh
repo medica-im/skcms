@@ -42,34 +42,55 @@ DOMAIN_TEMPLATE="w{i}.dev.medica.im"
 TEMPLATE_ENV="${E2E_TEMPLATE_ENV:-.env.dev.sante-gadagne.fr}"
 RUN_DIR=".e2e-workers"
 
-# The worker pool is split in half: the LOWER half is served at its root, the
-# UPPER half under a base path.
+# Every worker is served in ONE layout at a time, chosen by E2E_LAYOUT (default
+# route) and run again for each layout by scripts/test-all.sh.
 #
-# Both shapes have to be exercised by EVERY scenario, not by whichever ones
-# happened to land on a particular worker. A site proxied under a subdirectory
-# of a host whose root belongs to something else (unipa at /annuaire behind
-# WordPress) is the hardest shape we ship: a URL the app builds without the
-# prefix reaches that other thing rather than the app, so those bugs appear
-# there and nowhere else. /web/entries rendering "Aucune entrée" on a directory
-# of 59 was found by hand on 14 Sep 2026, because every worker was then served
-# at its root and no scenario could see it.
+# A layout is the three facts that make the shipped sites differ where it
+# matters to a page:
+#   base_path       the prefix the site is served under: unipa.fr proxies
+#                   /annuaire to the app behind a WordPress that owns its root,
+#                   and a URL built without the prefix reaches that other thing.
+#                   /web/entries rendering "Aucune entrée" on a directory of 59
+#                   was found by hand on 14 Sep 2026 for want of a worker there.
+#   directory_path  Setting.path, where the directory page is: a page of its own
+#                   behind a welcome page (santelyon3.fr, gadagne, vedene, msp)
+#                   or the home page (annuaire.medica.im, unipa.fr).
+#   context         the dev.yml tenant whose skvar branch the worker renders,
+#                   so the pages of that tenant are the ones under test.
 #
-# playwright.config.ts pairs this with two projects -- chromium-root and
-# chromium-base-path -- which run the same scenarios twice, each pinned to the
-# half that has its shape. So the split here and the projects there must agree:
-# E2E_WORKERS is the TOTAL, and half of it is the pool each project draws from.
+#   route    ''          /annuaire  lyon3     like santelyon3.fr
+#   home     ''          /          annuaire  like annuaire.medica.im
+#   proxied  /annuaire   /          unipa     like unipa.fr
 #
-# An odd count gives the extra worker to the baseless half, so a run with
-# E2E_WORKERS=1 still starts something rather than nothing.
-BASE_PATH_VALUE="${E2E_WORKER_BASE_PATH-/annuaire}"
-ROOT_WORKERS=$(( (WORKERS + 1) / 2 ))
+# Not one layout per half of the pool: a worker's site is its playwright worker
+# index (steps/fixtures.ts, steps/seed.ts, and eleven step files that read it
+# when they load), so a project cannot be given its own sites. The pool serves
+# one layout, and the suite is run once per layout.
+LAYOUT="${E2E_LAYOUT:-route}"
 
-# The base path this worker is served under, empty for the lower half. The suite
-# reads the same answer from the worker's own .env file (basePathForHost in
-# tests/fixtures/session.ts), so the two cannot drift.
-worker_base_path() {
-    (( $1 >= ROOT_WORKERS )) && printf '%s' "$BASE_PATH_VALUE" || printf ''
+# One row of the table: base_path, directory_path, context.
+layout_row() {
+    case "$1" in
+        route)   echo "|/annuaire|lyon3" ;;
+        home)    echo "|/|annuaire" ;;
+        proxied) echo "/annuaire|/|unipa" ;;
+        *) echo "unknown layout '$1' (route, home or proxied)" >&2; return 1 ;;
+    esac
 }
+
+layout_field() {
+    local row; row="$(layout_row "$LAYOUT")" || exit 1
+    case "$1" in
+        base_path)      printf '%s' "${row%%|*}" ;;
+        directory_path) row="${row#*|}"; printf '%s' "${row%%|*}" ;;
+        context)        printf '%s' "${row##*|}" ;;
+    esac
+}
+
+# The base path every worker is served under. The suite reads the same answer
+# from the worker's own .env file (basePathForHost in tests/fixtures/session.ts),
+# so the two cannot drift.
+worker_base_path() { layout_field base_path; }
 
 # sed rather than bash substitution: ${var/{i}/$n} does not expand the braces
 # reliably here and silently produced "w{i.dev.medica.im}", which every worker
@@ -143,6 +164,25 @@ start() {
     [[ -f "$TEMPLATE_ENV" ]] || { echo "error: template env $TEMPLATE_ENV not found" >&2; exit 1; }
     mkdir -p "$RUN_DIR"
 
+    # Workers left up in another layout serve that layout's base path and skvar:
+    # reusing them would test the wrong shape while looking like a pass.
+    if [[ -f "$RUN_DIR/layout" && "$(cat "$RUN_DIR/layout")" != "$LAYOUT" ]]; then
+        echo "workers are serving the $(cat "$RUN_DIR/layout") layout: restarting them as $LAYOUT"
+        stop
+    fi
+    echo "$LAYOUT" > "$RUN_DIR/layout"
+
+    # The routes of the layout's tenant, as the site servers get theirs
+    # (scripts/site-routes.sh): without them a worker renders whichever skvar
+    # branch the checkout happens to be on. ROUTES_DIR and SKVAR_DIR.
+    local routes_env context
+    context="$(layout_field context)"
+    routes_env="$("$REPO_ROOT/scripts/site-routes.sh" "$context")" || {
+        echo "error: no routes for the $context tenant (layout $LAYOUT)" >&2; exit 1
+    }
+    local ROUTES_DIR SKVAR_DIR
+    eval "$routes_env"
+    echo "layout $LAYOUT: tenant $context, base path '$(layout_field base_path)', directory at '$(layout_field directory_path)'"
 
     for ((i = 0; i < WORKERS; i++)); do
         local domain port env_file
@@ -183,6 +223,7 @@ start() {
         #
         # An env var read by vite.config.ts, not a --cacheDir flag: Vite 7 has
         # no such CLI option and exits with "Unknown option `--cacheDir`".
+        ROUTES_DIR="$ROUTES_DIR" SKVAR_DIR="$SKVAR_DIR" \
         SVELTEKIT_OUT_DIR=".svelte-kit-w$i" \
         PARAGLIDE_OUT_DIR="./src/paraglide-w$i" \
         VITE_CACHE_DIR=".vite-w$i" \
@@ -251,5 +292,11 @@ case "${1:-}" in
     stop) stop ;;
     status) status ;;
     restart) stop; start ;;
-    *) echo "usage: $0 {start|stop|status|restart} [workers]" >&2; exit 1 ;;
+    layout)
+        LAYOUT="${2:?usage: $0 layout <route|home|proxied>}"
+        layout_row "$LAYOUT" >/dev/null || exit 1
+        printf 'base_path=%s\ndirectory_path=%s\ncontext=%s\n' \
+            "$(layout_field base_path)" "$(layout_field directory_path)" "$(layout_field context)"
+        ;;
+    *) echo "usage: $0 {start|stop|status|restart} [workers] | layout <name>" >&2; exit 1 ;;
 esac

@@ -22,11 +22,10 @@ Given('the home page team section is displayed', async ({ page }) => {
 // Resolved PER TEST, from that test's own baseURL, not once at module scope.
 //
 // `apiOrigin()` with no argument falls back to TEST_PARALLEL_INDEX, which is
-// playwright's worker slot and knows nothing about a project's workerOffset or
-// the size of the site pool: at 12 playwright workers it named w8..w11, which
+// playwright's worker slot and knows nothing about the size of the site pool:
+// at 12 playwright workers it named w8..w11, which
 // are not seeded, and every scenario here died with "Site matching query does
-// not exist". Module scope cannot see the offset, so the lookup has to happen
-// where baseURL is available.
+// not exist". So the lookup has to happen where baseURL is available.
 const siteDomainFor = (baseURL: string | undefined) =>
 	process.env.SEED_SITE_DOMAIN ?? new URL(baseURL ?? apiOrigin()).hostname;
 

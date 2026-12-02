@@ -1,3 +1,4 @@
+@directory-page
 Feature: The address book's map frames the entries it lists
 
   On the map view, choosing a category (or a commune, a facility, a tag) changes

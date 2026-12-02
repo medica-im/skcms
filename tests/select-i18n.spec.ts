@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../steps/fixtures';
 import { addSessionCookie } from '../steps/common.steps';
 
 /**
