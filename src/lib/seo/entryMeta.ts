@@ -9,8 +9,9 @@ export interface EntryMetaSource {
 	name: string;
 	effector_type: { label: string | null; name?: string | null; raw_label?: string | null };
 	facility?: { name?: string | null } | null;
-	address?: { city?: string | null } | null;
-	department?: { code?: string | null } | null;
+	address?: { city?: string | null; department?: { code?: string | null; name?: string | null } | null } | null;
+	/** The list row's, for a backend whose address does not carry the département yet. */
+	department?: { code?: string | null; name?: string | null } | null;
 }
 
 /** The public address of an entry page: never the backend's host. */
@@ -31,9 +32,14 @@ export function entryTitle(entry: EntryMetaSource): string {
 /** The full occupation, then the facility and the place. */
 export function entryDescription(entry: EntryMetaSource): string {
 	const city = entry.address?.city;
-	const department = entry.department?.code;
-	const place = [entry.facility?.name, city && department ? `${city} (${department})` : city]
-		.filter(Boolean)
-		.join(', ');
+	const { name, code } = entry.address?.department ?? entry.department ?? {};
+	const locality = !city
+		? undefined
+		: name
+			? `${city}, ${name}${code ? ` (${code})` : ''}`
+			: code
+				? `${city} (${code})`
+				: city;
+	const place = [entry.facility?.name, locality].filter(Boolean).join(', ');
 	return `${entry.name}, ${fullOccupation(entry.effector_type)}${place ? ` — ${place}` : ''}.`;
 }

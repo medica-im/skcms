@@ -1,10 +1,9 @@
 <script lang="ts">
-    import { serializeSchema } from '#lib/utils/json-ld.ts'
-    import type { Schema } from '#lib/utils/json-ld.ts'
-  
-    export let schema: Schema
-  </script>
-  
-  <svelte:head>
-    {@html serializeSchema(schema)}
-  </svelte:head>
+	import JsonLd from 'svelte-meta-tags/JsonLd.svelte';
+	import type { JsonLdProps } from 'svelte-meta-tags';
+
+	/** The builders in $lib/seo return plain objects: their tests, not schema-dts' huge unions, hold their shape. */
+	let { schema }: { schema?: object } = $props();
+</script>
+
+<JsonLd schema={schema as JsonLdProps['schema']} />

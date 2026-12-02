@@ -88,6 +88,20 @@ describe('entryDescription', () => {
 		);
 	});
 
+	// "Indre-et-Loire" is what someone asks for; "37" is only what the postcode says.
+	it('names the département when the address has it', () => {
+		const tours = {
+			...pischedda,
+			name: 'SALSAC Laurent',
+			facility: { name: 'Cabinet Victor Hugo' },
+			address: { city: 'Joué-lès-Tours', department: { code: '37', name: 'Indre-et-Loire' } },
+			department: undefined
+		};
+		expect(entryDescription(tours)).toBe(
+			'SALSAC Laurent, infirmière en pratique avancée — Cabinet Victor Hugo, Joué-lès-Tours, Indre-et-Loire (37).'
+		);
+	});
+
 	it('leaves out what the entry does not have', () => {
 		const bare = { ...pischedda, facility: null, department: null };
 		expect(entryDescription(bare)).toBe(

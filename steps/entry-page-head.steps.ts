@@ -6,7 +6,7 @@ import { cloneEntry, removeClonedEntry, type ClonedEntry } from './seed';
 const { Given, When, Then, After } = createBdd(test);
 
 /** Per-scenario state. */
-const ctx: { clone?: ClonedEntry } = {};
+export const ctx: { clone?: ClonedEntry } = {};
 
 After(async () => {
 	if (!ctx.clone) return;

@@ -7,6 +7,9 @@ export interface Address {
 	building: string | null;
 	city: string;
 	department_code?: string | null;
+	/** Of the commune the facility is in; what tells "Indre-et-Loire" to a machine reading "37300". */
+	department?: { code: string; name: string } | null;
+	region?: { code: string; name: string } | null;
 	country: string;
 	facility_uid: string;
 	geographical_complement: string | null;
@@ -50,6 +53,7 @@ export interface Facility {
 	organizations: any[];
 	resource_uri: string;
 	slug: string;
+	siret?: string | null;
 	socialnetworks: SocialNetwork[] | null;
 	websites: Website[] | null;
 	avatar: Avatar | null;

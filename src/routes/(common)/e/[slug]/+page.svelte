@@ -2,6 +2,7 @@
 	import { page } from '$app/state';
 	import { invalidate } from '$app/navigation';
 	import { onMount } from 'svelte';
+	import LDTag from '#lib/Schema/LDTag.svelte';
 
 	let { data } = $props();
 
@@ -22,9 +23,10 @@
 
 <svelte:head>
 	<title>{title}</title>
-	<meta name="description" content={data.description} />
 	<link rel="canonical" href={data?.canonicalUrl} />
 </svelte:head>
+
+<LDTag schema={data.jsonLd} />
 
 <section id="programs" class="bg-surface-100-800-token programs-gradient">
 	<div class="section-container place-items-center">

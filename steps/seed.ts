@@ -18,8 +18,8 @@ const COMPOSE_FILE = 'docker-compose-development.yml';
 // The worker SITE this process seeds against, not playwright's worker slot.
 //
 // TEST_PARALLEL_INDEX counts playwright workers; the site is chosen by
-// steps/fixtures.ts from the project's workerOffset. With two projects over one
-// site pool those differ: a scenario running on w4 tagged its data `e2eSeed0`
+// steps/fixtures.ts. They were once different numbers (two projects over one
+// site pool): a scenario running on w4 tagged its data `e2eSeed0`
 // and then looked for it on w4's site, where it had never been created. The
 // data was on disk under the other tag the whole time -- 2582 files under
 // e2eSeed0 against 35 under e2eSeed4 -- which is what made it read as "the
@@ -485,8 +485,13 @@ export async function seedPhone(options: {
 	entryUid: string;
 	phone?: string;
 	type?: string;
+	/** Who may see the number, by role name; every role when left out. */
+	roles?: string[];
 }): Promise<void> {
-	const { entryUid, phone = '0102030405', type = 'W' } = options;
+	const { entryUid, phone = '0102030405', type = 'W', roles } = options;
+	const roleSet = roles
+		? `Role.objects.filter(name__in=${JSON.stringify(roles)})`
+		: 'Role.objects.all()';
 	const out = await djangoShell(`
 from addressbook.models import Contact, PhoneNumber
 from access.models import Role
@@ -496,7 +501,7 @@ p, _ = PhoneNumber.objects.get_or_create(
     contact=c, phone="${phone}", type="${type}",
     defaults={"public_visible": True, "contact_visible": True},
 )
-p.roles.set(Role.objects.all())
+p.roles.set(${roleSet})
 p.save()
 print("PHONE_SET", p.pk, p.phone, p.roles.count())
 `);

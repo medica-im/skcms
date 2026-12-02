@@ -99,6 +99,27 @@ export async function checkSitemap(site: SiteName) {
 		});
 	}
 
+	// What a sampled entry's page says about itself: the address the sitemap gives is the one it
+	// declares, it carries one description, and its structured data parses and names that address.
+	for (const loc of own.filter((loc) => ENTRY.test(belowBase(loc))).slice(0, SAMPLE)) {
+		const html = await (await fetch(loc, { signal: AbortSignal.timeout(60_000) })).text();
+		const canonical = html.match(/<link rel="canonical" href="([^"]*)"/)?.[1];
+		if (canonical !== loc) problems.push(`${loc}: declares ${canonical} as its address`);
+		const descriptions = html.match(/<meta name="description"/g)?.length ?? 0;
+		if (descriptions !== 1) problems.push(`${loc}: has ${descriptions} meta descriptions, not 1`);
+		const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+		if (blocks.length !== 1) {
+			problems.push(`${loc}: has ${blocks.length} blocks of structured data, not 1`);
+			continue;
+		}
+		try {
+			const { url } = JSON.parse(blocks[0][1]);
+			if (url !== loc) problems.push(`${loc}: its structured data names ${url}`);
+		} catch {
+			problems.push(`${loc}: its structured data is not JSON`);
+		}
+	}
+
 	// What the site's own navigation leads to, from its home page.
 	const home = await fetch(`${origin}${base}/`, { signal: AbortSignal.timeout(60_000) });
 	expect(home.status, `${origin}${base}/`).toBe(200);

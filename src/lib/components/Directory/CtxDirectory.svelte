@@ -50,6 +50,9 @@
 		tagOfF,
 	} from '#lib/store/directoryStore.ts';
 	import FullDirectory from './FullDirectory.svelte';
+	import LDTag from '#lib/Schema/LDTag.svelte';
+	import { directoryJsonLd } from '#lib/seo/directoryJsonLd.ts';
+	import { base } from '#lib/utils/base.ts';
 	import type {
 		Entry,
 		AddressFeature,
@@ -265,11 +268,25 @@
 	const tagOf = $derived.by(() => {
 		return tagOfF(rNarrowed, $selectFacility, $selectCategories, $selectCommunes, $selectDepartment, );
 	});
+	// Never the filtered address: every filter of the list canonicalizes to the list.
+	const canonicalUrl = $derived(`${page.url.origin}${page.url.pathname}`);
+	const jsonLd = $derived(
+		page.data.organization
+			? directoryJsonLd({
+					origin: page.url.origin,
+					base: base(),
+					url: canonicalUrl,
+					organization: page.data.organization
+				})
+			: undefined
+	);
 </script>
 
 <svelte:head>
-	<link rel="canonical" href="{page.url.origin}{page.url.pathname}" />
+	<link rel="canonical" href={canonicalUrl} />
 </svelte:head>
+
+<LDTag schema={jsonLd} />
 
 <FullDirectory
 		{data}

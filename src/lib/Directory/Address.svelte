@@ -33,6 +33,9 @@
 				<div><b>{data.city || 'MISSING ADDRESS FIELD: CITY'}</b></div>
 			</div>
 		</li>
+		{#if data.department?.name}
+			<li>{data.department.name}</li>
+		{/if}
 		{#if data.latitude && data.longitude}
 		{#if distance}
 			<li>

@@ -32,6 +32,8 @@ export interface Type {
 	nature?: Nature | null;
 	/** Its entries have no premises of their own (a help line): no address, map or facility link. */
 	immaterial?: boolean;
+	/** The schema.org type of an organization of this type (Pharmacy, Hospital…), set in the console. */
+	schema_org?: string | null;
 }
 
 export type Nature = 'profession' | 'service' | 'activity';
@@ -162,6 +164,8 @@ export interface RelatedEntry {
 export interface EntryFull extends Partial<EntryFacets> {
 	/** What the service offers, for whom and on what terms, in the site's language. */
 	description?: string | null;
+	/** The legal identity of the organization the entry is. */
+	siren?: string | null;
 	/** The entry that runs this one, if any. */
 	run_by?: RelatedEntry | null;
 	/** The entries this one runs. */

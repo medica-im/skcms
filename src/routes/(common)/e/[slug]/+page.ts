@@ -10,6 +10,7 @@ import { fetchCareHome } from '#lib/utils/fetchCareHome.ts';
 import type { EntryFull, Entry } from '#lib/store/directoryStoreInterface.ts';
 import { base } from '#lib/utils/base.ts';
 import { entryCanonicalUrl, entryDescription, entryTitle } from '#lib/seo/entryMeta.ts';
+import { entryImageUrl, entryJsonLd } from '#lib/seo/entryJsonLd.ts';
 
 export const load: PageLoad = async ({ fetch, params, depends, parent, data, url }) => {
 	depends('entry:now');
@@ -77,14 +78,30 @@ export const load: PageLoad = async ({ fetch, params, depends, parent, data, url
 		effector_type: { ...fullentry.effector_type, raw_label: listed?.effector_type?.raw_label },
 		department: listed?.department
 	};
+	// The public origin, never variables.BASE_URI: that is the backend's
+	// address, and made every unipa.fr/annuaire entry page declare
+	// https://ipa.medica.im/e/<slug> as its real address.
+	const canonicalUrl = entryCanonicalUrl(url.origin, base(), params.slug);
+	const title = entryTitle(metaSource);
+	const description = entryDescription(metaSource);
+	const site = { origin: url.origin, base: base() };
 	return {
 		componentData,
 		component,
-		// The public origin, never variables.BASE_URI: that is the backend's
-		// address, and made every unipa.fr/annuaire entry page declare
-		// https://ipa.medica.im/e/<slug> as its real address.
-		canonicalUrl: entryCanonicalUrl(url.origin, base(), params.slug),
-		title: entryTitle(metaSource),
-		description: entryDescription(metaSource)
+		canonicalUrl,
+		title,
+		description,
+		jsonLd: entryJsonLd(fullentry, {
+			...site,
+			canonicalUrl,
+			schedules: data?.schedules ?? []
+		}),
+		// The share card, which also carries the page's one meta description.
+		card: {
+			title,
+			description,
+			image_url: entryImageUrl(fullentry, site),
+			image_alt: fullentry.name
+		}
 	};
 };

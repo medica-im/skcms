@@ -19,6 +19,8 @@ export interface Organization {
 	formatted_name_definite_article: string;
 	website_title: string;
 	website_description: string;
+	/** A path under the site, not an address. */
+	logo?: string | null;
 	category: {
 		id: number;
 		name: string;

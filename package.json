@@ -47,7 +47,7 @@
 		"postcss-load-config": "^6.0.1",
 		"prettier": "^3.9.10",
 		"prettier-plugin-tailwindcss": "^0.7.4",
-		"schema-dts": "^1.1.5",
+		"schema-dts": "^2.1.0",
 		"svelte": "^5.57.3",
 		"svelte-check": "^4.7.7",
 		"svelte-copy": "^2.0.0",
@@ -92,6 +92,7 @@
 		"svelte-intersection-observer": "^1.2.0",
 		"svelte-light-carousel": "^2.0.1",
 		"svelte-maplibre": "2.0.1",
+		"svelte-meta-tags": "5.0.3",
 		"svelte-select": "^6.0.0",
 		"video.js": "^8.24.2",
 		"videojs-contrib-quality-levels": "^4.1.0"
