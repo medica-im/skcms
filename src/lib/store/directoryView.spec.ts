@@ -144,6 +144,10 @@ describe('each selector on its own', () => {
 		expect(names({ term: 'benali' })).toEqual(['Farid Benali']);
 	});
 
+	it('term takes several words in any order', () => {
+		expect(names({ term: 'martin alice' })).toEqual(['Alice Martin']);
+	});
+
 	it('tags require every selected tag, not merely one', () => {
 		// Bruno alone carries both; Alice has onco, Damien and Hugo geria.
 		expect(names({ tags: [TAG_ONCO, TAG_GERIA] })).toEqual(['Bruno Lopez']);

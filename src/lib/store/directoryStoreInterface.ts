@@ -121,6 +121,8 @@ export interface Entry extends Partial<EntryFacets> {
 	facility: Facility;
 	gender: string | null;
 	label: string;
+	/** What the company register calls the entry; searched by the text box, never shown. */
+	legal_name?: string | null;
 	memberships: string[];
 	name: string;
 	phones: Phone[];

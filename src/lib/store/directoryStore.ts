@@ -3,6 +3,7 @@ import { ORIGIN } from '#lib/utils/origin.ts';
 import haversine from 'haversine-distance';
 import type { Situation } from '#lib/store/directoryStoreInterface.ts';
 import { uniq } from '#lib/utils/utils.ts';
+import { matchesTerm } from './entrySearch.ts';
 import type { Writable } from 'svelte/store';
 import type {
 	Entry,
@@ -194,11 +195,7 @@ export const filteredEntriesF = (
 				}
 			})
 			.filter(function (x) {
-				if (term == '') {
-					return true;
-				} else {
-					return normalize(x.name).includes(normalize(term));
-				}
+				return matchesTerm(x, term);
 			})
 			.filter(function (x) {
 				if (selectTags === null) {
