@@ -7,9 +7,14 @@ ENV PROTOCOL_HEADER=x-forwarded-proto
 ENV HOST_HEADER=x-forwarded-host
 RUN corepack enable && npm install -g corepack@latest
 WORKDIR /app
-COPY . .
+# Only what pnpm install reads, so the install layer is reused until a dependency
+# changes. Copying the whole tree first made it differ for every site (each one
+# builds from its own skvar) and for every edit, and reinstalled everything each time.
+COPY package.json pnpm-lock.yaml .npmrc ./
+COPY patches ./patches
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
     pnpm install --frozen-lockfile
+COPY . .
 
 # --- ÉTAPE 2 : Build de l'application ---
 FROM base AS builder
