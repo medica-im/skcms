@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { page } from '$app/state';
 	import Fa from 'svelte-fa';
 	import {
 		faMobileScreen,
@@ -10,8 +9,8 @@
 	} from '@fortawesome/free-solid-svg-icons';
 	import Distance from '#lib/Directory/Distance.svelte';
 	import { osmUrl } from './osmUrl.ts';
-	let { data } = $props();
-	const displayNavigation = $derived(page.data?.directory?.setting?.list_navigation);
+	/** `navigation`: the OSM and Google Maps buttons, a setting of the directory the card belongs to. */
+	let { data, navigation = false }: { data: any; navigation?: boolean } = $props();
 </script>
 
 <ul class="list">
@@ -35,7 +34,7 @@
 				<Distance uid={data.facility_uid} />
 			</div>
 		</li>
-		{#if displayNavigation}
+		{#if navigation}
 		<li>
 			<div class="flex space-x-4">
 				<div>

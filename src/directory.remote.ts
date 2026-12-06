@@ -78,6 +78,22 @@ export const setDirectoryMinimumRole = command(MinimumRole, ({ uid, minimum_role
 	patchDirectory(uid, { minimum_role })
 );
 
+const CardDisplayChange = z.object({
+	uid: z.string(),
+	card_address: z.enum(['link', 'address']).optional(),
+	list_navigation: z.boolean().optional()
+});
+
+/**
+ * How the cards of a directory show an entry's place, and whether the full
+ * address carries map buttons — superusers and administrators. Only what is
+ * sent changes. The cards read it from the directory endpoint at each page
+ * load, so there is no cache to clear.
+ */
+export const setCardDisplay = command(CardDisplayChange, ({ uid, ...change }) =>
+	patchDirectory(uid, change)
+);
+
 /**
  * The categories a directory offers at entry creation — superusers and
  * administrators. One change at a time, never "replace with this set": two

@@ -2,10 +2,10 @@
 	import { page } from '$app/state';
 	import * as m from '$msgs';
 	import { capitalizeFirstLetter } from '#lib/helpers/stringHelpers.ts';
-	import DirectorySettingsRow from '#lib/Web/Directory/DirectorySettingsRow.svelte';
+	import { base } from '#lib/utils/base.ts';
 	import { getDirectorySettings } from '../../../../directory.remote';
 
-	/** This site's directories and their settings — superusers only. */
+	/** This site's directories and their settings — superusers and administrators. */
 	const directories = $derived(await getDirectorySettings());
 </script>
 
@@ -28,7 +28,32 @@
 	{:else}
 		<ul class="space-y-4">
 			{#each directories as directory (directory.uid)}
-				<DirectorySettingsRow {directory} />
+				<li
+					class="card p-4"
+					data-testid="directory-item"
+					data-directory={directory.name}
+					data-main={directory.main}
+				>
+					<a
+						href="{base()}/web/directories/{directory.uid}"
+						class="unstyled flex min-h-11 flex-wrap items-center justify-between gap-2"
+					>
+						<span class="space-y-1">
+							<span class="block h4 underline underline-offset-4">
+								{directory.display_name ?? directory.name}
+							</span>
+							<span class="block text-surface-600-300-token">
+								<code class="code">{directory.name}</code>
+								{#if directory.owner}
+									· {m.DIRECTORIES_OWNER({ label: directory.owner.label ?? directory.owner.uid })}
+								{/if}
+							</span>
+						</span>
+						{#if directory.main}
+							<span class="badge variant-soft-primary text-base">{m.DIRECTORIES_MAIN_BADGE()}</span>
+						{/if}
+					</a>
+				</li>
 			{/each}
 		</ul>
 	{/if}

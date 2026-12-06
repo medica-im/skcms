@@ -15,6 +15,7 @@ import { page } from 'vitest/browser';
 const remote = vi.hoisted(() => ({
 	setListOwnerEntry: vi.fn(),
 	setDirectoryMinimumRole: vi.fn(),
+	setCardDisplay: vi.fn(),
 	offerEffectorType: vi.fn(),
 	withdrawEffectorType: vi.fn(),
 	withdrawAllEffectorTypes: vi.fn()
@@ -27,7 +28,7 @@ vi.mock('#lib/Web/EffectorTypeSelect.svelte', async () => ({
 	default: (await import('../Entry/EffectorTypeSelectStub.svelte')).default
 }));
 
-import DirectorySettingsRow from './DirectorySettingsRow.svelte';
+import DirectorySettingsPanel from './DirectorySettingsPanel.svelte';
 import type { DirectorySettings } from '#lib/interfaces/v2/directory.ts';
 
 const directory = (overrides: Partial<DirectorySettings> = {}): DirectorySettings => ({
@@ -39,6 +40,8 @@ const directory = (overrides: Partial<DirectorySettings> = {}): DirectorySetting
 	effector_types: [],
 	main: false,
 	minimum_role: 'anonymous' as const,
+	card_address: 'link' as const,
+	list_navigation: false,
 	...overrides
 });
 
@@ -49,15 +52,15 @@ beforeEach(() => {
 	remote.setDirectoryMinimumRole.mockReset();
 });
 
-describe('DirectorySettingsRow: who may see it', () => {
+describe('DirectorySettingsPanel: who may see it', () => {
 	it('shows a sibling directory’s current minimum role', async () => {
-		render(DirectorySettingsRow, { props: { directory: directory({ minimum_role: 'staff' }) } });
+		render(DirectorySettingsPanel, { props: { directory: directory({ minimum_role: 'staff' }) } });
 
 		await expect.element(selector()).toHaveValue('staff');
 	});
 
 	it('says the main directory is always public, and offers no choice', async () => {
-		render(DirectorySettingsRow, { props: { directory: directory({ main: true }) } });
+		render(DirectorySettingsPanel, { props: { directory: directory({ main: true }) } });
 
 		await expect
 			.element(page.getByText('Annuaire principal du site : toujours public.'))
@@ -67,7 +70,7 @@ describe('DirectorySettingsRow: who may see it', () => {
 
 	it('saves a change at once and says so', async () => {
 		remote.setDirectoryMinimumRole.mockResolvedValue({ success: true, status: 200 });
-		render(DirectorySettingsRow, { props: { directory: directory() } });
+		render(DirectorySettingsPanel, { props: { directory: directory() } });
 
 		await selector().selectOptions('staff');
 
@@ -80,7 +83,7 @@ describe('DirectorySettingsRow: who may see it', () => {
 
 	it('puts the old value back when the change is refused', async () => {
 		remote.setDirectoryMinimumRole.mockResolvedValue({ success: false, status: 409 });
-		render(DirectorySettingsRow, { props: { directory: directory() } });
+		render(DirectorySettingsPanel, { props: { directory: directory() } });
 
 		await selector().selectOptions('staff');
 
@@ -90,14 +93,21 @@ describe('DirectorySettingsRow: who may see it', () => {
 
 	it('is not offered to administrators', async () => {
 		state.page.data.user.role = 'administrator';
-		render(DirectorySettingsRow, { props: { directory: directory() } });
+		render(DirectorySettingsPanel, { props: { directory: directory() } });
 
 		await expect.element(page.getByRole('heading', { name: 'Santé mentale' })).toBeVisible();
 		await expect.element(selector()).not.toBeInTheDocument();
 	});
 
+	it('offers administrators what the cards show of the place, which is theirs to set', async () => {
+		state.page.data.user.role = 'administrator';
+		render(DirectorySettingsPanel, { props: { directory: directory() } });
+
+		await expect.element(page.getByRole('radio', { name: 'Adresse complète' })).toBeVisible();
+	});
+
 	it('is a 44px target', async () => {
-		render(DirectorySettingsRow, { props: { directory: directory() } });
+		render(DirectorySettingsPanel, { props: { directory: directory() } });
 
 		await expect.element(selector()).toBeVisible();
 		expect(selector().element().getBoundingClientRect().height).toBeGreaterThanOrEqual(44);

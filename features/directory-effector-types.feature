@@ -32,6 +32,7 @@ Feature: A directory may limit the categories offered when an entry is created
     Scenario: The categories added on the directories page are the only ones offered
       Given I am signed in with the role "administrator"
       When I open the directories page
+      And I open this site's directory page
       And I edit the directory's categories
       And I add the category "infirmière"
       And I add the category "sage-femme"
@@ -45,6 +46,7 @@ Feature: A directory may limit the categories offered when an entry is created
       Given this site's directory offers only "infirmière, sage-femme"
       And I am signed in with the role "administrator"
       When I open the directories page
+      And I open this site's directory page
       Then the directories page shows the categories "infirmière, sage-femme"
       When I edit the directory's categories
       And I remove all the categories
@@ -72,6 +74,7 @@ Feature: A directory may limit the categories offered when an entry is created
       And I am signed in with the role "administrator"
       And the window is 390 by 844
       When I open the directories page
+      And I open this site's directory page
       And I edit the directory's categories
       Then the categories' controls are at least 44 pixels tall
       And the categories overlay fits the screen

@@ -13,6 +13,12 @@ export interface DirectorySettings {
 	main: boolean;
 	/** The least role that may list it when reached as a sibling (?directory=). */
 	minimum_role: MinimumRole;
+	/** What a card shows of an entry's place: a link to its facility, or its full address. */
+	card_address: CardAddress;
+	/** The OSM and Google Maps buttons on the full address of a card. */
+	list_navigation: boolean;
 }
+
+export type CardAddress = 'link' | 'address';
 
 export type MinimumRole = 'anonymous' | 'staff' | 'administrator' | 'superuser';

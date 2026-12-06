@@ -2,14 +2,15 @@
 	import Phones from '#lib/Directory/Phone/Phones.svelte';
 	import FacilityLink from '#lib/Facility/FacilityLink.svelte';
 	import Avatar from '#lib/components/Effector/Avatar/Avatar.svelte';
-	import { page } from '$app/state';
 	import CommunityAddress from '#lib/Address/CommunityAddress.svelte';
+	import { useCardDisplay } from './cardDisplay.ts';
 	import Tag from '#lib/Tag/Tag.svelte';
 	import { entrySlugPageUrl } from '#lib/utils/utils.ts';
 	import type { Entry } from '#lib/store/directoryStoreInterface.ts';
 	import * as m from '$msgs';
 	let { entry, displayAvatar }: { entry: Entry; displayAvatar: boolean } = $props();
 
+	const display = useCardDisplay();
 	const avatar = $derived(entry.avatar);
 
 	function displayName(entry: Entry): string {
@@ -63,8 +64,8 @@
 			{#if entry.phones?.length}
 				<div class="relative z-10 w-fit"><Phones data={entry.phones} /></div>
 			{/if}
-			{#if page.data.organization.category.name == 'cpts'}
-				<CommunityAddress data={entry.address} />
+			{#if display().card_address === 'address'}
+				<CommunityAddress data={entry.address} navigation={display().list_navigation} />
 			{:else}
 				<div class="space-y-1">
 					{#if entry.facility}

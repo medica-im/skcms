@@ -77,6 +77,14 @@ When('I open the directories page', async ({ page }) => {
 	await page.goto(DIRECTORIES_PATH);
 });
 
+// The list links each directory to its own page, where its settings are. The
+// site's own is the one the list marks as main, which needs no name here.
+When("I open this site's directory page", async ({ page }) => {
+	await page.locator('[data-testid="directory-item"][data-main="true"] a').click();
+	await expect(page).toHaveURL(/\/web\/directories\/[0-9a-f]{32}$/);
+	await expect(page.getByTestId('directory-row')).toBeVisible();
+});
+
 const toggle = (page: import('@playwright/test').Page) =>
 	page
 		.locator(`[data-testid="directory-row"][data-directory="${ctx.directory}"]`)

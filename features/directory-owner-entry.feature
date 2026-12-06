@@ -28,6 +28,7 @@ Feature: A directory may leave its organization's entry out of its lists
 
     Scenario: Turned off, the organization's entry leaves the address book
       When I open the directories page
+      And I open this site's directory page
       And I turn off the organization's entry
       Then the address book no longer lists the organization's entry
       And the organization's entry page still opens
@@ -38,6 +39,7 @@ Feature: A directory may leave its organization's entry out of its lists
     # renders that same layout copy and exists on every site.
     Scenario: A page reached without reloading shows the change
       When I open the directories page
+      And I open this site's directory page
       And I turn off the organization's entry
       And I follow the user menu to the entries table, without reloading
       Then the entries table does not list the organization's entry
@@ -45,6 +47,7 @@ Feature: A directory may leave its organization's entry out of its lists
     Scenario: Turned back on, it returns at once
       Given this site's directory does not list its organization's entry
       When I open the directories page
+      And I open this site's directory page
       And I turn on the organization's entry
       Then the address book lists the organization's entry
 
@@ -70,4 +73,5 @@ Feature: A directory may leave its organization's entry out of its lists
       When I open "/"
       Then the user menu has a link to the directories page
       When I open the directories page
+      And I open this site's directory page
       Then the organization's entry switch is not shown

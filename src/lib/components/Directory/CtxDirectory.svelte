@@ -52,6 +52,7 @@
 	import FullDirectory from './FullDirectory.svelte';
 	import LDTag from '#lib/Schema/LDTag.svelte';
 	import { directoryJsonLd } from '#lib/seo/directoryJsonLd.ts';
+	import { provideCardDisplay, type CardDisplay } from './cardDisplay.ts';
 	import { base } from '#lib/utils/base.ts';
 	import type {
 		Entry,
@@ -81,8 +82,11 @@
 		geojson = null,
 		concerns = null,
 		displayFacets = true,
+		cardDisplay = undefined,
 	}: {
 		data?: any;
+		/** How the cards show an entry's place, when this is not the site's own directory (sibling). */
+		cardDisplay?: CardDisplay;
 		/** The conditions and situations the directory offers (GET /api/v2/concerns); none, no selector. */
 		concerns?: Concern[] | null;
 		/** Whether the facet selectors may show. They show only when the entries could be narrowed by them. */
@@ -108,6 +112,7 @@
 		geojson?: any;
 	} = $props();
 
+	provideCardDisplay(() => cardDisplay);
 	setTerm();
 	setSelectCategories();
 	setLimitCategories();

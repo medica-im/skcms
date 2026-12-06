@@ -2,6 +2,7 @@
 	import { untrack } from 'svelte';
 	import { invalidate } from '$app/navigation';
 	import { page } from '$app/state';
+	import DirectoryCardDisplay from './DirectoryCardDisplay.svelte';
 	import DirectoryEffectorTypes from './DirectoryEffectorTypes.svelte';
 	import { SlideToggle } from '@skeletonlabs/skeleton';
 	import Fa from 'svelte-fa';
@@ -83,9 +84,9 @@
 	}
 </script>
 
-<li class="card p-4 space-y-2" data-testid="directory-row" data-directory={directory.name}>
+<section class="card p-4 space-y-4" data-testid="directory-row" data-directory={directory.name}>
 	<div>
-		<h2 class="h4">{directory.display_name ?? directory.name}</h2>
+		<h1 class="h2">{directory.display_name ?? directory.name}</h1>
 		<p class="text-sm text-surface-600-300-token">
 			<code class="code">{directory.name}</code>
 			{#if directory.owner}
@@ -146,5 +147,6 @@
 		</div>
 	{/if}
 	{/if}
+	<DirectoryCardDisplay {directory} />
 	<DirectoryEffectorTypes {directory} />
-</li>
+</section>
