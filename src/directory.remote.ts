@@ -94,6 +94,17 @@ export const setCardDisplay = command(CardDisplayChange, ({ uid, ...change }) =>
 	patchDirectory(uid, change)
 );
 
+const TitleChange = z.object({
+	uid: z.string(),
+	title: z.string().max(120)
+});
+
+/**
+ * What a directory's page calls itself — superusers and administrators. Blank
+ * removes it, and the page falls back to the display name.
+ */
+export const setTitle = command(TitleChange, ({ uid, title }) => patchDirectory(uid, { title }));
+
 /**
  * The categories a directory offers at entry creation — superusers and
  * administrators. One change at a time, never "replace with this set": two

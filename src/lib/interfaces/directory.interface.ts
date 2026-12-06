@@ -1,6 +1,8 @@
 export interface Directory {
 	name: string;
 	display_name: string;
+	/** What the directory's page calls itself; null: use `display_name`. */
+	title: string | null;
 	presentation: string;
 	slug: string;
 	postal_codes: string[];

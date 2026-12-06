@@ -4,6 +4,7 @@
 	import { page } from '$app/state';
 	import DirectoryCardDisplay from './DirectoryCardDisplay.svelte';
 	import DirectoryEffectorTypes from './DirectoryEffectorTypes.svelte';
+	import DirectoryTitle from './DirectoryTitle.svelte';
 	import { SlideToggle } from '@skeletonlabs/skeleton';
 	import Fa from 'svelte-fa';
 	import { faCheck } from '@fortawesome/free-solid-svg-icons';
@@ -147,6 +148,7 @@
 		</div>
 	{/if}
 	{/if}
+	<DirectoryTitle {directory} />
 	<DirectoryCardDisplay {directory} />
 	<DirectoryEffectorTypes {directory} />
 </section>

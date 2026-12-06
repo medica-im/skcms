@@ -16,6 +16,7 @@ const remote = vi.hoisted(() => ({
 	setListOwnerEntry: vi.fn(),
 	setDirectoryMinimumRole: vi.fn(),
 	setCardDisplay: vi.fn(),
+	setTitle: vi.fn(),
 	offerEffectorType: vi.fn(),
 	withdrawEffectorType: vi.fn(),
 	withdrawAllEffectorTypes: vi.fn()
@@ -40,6 +41,7 @@ const directory = (overrides: Partial<DirectorySettings> = {}): DirectorySetting
 	effector_types: [],
 	main: false,
 	minimum_role: 'anonymous' as const,
+	title: null,
 	card_address: 'link' as const,
 	list_navigation: false,
 	...overrides
