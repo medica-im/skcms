@@ -143,7 +143,7 @@ export const DIRECTORY_MOUNTS = [
  *
  * Setting.path is a Postgres value (directory/models/core.py, "URL path of the
  * directory"), changeable by an operator without touching this repo, so it is
- * asked of the site over the public /api/v1/directory/ endpoint the app itself
+ * asked of the site over the public /api/v2/directory endpoint the app itself
  * uses rather than written down here. Which filters the page renders is data in
  * the same way (`inputField` on the same payload), which is why a directory
  * spec must assert on the controls it finds and not on a count it expects.
@@ -155,20 +155,20 @@ export const DIRECTORY_MOUNTS = [
 export async function directoryPathFor(site: SiteName): Promise<string> {
 	const origin = originFor(site);
 	const base = BASE_PATHS[site] ?? '';
-	const response = await fetch(`${origin}${base}/api/v1/directory/`, {
+	const response = await fetch(`${origin}${base}/api/v2/directory`, {
 		headers: { Accept: 'application/json' },
 		redirect: 'follow',
 		signal: AbortSignal.timeout(20_000)
 	});
 	if (!response.ok) {
 		throw new Error(
-			`GET ${origin}${base}/api/v1/directory/ -> ${response.status}; ` +
+			`GET ${origin}${base}/api/v2/directory -> ${response.status}; ` +
 				`cannot tell where ${site} mounts its directory`
 		);
 	}
 	const path = (await response.json())?.setting?.path;
 	if (typeof path !== 'string') {
-		throw new Error(`${origin}${base}/api/v1/directory/ returned no setting.path for ${site}`);
+		throw new Error(`${origin}${base}/api/v2/directory returned no setting.path for ${site}`);
 	}
 	// '' and '/' both mean "the root of the app", which is the base path when
 	// there is one. Joined rather than picked: on case 3 the base is the whole

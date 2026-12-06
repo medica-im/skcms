@@ -43,7 +43,7 @@ const answer = (path: string, body: unknown, status = 200) =>
 const INDEPENDENT = [
 	'/api/v2/entries',
 	'/api/v2/organization',
-	'/api/v1/directory/',
+	'/api/v2/directory',
 	'/api/v2/effector-type-labels',
 	'/api/v2/opengraph'
 ];
@@ -73,7 +73,7 @@ const answerAll = (
 ) => {
 	answer('/api/v2/entries', [{ name: 'Alice Martin' }]);
 	answer('/api/v2/organization', { name: 'CPTS' });
-	answer('/api/v1/directory/', directory);
+	answer('/api/v2/directory', directory);
 	answer('/api/v2/effector-type-labels', { t: {} });
 	answer('/api/v2/opengraph', card, card === null ? 204 : 200);
 	releaseAuth({ user: { email: 'alice@example.org' } });
@@ -120,7 +120,7 @@ describe('the root layout’s data', () => {
 		releaseAuth(null);
 		answer('/api/v2/entries', [{ name: 'Alice Martin' }]);
 		answer('/api/v2/organization', { name: 'CPTS' });
-		answer('/api/v1/directory/', { inputField: { situation: false } });
+		answer('/api/v2/directory', { inputField: { situation: false } });
 		answer('/api/v2/effector-type-labels', { t: {} });
 		answer('/api/v2/opengraph', CARD);
 
@@ -201,7 +201,7 @@ describe('the root layout’s data', () => {
 
 		answer('/api/v2/organization', { detail: 'boom' }, 500);
 		answer('/api/v2/entries', [{ name: 'Alice Martin' }]);
-		answer('/api/v1/directory/', { inputField: { situation: false } });
+		answer('/api/v2/directory', { inputField: { situation: false } });
 		answer('/api/v2/effector-type-labels', { t: {} });
 		answer('/api/v2/opengraph', CARD);
 		releaseAuth({ user: { email: 'alice@example.org' } });

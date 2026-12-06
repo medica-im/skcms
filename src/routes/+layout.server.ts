@@ -65,7 +65,7 @@ export const load: LayoutServerLoad = async ({ locals, cookies, fetch, depends }
 	};
 
 	const directoryAndSituations = getJson<Directory>(
-		`${ORIGIN}/api/v1/directory/`,
+		`${ORIGIN}/api/v2/directory`,
 		'directory'
 	).then(async (directory) => ({
 		directory,

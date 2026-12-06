@@ -50,7 +50,7 @@ export function siteSources(site: SiteSitemap): Promise<SitemapUrl[]>[] {
 	const { origin, config } = site;
 	const context = Promise.all([
 		fetchJson<OrganizationFields>(`${APP_URL}/api/v2/organization`),
-		fetchJson<DirectoryFields>(`${APP_URL}/api/v1/directory/`)
+		fetchJson<DirectoryFields>(`${APP_URL}/api/v2/directory`)
 	]).then(([{ body: organization }, { body: directory }]) => ({
 		organization,
 		directoryPath: directory.setting.path || '/',

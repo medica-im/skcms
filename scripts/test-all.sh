@@ -693,7 +693,7 @@ site_server_is_ours() {
 # The status code cannot answer this on its own. A 200 only proves *something*
 # answered: nginx routes each dev.<site> to a fixed port, so a server on the
 # right port serving the wrong tenant passes a status check while every spec
-# measured against it is measuring another site. /api/v1/directory/ names the
+# measured against it is measuring another site. /api/v2/directory names the
 # directory, so it distinguishes the two.
 #
 # Empty when the endpoint cannot be reached or parsed, which the caller treats
@@ -701,7 +701,7 @@ site_server_is_ours() {
 # backend, so it can be up while the page server is not.
 site_reports_slug() {
     local origin="$1"
-    site_curl -skfL --max-time 15 "$origin/api/v1/directory/" 2>/dev/null |
+    site_curl -skfL --max-time 15 "$origin/api/v2/directory" 2>/dev/null |
         "${JQ:-jq}" -r '.slug // empty' 2>/dev/null
 }
 

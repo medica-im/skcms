@@ -56,7 +56,7 @@ function stubFetch({ organization, directory, organizationStatus = 200 }: Answer
 				JSON.stringify(organization ?? { uid: 'org-1', category: { name: 'msp', slug: 'maison-de-sante' } }),
 				{ status: organizationStatus }
 			),
-		'/api/v1/directory/': () =>
+		'/api/v2/directory': () =>
 			new Response(
 				JSON.stringify(directory ?? { setting: { path: '/annuaire', type_slug: true } })
 			),
