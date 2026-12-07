@@ -6,6 +6,8 @@ export interface CardDisplay {
 	card_address: 'link' | 'address';
 	/** The OSM and Google Maps buttons, on the full address only. */
 	list_navigation: boolean;
+	/** The entry's name and its label together, when both exist and differ. */
+	card_name_and_label: boolean;
 }
 
 export const CARD_DISPLAY = Symbol('cardDisplay');
@@ -21,11 +23,15 @@ export function provideCardDisplay(display: () => CardDisplay | undefined) {
 
 /** A directory with no setting row shows a link: the same default as the backend's `Setting`. */
 export function cardDisplayOf(
-	setting: { card_address?: string; list_navigation?: boolean } | null | undefined
+	setting:
+		| { card_address?: string; list_navigation?: boolean; card_name_and_label?: boolean }
+		| null
+		| undefined
 ): CardDisplay {
 	return {
 		card_address: setting?.card_address === 'address' ? 'address' : 'link',
-		list_navigation: !!setting?.list_navigation
+		list_navigation: !!setting?.list_navigation,
+		card_name_and_label: !!setting?.card_name_and_label
 	};
 }
 

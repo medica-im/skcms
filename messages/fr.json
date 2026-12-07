@@ -1092,6 +1092,8 @@
   "DIRECTORIES_CARD_ADDRESS_LINK": "Lien vers le lieu",
   "DIRECTORIES_CARD_ADDRESS_FULL": "Adresse complète",
   "DIRECTORIES_LIST_NAVIGATION": "Afficher les boutons de carte (Google Maps, OpenStreetMap)",
+  "DIRECTORIES_CARD_NAME_AND_LABEL": "Afficher le nom complet sous le label",
+  "DIRECTORIES_CARD_NAME_AND_LABEL_HINT": "Activé : le label est le titre de la fiche, et le nom complet s'affiche en plus petit dessous s'il est différent. Désactivé : le nom est le titre, remplacé par le label s'il dépasse 30 caractères.",
   "DIRECTORIES_TITLE_FIELD": "Titre de la page",
   "DIRECTORIES_TITLE_HINT": "Le titre et l'intitulé de la page de cet annuaire. Vide : le nom de l'annuaire est utilisé.",
   "DIRECTORIES_TITLE_SAVE": "Enregistrer",

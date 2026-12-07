@@ -1092,6 +1092,8 @@
   "DIRECTORIES_CARD_ADDRESS_LINK": "Link to the place",
   "DIRECTORIES_CARD_ADDRESS_FULL": "Full address",
   "DIRECTORIES_LIST_NAVIGATION": "Show the map buttons (Google Maps, OpenStreetMap)",
+  "DIRECTORIES_CARD_NAME_AND_LABEL": "Show the full name under the label",
+  "DIRECTORIES_CARD_NAME_AND_LABEL_HINT": "On: the label is the title of the entry, with the full name smaller underneath when it differs. Off: the name is the title, replaced by the label when it is over 30 characters.",
   "DIRECTORIES_TITLE_FIELD": "Page title",
   "DIRECTORIES_TITLE_HINT": "The title and heading of this directory's page. Empty: the directory's name is used.",
   "DIRECTORIES_TITLE_SAVE": "Save",

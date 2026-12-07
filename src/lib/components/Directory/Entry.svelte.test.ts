@@ -20,7 +20,8 @@ import '../../../app.postcss';
 const state = vi.hoisted(() => ({
 	navigation: true,
 	cardAddress: 'address',
-	category: 'cpts'
+	category: 'cpts',
+	nameAndLabel: false
 }));
 // `invalidate` is the phone controls' (edit mode), mounted with the card.
 vi.mock('$app/navigation', () => ({
@@ -38,7 +39,11 @@ vi.mock('$app/state', () => ({
 			return {
 				organization: { category: { name: state.category } },
 				directory: {
-					setting: { card_address: state.cardAddress, list_navigation: state.navigation }
+					setting: {
+						card_address: state.cardAddress,
+						list_navigation: state.navigation,
+						card_name_and_label: state.nameAndLabel
+					}
 				},
 				entries: []
 			};
@@ -67,9 +72,11 @@ const entry = {
 
 const mount = (
 	navigation: boolean,
-	{ cardAddress = 'address', category = 'cpts', provided }: {
+	{ cardAddress = 'address', category = 'cpts', nameAndLabel = false, named = entry, provided }: {
 		cardAddress?: string;
 		category?: string;
+		nameAndLabel?: boolean;
+		named?: EntryType;
 		/** What a directory page hands its cards, over the site's own setting. */
 		provided?: CardDisplay;
 	} = {}
@@ -77,9 +84,10 @@ const mount = (
 	state.navigation = navigation;
 	state.cardAddress = cardAddress;
 	state.category = category;
+	state.nameAndLabel = nameAndLabel;
 	const context = new Map<unknown, unknown>([['addressFeature', writable(null)]]);
 	if (provided) context.set(CARD_DISPLAY, () => provided);
-	render(Entry, { props: { entry, displayAvatar: false }, context });
+	render(Entry, { props: { entry: named, displayAvatar: false }, context });
 };
 
 // What a click at the control's centre would reach.
@@ -169,7 +177,7 @@ describe('Entry card, what it shows of the place', () => {
 	it('takes the setting a directory page hands it over the site\'s own', async () => {
 		mount(false, {
 			cardAddress: 'address',
-			provided: { card_address: 'link', list_navigation: false }
+			provided: { card_address: 'link', list_navigation: false, card_name_and_label: false }
 		});
 		await expect.element(facilityLink()).toBeInTheDocument();
 		expect(address().elements()).toHaveLength(0);
@@ -178,7 +186,7 @@ describe('Entry card, what it shows of the place', () => {
 	it('takes the sibling\'s map buttons too', async () => {
 		mount(false, {
 			cardAddress: 'link',
-			provided: { card_address: 'address', list_navigation: true }
+			provided: { card_address: 'address', list_navigation: true, card_name_and_label: false }
 		});
 		await expect.element(osm()).toBeInTheDocument();
 	});
@@ -190,5 +198,69 @@ describe('Entry card, what it shows of the place', () => {
 			context: new Map([['addressFeature', writable(null)]])
 		});
 		await expect.element(facilityLink()).toBeInTheDocument();
+	});
+});
+
+/**
+ * What the card calls the entry. Off, the label replaces a name over 30 characters.
+ * On, the label is the title whenever it differs from the name, with the full name
+ * under it, smaller.
+ */
+describe('Entry card, name and label', () => {
+	const long = 'Cabinet infirmier Dupont, Durand et associés';
+	const named = (name: string, label?: string) => ({ ...entry, name, label }) as unknown as EntryType;
+	const title = () => card().querySelector<HTMLElement>('h3')!;
+	const fullName = () => card().querySelector<HTMLElement>('[data-testid="entry-full-name"]');
+	const px = (element: Element) => parseFloat(getComputedStyle(element).fontSize);
+
+	it('shows the label in place of a long name by default, and no full name', async () => {
+		mount(false, { named: named(long, 'Cabinet Dupont') });
+		await expect.element(screen.getByRole('link', { name: 'Cabinet Dupont' })).toBeInTheDocument();
+		expect(title().textContent).not.toContain('Durand');
+		expect(fullName()).toBeNull();
+	});
+
+	it('shows the label as the title, and the full name under it, when the directory asks for both', async () => {
+		mount(false, { nameAndLabel: true, named: named(long, 'Cabinet Dupont') });
+		await expect.element(screen.getByRole('link', { name: 'Cabinet Dupont' })).toBeInTheDocument();
+		expect(fullName()?.textContent?.trim()).toBe(long);
+	});
+
+	it('does that for a short name too', async () => {
+		mount(false, { nameAndLabel: true, named: named('Jeanne Martin', 'J. Martin') });
+		expect(title().textContent).toContain('J. Martin');
+		expect(fullName()?.textContent?.trim()).toBe('Jeanne Martin');
+	});
+
+	it('shows the full name smaller than the title, never below 16px', async () => {
+		mount(false, { nameAndLabel: true, named: named(long, 'Cabinet Dupont') });
+		await expect.element(screen.getByText(long)).toBeVisible();
+		expect(px(fullName()!)).toBeLessThan(px(title()));
+		expect(px(fullName()!)).toBeGreaterThanOrEqual(16);
+	});
+
+	it('shows the name once when the label is the same', async () => {
+		mount(false, { nameAndLabel: true, named: named('Jeanne Martin', 'Jeanne Martin') });
+		expect(fullName()).toBeNull();
+	});
+
+	it('shows the name alone when there is no label', async () => {
+		mount(false, { nameAndLabel: true, named: named('Jeanne Martin') });
+		expect(title().textContent).toContain('Jeanne Martin');
+		expect(fullName()).toBeNull();
+	});
+
+	it('takes the setting a directory page hands it over the site\'s own', async () => {
+		mount(false, {
+			nameAndLabel: false,
+			named: named('Jeanne Martin', 'J. Martin'),
+			provided: { card_address: 'link', list_navigation: false, card_name_and_label: true }
+		});
+		expect(fullName()?.textContent?.trim()).toBe('Jeanne Martin');
+	});
+
+	it('keeps the full name out of the link: one link to the entry', async () => {
+		mount(false, { nameAndLabel: true, named: named('Jeanne Martin', 'J. Martin') });
+		expect(card().querySelectorAll('a[href="/e/jeanne-martin"]')).toHaveLength(1);
 	});
 });

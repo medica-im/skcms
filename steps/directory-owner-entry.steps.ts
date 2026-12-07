@@ -85,10 +85,11 @@ When("I open this site's directory page", async ({ page }) => {
 	await expect(page.getByTestId('directory-row')).toBeVisible();
 });
 
+// By name: the row holds other switches (the cards' settings), which an administrator sees.
 const toggle = (page: import('@playwright/test').Page) =>
 	page
 		.locator(`[data-testid="directory-row"][data-directory="${ctx.directory}"]`)
-		.getByRole('switch');
+		.getByRole('switch', { name: /fiche de l'organisation/ });
 
 async function turn(page: import('@playwright/test').Page, on: boolean) {
 	const control = toggle(page);

@@ -4,6 +4,7 @@
 	import Avatar from '#lib/components/Effector/Avatar/Avatar.svelte';
 	import CommunityAddress from '#lib/Address/CommunityAddress.svelte';
 	import { useCardDisplay } from './cardDisplay.ts';
+	import { cardTitle } from './cardTitle.ts';
 	import Tag from '#lib/Tag/Tag.svelte';
 	import { entrySlugPageUrl } from '#lib/utils/utils.ts';
 	import type { Entry } from '#lib/store/directoryStoreInterface.ts';
@@ -13,12 +14,7 @@
 	const display = useCardDisplay();
 	const avatar = $derived(entry.avatar);
 
-	function displayName(entry: Entry): string {
-		if (entry.name.length > 30 && entry.label) {
-			return entry.label;
-		}
-		return entry.name;
-	}
+	const title = $derived(cardTitle(entry, display().card_name_and_label));
 </script>
 
 <div style="all: unset;">
@@ -42,7 +38,7 @@
 					<a
 						href={entrySlugPageUrl(entry)}
 						class="after:absolute after:inset-0 after:rounded lg:after:rounded-lg"
-						>{displayName(entry)}</a
+						>{title.title}</a
 					>
 				</h3>
 				{#if entry.active === false}
@@ -51,6 +47,9 @@
 					>
 				{/if}
 			</div>
+			{#if title.fullName}
+				<p data-testid="entry-full-name" class="text-surface-600-300-token">{title.fullName}</p>
+			{/if}
 			<!--
 			{#if (import.meta.env.VITE_DEV == 'true')}
 			<p class="text-xs">{entry.effector_uid}</p>

@@ -81,12 +81,14 @@ export const setDirectoryMinimumRole = command(MinimumRole, ({ uid, minimum_role
 const CardDisplayChange = z.object({
 	uid: z.string(),
 	card_address: z.enum(['link', 'address']).optional(),
-	list_navigation: z.boolean().optional()
+	list_navigation: z.boolean().optional(),
+	card_name_and_label: z.boolean().optional()
 });
 
 /**
- * How the cards of a directory show an entry's place, and whether the full
- * address carries map buttons — superusers and administrators. Only what is
+ * How the cards of a directory show an entry's place, whether the full
+ * address carries map buttons, and whether a card shows an entry's name and
+ * label together — superusers and administrators. Only what is
  * sent changes. The cards read it from the directory endpoint at each page
  * load, so there is no cache to clear.
  */

@@ -19,6 +19,8 @@ export interface DirectorySettings {
 	card_address: CardAddress;
 	/** The OSM and Google Maps buttons on the full address of a card. */
 	list_navigation: boolean;
+	/** A card shows an entry's name and its label together, when both exist and differ. */
+	card_name_and_label: boolean;
 }
 
 export type CardAddress = 'link' | 'address';

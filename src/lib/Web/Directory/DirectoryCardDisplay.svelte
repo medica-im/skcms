@@ -16,6 +16,8 @@
 	let saving = $state(false);
 	let addressResult = $state<DirectoryUpdateResult | undefined>();
 	let navigationResult = $state<DirectoryUpdateResult | undefined>();
+	let nameAndLabel = $state(untrack(() => directory.card_name_and_label));
+	let nameAndLabelResult = $state<DirectoryUpdateResult | undefined>();
 	// Disabled until hydrated: a click on a server-rendered control changes it
 	// natively and no change event ever reaches the handler — shown changed,
 	// never saved.
@@ -24,7 +26,11 @@
 		hydrated = true;
 	});
 
-	async function send(change: { card_address?: CardAddress; list_navigation?: boolean }) {
+	async function send(change: {
+		card_address?: CardAddress;
+		list_navigation?: boolean;
+		card_name_and_label?: boolean;
+	}) {
 		saving = true;
 		try {
 			return await setCardDisplay({ uid: directory.uid, ...change });
@@ -49,6 +55,13 @@
 		navigationResult = undefined;
 		navigationResult = await send({ list_navigation: wanted });
 		if (!navigationResult.success) navigation = !wanted;
+	}
+
+	async function saveNameAndLabel() {
+		const wanted = nameAndLabel;
+		nameAndLabelResult = undefined;
+		nameAndLabelResult = await send({ card_name_and_label: wanted });
+		if (!nameAndLabelResult.success) nameAndLabel = !wanted;
 	}
 
 	const choices: { value: CardAddress; label: () => string }[] = [
@@ -105,5 +118,30 @@
 		{#if navigationResult && !navigationResult.success}
 			<p class="text-error-700-200-token" role="alert">{m.DIRECTORIES_SAVE_FAILED()}</p>
 		{/if}
+	{/if}
+</fieldset>
+
+<fieldset class="space-y-2" disabled={!hydrated || saving}>
+	<p class="text-surface-600-300-token">{m.DIRECTORIES_CARD_NAME_AND_LABEL_HINT()}</p>
+	<div class="flex items-center gap-2">
+		<SlideToggle
+			name="card-name-and-label-{directory.uid}"
+			label={m.DIRECTORIES_CARD_NAME_AND_LABEL()}
+			bind:checked={nameAndLabel}
+			on:change={saveNameAndLabel}
+			disabled={!hydrated || saving}
+			background="bg-surface-300 dark:bg-surface-600"
+			active="bg-primary-500"
+		>
+			<span class="inline-flex min-h-11 items-center">{m.DIRECTORIES_CARD_NAME_AND_LABEL()}</span>
+		</SlideToggle>
+		{#if nameAndLabelResult?.success}
+			<span class="badge-icon variant-filled-success" data-testid="card-name-and-label-saved"
+				><Fa icon={faCheck} /></span
+			>
+		{/if}
+	</div>
+	{#if nameAndLabelResult && !nameAndLabelResult.success}
+		<p class="text-error-700-200-token" role="alert">{m.DIRECTORIES_SAVE_FAILED()}</p>
 	{/if}
 </fieldset>

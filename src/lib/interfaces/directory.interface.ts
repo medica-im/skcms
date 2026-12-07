@@ -25,6 +25,7 @@ export interface Directory {
 		display_association: boolean;
 		card_address: 'link' | 'address';
 		list_navigation: boolean;
+		card_name_and_label: boolean;
 		type_slug: boolean;
 		path: string;
 	};

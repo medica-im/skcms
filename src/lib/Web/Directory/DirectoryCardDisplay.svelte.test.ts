@@ -24,6 +24,7 @@ const directory = (overrides: Partial<DirectorySettings> = {}): DirectorySetting
 	uid: 'd1',
 	name: 'cpts-lyon-3',
 	display_name: 'Annuaire',
+	title: null,
 	owner: null,
 	list_owner_entry: true,
 	effector_types: [],
@@ -31,12 +32,14 @@ const directory = (overrides: Partial<DirectorySettings> = {}): DirectorySetting
 	minimum_role: 'anonymous',
 	card_address: 'link',
 	list_navigation: false,
+	card_name_and_label: false,
 	...overrides
 });
 
 const link = () => page.getByRole('radio', { name: 'Lien vers le lieu' });
 const full = () => page.getByRole('radio', { name: 'Adresse complète' });
 const maps = () => page.getByRole('switch', { name: /boutons de carte/ });
+const both = () => page.getByRole('switch', { name: /nom complet sous le label/ });
 
 beforeEach(() => {
 	remote.setCardDisplay.mockReset();
@@ -129,6 +132,50 @@ describe('DirectoryCardDisplay: the map buttons', () => {
 		await maps().click();
 
 		await expect.element(maps()).not.toBeChecked();
+		await expect.element(page.getByRole('alert')).toBeVisible();
+	});
+});
+
+describe('DirectoryCardDisplay: the name and the label', () => {
+	it('are shown together or not, as the directory has it', async () => {
+		render(DirectoryCardDisplay, { props: { directory: directory({ card_name_and_label: true }) } });
+
+		await expect.element(both()).toBeChecked();
+	});
+
+	it('are offered whether the cards show a link or the address', async () => {
+		render(DirectoryCardDisplay, { props: { directory: directory({ card_address: 'link' }) } });
+
+		await expect.element(both()).toBeVisible();
+	});
+
+	it('are saved on their own, leaving the place alone, and it says so', async () => {
+		remote.setCardDisplay.mockResolvedValue({ success: true, status: 200 });
+		render(DirectoryCardDisplay, { props: { directory: directory({ card_address: 'address' }) } });
+
+		await both().click();
+
+		expect(remote.setCardDisplay).toHaveBeenCalledWith({ uid: 'd1', card_name_and_label: true });
+		await expect.element(page.getByTestId('card-name-and-label-saved')).toBeVisible();
+	});
+
+	it('go back to off when the change is refused', async () => {
+		remote.setCardDisplay.mockResolvedValue({ success: false, status: 403 });
+		render(DirectoryCardDisplay, { props: { directory: directory() } });
+
+		await both().click();
+
+		await expect.element(both()).not.toBeChecked();
+		await expect.element(page.getByRole('alert')).toBeVisible();
+	});
+
+	it('go back to off when the call fails', async () => {
+		remote.setCardDisplay.mockRejectedValue(new Error('network'));
+		render(DirectoryCardDisplay, { props: { directory: directory() } });
+
+		await both().click();
+
+		await expect.element(both()).not.toBeChecked();
 		await expect.element(page.getByRole('alert')).toBeVisible();
 	});
 });
