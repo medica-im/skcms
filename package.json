@@ -46,6 +46,7 @@
 		"postcss": "^8.5.32",
 		"postcss-load-config": "^6.0.1",
 		"prettier": "^3.9.10",
+		"prettier-plugin-svelte": "^4.2.0",
 		"prettier-plugin-tailwindcss": "^0.7.4",
 		"schema-dts": "^2.1.0",
 		"svelte": "^5.57.3",
