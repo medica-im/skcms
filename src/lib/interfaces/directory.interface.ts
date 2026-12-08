@@ -8,6 +8,8 @@ export interface Directory {
 	postal_codes: string[];
 	department_default: boolean;
 	commune_default: boolean;
+	/** The facet selectors its list offers (see v2/directory.ts `FACET_SELECTOR_NAMES`); none until enabled. */
+	facet_selectors: string[];
 	inputField: {
 		category: boolean | null;
 		commune: boolean | null;

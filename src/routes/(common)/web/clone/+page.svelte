@@ -316,7 +316,7 @@
 						displayOrganization={false}
 						displaySituation={false}
 						displayTag={false}
-						displayFacets={false}
+						facetSelectors={[]}
 						avatar={false}
 						setRedirect={false}
 						active={null}

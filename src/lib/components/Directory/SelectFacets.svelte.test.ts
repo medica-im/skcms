@@ -1,8 +1,8 @@
 /**
  * The facet selectors of the directory: the URL is the state. A selector shows
- * only when the entries could be narrowed by it, so a directory that stores no
- * facets shows none; choosing writes the choice to the address and leaves the
- * other filters as they were.
+ * only when the directory enables it and the entries could be narrowed by it, so
+ * a directory that enables none, or stores no facets, shows none; choosing writes
+ * the choice to the address and leaves the other filters as they were.
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render } from 'vitest-browser-svelte';
@@ -12,7 +12,7 @@ import * as m from '$msgs';
 import SelectFacets from './SelectFacets.svelte';
 import { lastQuery } from '#lib/testing/directoryFilter.ts';
 import { makeEntry } from '#lib/store/directoryStore.fixtures.ts';
-import { NO_FACETS } from '#lib/store/facetFilters.ts';
+import { NO_FACETS, type SelectorKey } from '#lib/store/facetFilters.ts';
 import { AA_TEXT, inScheme, legibility } from '#lib/testing/contrast.ts';
 import '../../../app.postcss';
 
@@ -41,11 +41,18 @@ const ENTRIES = [
 	})
 ];
 
-const mount = (entries = ENTRIES, search = '', base?: typeof ENTRIES) => {
+const ALL: SelectorKey[] = ['age', 'access', 'careLevels', 'audiences', 'free', 'anonymous'];
+
+const mount = (
+	entries = ENTRIES,
+	search = '',
+	base?: typeof ENTRIES,
+	enabled: SelectorKey[] = ALL
+) => {
 	state.url = new URL(`https://dev.santelyon3.fr/annuaire${search}`);
 	const store = writable(NO_FACETS);
 	render(SelectFacets, {
-		props: { entries, base },
+		props: { entries, base, enabled },
 		context: new Map<string, unknown>([['facetSelection', store]])
 	});
 	return store;
@@ -58,6 +65,47 @@ describe('SelectFacets', () => {
 		mount([makeEntry({ uid: 'a' }), makeEntry({ uid: 'b' })]);
 		await expect.element(screen.getByText(m.DIRECTORY_FACET_ACCESS())).not.toBeInTheDocument();
 		await expect.element(screen.getByText(m.DIRECTORY_FACET_AGE())).not.toBeInTheDocument();
+	});
+
+	it('shows nothing a directory has not enabled, whatever its entries carry', async () => {
+		mount(ENTRIES, '', undefined, []);
+		await expect.element(screen.getByText(m.DIRECTORY_FACET_ACCESS())).not.toBeInTheDocument();
+		await expect.element(screen.getByText(m.DIRECTORY_FACET_AGE())).not.toBeInTheDocument();
+		await expect
+			.element(screen.getByRole('button', { name: new RegExp(m.DIRECTORY_FACET_FREE()) }))
+			.not.toBeInTheDocument();
+	});
+
+	it('shows only the selectors the directory enables', async () => {
+		mount(ENTRIES, '', undefined, ['free']);
+		await expect
+			.element(screen.getByRole('button', { name: `${m.DIRECTORY_FACET_FREE()} (1)` }))
+			.toBeVisible();
+		await expect.element(screen.getByText(m.DIRECTORY_FACET_ACCESS())).not.toBeInTheDocument();
+		await expect.element(screen.getByRole('spinbutton')).not.toBeInTheDocument();
+	});
+
+	it('offers a switch once an entry is known to be free, though none is known to be paid', async () => {
+		mount(
+			[makeEntry({ uid: 'a', facets: { free: true } }), makeEntry({ uid: 'b' })],
+			'',
+			undefined,
+			['free']
+		);
+		await expect
+			.element(screen.getByRole('button', { name: `${m.DIRECTORY_FACET_FREE()} (1)` }))
+			.toBeVisible();
+	});
+
+	it('does not publish a choice the address makes in a selector the directory does not offer', async () => {
+		const store = mount(ENTRIES, '?access=referral&free=1', undefined, ['free']);
+		await expect
+			.poll(() => {
+				let current;
+				store.subscribe((value) => (current = value))();
+				return current;
+			})
+			.toEqual({ ...NO_FACETS, free: true });
 	});
 
 	it('offers the values the entries carry, with how many carry each', async () => {

@@ -12,8 +12,10 @@
 		booleanCountOf,
 		facetCountsOf,
 		filterByFacets,
+		onlyEnabled,
 		optionsOf,
 		selectorsShown,
+		type SelectorKey,
 		type AgeBand,
 		type FacetSelection
 	} from '#lib/store/facetFilters.ts';
@@ -22,21 +24,30 @@
 
 	/**
 	 * The selectors over who an entry is for and who may contact it. Each shows only
-	 * when the entries could be narrowed by it, so a directory that stores no facets
-	 * shows none. The selection lives in the page URL, like the other selectors.
+	 * when the directory enables it (`enabled`) and the entries could be narrowed by
+	 * it, so a directory that enables none, or stores no facets, shows none. The
+	 * selection lives in the page URL, like the other selectors; a choice in a
+	 * selector the directory does not offer is dropped, so the list is never
+	 * narrowed by something nothing shows.
 	 *
 	 * `entries` decides which selectors and which values show, so they never jump
 	 * away; `base` is what the other selectors (condition, type, place…) leave, and
 	 * decides what each value would still reach: a value nothing is left for is
 	 * disabled, unless it is chosen, which stays removable.
 	 */
-	let { entries, base }: { entries: Entry[]; base?: Entry[] } = $props();
+	let {
+		entries,
+		base,
+		enabled = []
+	}: { entries: Entry[]; base?: Entry[]; enabled?: SelectorKey[] } = $props();
 
 	const facetSelection = getFacetSelection();
 
-	const selection = $derived(facetsFromParams(new URLSearchParams(page.url.searchParams.toString())));
+	const selection = $derived(
+		onlyEnabled(facetsFromParams(new URLSearchParams(page.url.searchParams.toString())), enabled)
+	);
 	const rows = $derived(base ?? entries);
-	const shown = $derived(selectorsShown(entries));
+	const shown = $derived(selectorsShown(entries, enabled));
 
 	$effect(() => {
 		facetSelection.set(selection);

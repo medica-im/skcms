@@ -9,10 +9,14 @@ import {
 /**
  * Selectors over what an entry stores about who it is for and who may contact it.
  *
- * Every facet is optional and null means unknown, never "no": a selector
- * over-includes, so a gap in the data drops nobody. A selector shows only when the
- * listed entries could be narrowed by it, so a directory that stores no facets
- * shows none, with no configuration.
+ * Every facet is optional and null means unknown, never "no": a selector that
+ * narrows over-includes, so a gap in the data drops nobody. The two switches (free,
+ * anonymous) promise a property, so they keep only what is known to have it: nobody
+ * records "paid", and an entry not known to be free is not free for the person asking.
+ *
+ * A directory offers a selector only once its settings enable it (`facet_selectors`),
+ * and then only when the listed entries could be narrowed by it. A few entries carrying
+ * a facet in a directory not about it, an IPA in a CSAPA among IPAs, never show a chip.
  */
 export type Access = (typeof WHO_CAN_CONTACT)[number];
 
@@ -98,8 +102,8 @@ export const filterByFacets = (entries: Entry[], selection: FacetSelection): Ent
 				ACCESS[access].includes(entry.who_can_contact)) &&
 			anyOf(entry.care_levels, careLevels) &&
 			anyOf(entry.audiences, audiences) &&
-			(!free || entry.free !== false) &&
-			(!anonymous || entry.anonymous_care !== false)
+			(!free || entry.free === true) &&
+			(!anonymous || entry.anonymous_care === true)
 	);
 };
 
@@ -178,19 +182,47 @@ export const ageBandsOf = (entries: Entry[]): AgeBand[] => {
 
 const distinct = (entries: Entry[], key: keyof typeof FIELD) => optionsOf(entries, key).length;
 
-const distinctBooleans = (entries: Entry[], field: 'free' | 'anonymous_care') =>
-	new Set(entries.map((entry) => entry[field]).filter((value) => value != null)).size;
+/** A directory's setting names the selectors as the backend does; the selection says `careLevels`. */
+const SETTING_NAME: Record<string, SelectorKey> = {
+	age: 'age',
+	access: 'access',
+	care_levels: 'careLevels',
+	audiences: 'audiences',
+	free: 'free',
+	anonymous: 'anonymous'
+};
 
-/** The selectors that could narrow these entries, in the order they are used. */
-export const selectorsShown = (entries: Entry[]): SelectorKey[] =>
+/** The selectors a directory's settings enable, in the order they are used; a name it does not know is ignored. */
+export const selectorKeysOf = (names: readonly string[]): SelectorKey[] =>
+	ORDER.filter((key) => names.some((name) => SETTING_NAME[name] === key));
+
+/** The selection with only the enabled selectors kept: a stale choice in the URL must not filter what nothing shows. */
+export const onlyEnabled = (
+	selection: FacetSelection,
+	enabled: readonly SelectorKey[]
+): FacetSelection => {
+	const on = (key: SelectorKey) => enabled.includes(key);
+	return {
+		age: on('age') ? selection.age : NO_FACETS.age,
+		access: on('access') ? selection.access : NO_FACETS.access,
+		careLevels: on('careLevels') ? selection.careLevels : NO_FACETS.careLevels,
+		audiences: on('audiences') ? selection.audiences : NO_FACETS.audiences,
+		free: on('free') ? selection.free : NO_FACETS.free,
+		anonymous: on('anonymous') ? selection.anonymous : NO_FACETS.anonymous
+	};
+};
+
+/** The enabled selectors that could narrow these entries, in the order they are used. */
+export const selectorsShown = (entries: Entry[], enabled: readonly SelectorKey[]): SelectorKey[] =>
 	ORDER.filter((key) => {
+		if (!enabled.includes(key)) return false;
 		switch (key) {
 			case 'age':
 				return entries.some((entry) => entry.age_min != null || entry.age_max != null);
 			case 'free':
-				return distinctBooleans(entries, 'free') > 1;
+				return entries.some((entry) => entry.free === true);
 			case 'anonymous':
-				return distinctBooleans(entries, 'anonymous_care') > 1;
+				return entries.some((entry) => entry.anonymous_care === true);
 			default:
 				return distinct(entries, key) > 1;
 		}

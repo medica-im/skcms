@@ -19,6 +19,7 @@
 	import type { FacilityOf } from '#lib/interfaces/facility.interface.ts';
 	import SelectConcern from '#lib/components/Directory/SelectConcern.svelte';
 	import SelectFacets from '#lib/components/Directory/SelectFacets.svelte';
+	import type { SelectorKey } from '#lib/store/facetFilters.ts';
 	import type { Concern } from '#lib/store/concernTree.ts';
 	import type { Entry, Type, Tag } from '#lib/store/directoryStoreInterface.ts';
 	import type { Commune } from '#lib/interfaces/geography.interface.ts';
@@ -47,7 +48,7 @@
 		geojson = null,
 		concerns = null,
 		seeAlso = [],
-		displayFacets = true,
+		facetSelectors = [],
 		facetEntries = [],
 		facetBase = undefined,
 		concernEntries = undefined,
@@ -55,7 +56,8 @@
 		data: any;
 		concerns?: Concern[] | null;
 		seeAlso?: { concern: Concern; entries: unknown[] }[];
-		displayFacets?: boolean;
+		/** The facet selectors the directory offers; none, none show. */
+		facetSelectors?: SelectorKey[];
 		/** The entries the facet selectors may narrow: what they offer and when they show come from these. */
 		facetEntries?: Entry[];
 		/** What the other selectors leave, before the facets: what each facet value would still reach. */
@@ -116,9 +118,7 @@
 			{#if concerns?.length}
 				<SelectConcern {concerns} {seeAlso} available={concernEntries} />
 			{/if}
-			{#if displayFacets}
-				<SelectFacets entries={facetEntries} base={facetBase} />
-			{/if}
+			<SelectFacets entries={facetEntries} base={facetBase} enabled={facetSelectors} />
 			{#if displayDepartment}
 				<SelectDepartments {departmentOf} />
 			{/if}

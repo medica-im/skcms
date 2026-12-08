@@ -16,6 +16,21 @@ Feature: An entry says whether it is free and whether it is anonymous
   visitor filtering on "gratuit" keeps seeing the old answer until the list
   expires.
 
+  Recording a fact and filtering on it are two decisions. Any entry page may
+  record them: an infirmière en pratique avancée working in a CSAPA is free and
+  anonymous for the patient, whatever the directory around her is about. But a
+  directory's list offers a filter only once an administrator enables it in the
+  directory's settings (`facet_selectors`, none by default). Without that, three
+  entries among two hundred and forty would put a "Gratuit" chip on a directory
+  of nurses, a promise it cannot keep.
+
+  The two switches, "Gratuit" and "Anonyme", keep only the entries that said yes.
+  Nobody records "no": nothing says an entry costs, only that it is free. An
+  entry that is not known to be free is not free for the person asking, so the
+  switch shows as soon as one entry said yes, and counts those entries only.
+  (backend: tests/api/test_directory_facet_selectors.py; skcms:
+  src/lib/store/facetFilters.test.ts, SelectFacets.svelte.test.ts)
+
   Background:
     Given a person and a facility created by a staff member of this site
     And an entry for them as "infirmière", created by that staff member

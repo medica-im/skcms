@@ -1,22 +1,27 @@
 /**
  * The facet selectors: who an entry is for and how to reach it.
  *
- * Every facet is optional and null means unknown, never "no": a selector must
- * over-include, so a gap in the data drops nobody. A selector only shows when
- * the listed entries could actually be narrowed by it, so a directory that stores
- * no facets (every directory but santé mentale today) shows none of them without
- * any configuration.
+ * Every facet is optional and null means unknown, never "no": a selector that
+ * narrows over-includes, so a gap in the data drops nobody. The two switches (free,
+ * anonymous) promise a property, so they keep only what is known to have it: nobody
+ * records "paid", and an entry not known to be free is not free for the person asking.
+ *
+ * A directory offers a selector only once its settings enable it, and then only when
+ * the listed entries could actually be narrowed by it.
  */
 import { describe, it, expect } from 'vitest';
 import {
 	NO_FACETS,
 	filterByFacets,
 	selectorsShown,
+	selectorKeysOf,
+	onlyEnabled,
 	optionsOf,
 	facetCountsOf,
 	booleanCountOf,
 	ageBandsOf,
-	type FacetSelection
+	type FacetSelection,
+	type SelectorKey
 } from './facetFilters.ts';
 import { makeEntry } from './directoryStore.fixtures.ts';
 import type { EntryFacets } from './directoryStoreInterface.ts';
@@ -24,6 +29,10 @@ import type { EntryFacets } from './directoryStoreInterface.ts';
 const entry = (uid: string, facets: Partial<EntryFacets> = {}) => makeEntry({ uid, facets });
 const uids = (entries: { uid: string }[]) => entries.map((e) => e.uid);
 const select = (patch: Partial<FacetSelection>): FacetSelection => ({ ...NO_FACETS, ...patch });
+
+const ALL: SelectorKey[] = ['age', 'access', 'careLevels', 'audiences', 'free', 'anonymous'];
+const shown = (entries: ReturnType<typeof entry>[], enabled: SelectorKey[] = ALL) =>
+	selectorsShown(entries, enabled);
 
 describe('no selection', () => {
 	it('keeps every entry, the same array', () => {
@@ -139,9 +148,46 @@ describe('free and anonymous', () => {
 		entry('unknown')
 	];
 
-	it('keeps what is not known to be paid', () => {
-		expect(uids(filterByFacets(entries, select({ free: true })))).toEqual(['free', 'unknown']);
-		expect(uids(filterByFacets(entries, select({ anonymous: true })))).toEqual(['free', 'unknown']);
+	it('keeps only what is known to be free, an unknown entry is not', () => {
+		expect(uids(filterByFacets(entries, select({ free: true })))).toEqual(['free']);
+		expect(uids(filterByFacets(entries, select({ anonymous: true })))).toEqual(['free']);
+	});
+
+	it('does not need an entry known to be paid: nobody records "paid"', () => {
+		const onlyYes = [entry('free', { free: true }), entry('unknown')];
+		expect(uids(filterByFacets(onlyYes, select({ free: true })))).toEqual(['free']);
+	});
+
+	it('both switches together keep what is free and anonymous', () => {
+		const some = [
+			entry('both', { free: true, anonymous_care: true }),
+			entry('free-only', { free: true }),
+			entry('anonymous-only', { anonymous_care: true })
+		];
+		expect(uids(filterByFacets(some, select({ free: true, anonymous: true })))).toEqual(['both']);
+	});
+});
+
+describe('the selectors a directory enables', () => {
+	it('names are the directory settings\' own, care_levels included', () => {
+		expect(selectorKeysOf(['age', 'access', 'care_levels', 'audiences', 'free', 'anonymous'])).toEqual(
+			ALL
+		);
+	});
+
+	it('an unknown name is ignored', () => {
+		expect(selectorKeysOf(['price', 'free'])).toEqual(['free']);
+	});
+
+	it('a choice in a selector the directory does not offer filters nothing', () => {
+		const chosen = select({ free: true, age: 30, audiences: ['students'] });
+		expect(onlyEnabled(chosen, ['free'])).toEqual(select({ free: true }));
+		expect(onlyEnabled(chosen, [])).toEqual(NO_FACETS);
+	});
+
+	it('keeps the choice of an enabled selector as it was', () => {
+		const chosen = select({ access: 'referral', careLevels: ['primary'] });
+		expect(onlyEnabled(chosen, ['access', 'careLevels'])).toEqual(chosen);
 	});
 });
 
@@ -160,11 +206,11 @@ describe('selectors combine', () => {
 
 describe('which selectors show', () => {
 	it('none when the entries store no facets', () => {
-		expect(selectorsShown([entry('a'), entry('b')])).toEqual([]);
+		expect(shown([entry('a'), entry('b')])).toEqual([]);
 	});
 
 	it('age shows when any entry has a bound', () => {
-		expect(selectorsShown([entry('a'), entry('b', { age_min: 16 })])).toContain('age');
+		expect(shown([entry('a'), entry('b', { age_min: 16 })])).toContain('age');
 	});
 
 	it('a single-valued facet needs two distinct values to narrow anything', () => {
@@ -172,19 +218,19 @@ describe('which selectors show', () => {
 			entry('a', { who_can_contact: 'anyone' }),
 			entry('b', { who_can_contact: 'anyone' })
 		];
-		expect(selectorsShown(same)).not.toContain('access');
+		expect(shown(same)).not.toContain('access');
 		const differ = [
 			entry('a', { who_can_contact: 'anyone' }),
 			entry('b', { who_can_contact: 'referral' })
 		];
-		expect(selectorsShown(differ)).toContain('access');
+		expect(shown(differ)).toContain('access');
 	});
 
 	it('a multi-valued facet needs two distinct values across the entries', () => {
 		const one = [entry('a', { audiences: ['students'] }), entry('b', { audiences: ['students'] })];
-		expect(selectorsShown(one)).not.toContain('audiences');
+		expect(shown(one)).not.toContain('audiences');
 		const two = [entry('a', { audiences: ['students'] }), entry('b', { audiences: ['parents'] })];
-		expect(selectorsShown(two)).toContain('audiences');
+		expect(shown(two)).toContain('audiences');
 	});
 
 	it('never offers how to reach an entry: one picks a resource for a reason, then uses whatever means it offers', () => {
@@ -192,14 +238,36 @@ describe('which selectors show', () => {
 			entry('a', { access_modes: ['phone'] }),
 			entry('b', { access_modes: ['walk_in'] })
 		];
-		expect(selectorsShown(differ)).toEqual([]);
+		expect(shown(differ)).toEqual([]);
 	});
 
-	it('free needs both a free and a paid entry: an unknown one narrows nothing', () => {
-		expect(selectorsShown([entry('a', { free: true }), entry('b')])).not.toContain('free');
-		expect(selectorsShown([entry('a', { free: true }), entry('b', { free: false })])).toContain(
-			'free'
-		);
+	it('free shows once one entry is known to be free, whether or not any is known to be paid', () => {
+		expect(shown([entry('a', { free: true }), entry('b')])).toContain('free');
+		expect(shown([entry('a', { free: true }), entry('b', { free: false })])).toContain('free');
+	});
+
+	it('free does not show when no entry is known to be free', () => {
+		expect(shown([entry('a'), entry('b')])).not.toContain('free');
+		expect(shown([entry('a', { free: false }), entry('b')])).not.toContain('free');
+	});
+
+	it('anonymous follows the same rule', () => {
+		expect(shown([entry('a', { anonymous_care: true }), entry('b')])).toContain('anonymous');
+		expect(shown([entry('a', { anonymous_care: false }), entry('b')])).not.toContain('anonymous');
+	});
+
+	it('nothing shows that the directory has not enabled, whatever its entries hold', () => {
+		const entries = [
+			entry('a', { age_min: 0, free: true, anonymous_care: true, audiences: ['students'] }),
+			entry('b', { age_min: 18, free: false, audiences: ['parents'] })
+		];
+		expect(shown(entries, [])).toEqual([]);
+		expect(shown(entries, ['audiences', 'free'])).toEqual(['audiences', 'free']);
+	});
+
+	it('a directory that enables none shows none, even with a few entries carrying facets', () => {
+		const ipa = [entry('a', { free: true, anonymous_care: true }), entry('b', { free: false })];
+		expect(shown(ipa, [])).toEqual([]);
 	});
 
 	it('comes back in the order a professional uses them', () => {
@@ -223,7 +291,7 @@ describe('which selectors show', () => {
 				anonymous_care: false
 			})
 		];
-		expect(selectorsShown(entries)).toEqual([
+		expect(shown(entries)).toEqual([
 			'age',
 			'access',
 			'careLevels',

@@ -35,7 +35,7 @@
 		setFacetSelection,
 		getFacetSelection
 	} from './context';
-	import { filterByFacets } from '#lib/store/facetFilters.ts';
+	import { filterByFacets, selectorKeysOf } from '#lib/store/facetFilters.ts';
 	import { filterByConcern, seeAlsoOf, type Concern } from '#lib/store/concernTree.ts';
 	import {
 		fullFilteredEntriesF,
@@ -81,7 +81,7 @@
 		results = undefined,
 		geojson = null,
 		concerns = null,
-		displayFacets = true,
+		facetSelectors = page.data.directory?.facet_selectors ?? [],
 		cardDisplay = undefined,
 	}: {
 		data?: any;
@@ -89,8 +89,11 @@
 		cardDisplay?: CardDisplay;
 		/** The conditions and situations the directory offers (GET /api/v2/concerns); none, no selector. */
 		concerns?: Concern[] | null;
-		/** Whether the facet selectors may show. They show only when the entries could be narrowed by them. */
-		displayFacets?: boolean;
+		/**
+		 * The facet selectors this directory offers (its `facet_selectors` setting), by the backend's
+		 * names. The site's own directory's by default; a sibling's page passes its own. None, none show.
+		 */
+		facetSelectors?: string[];
 		displayGeocoder?: boolean;
 		displaySituation?: boolean;
 		displayCommune?: boolean;
@@ -318,7 +321,7 @@
 		{geojson}
 		{concerns}
 		{seeAlso}
-		{displayFacets}
+		facetSelectors={selectorKeysOf(facetSelectors)}
 		facetEntries={rFullFilteredEntries}
 		facetBase={rBeforeFacets}
 		concernEntries={rBeforeConcern}
