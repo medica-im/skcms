@@ -21,7 +21,20 @@ export interface DirectorySettings {
 	list_navigation: boolean;
 	/** A card shows an entry's name and its label together, when both exist and differ. */
 	card_name_and_label: boolean;
+	/** The facet selectors its list offers; none until someone enables them. */
+	facet_selectors: FacetSelectorName[];
 }
+
+/** The selectors over who an entry is for and who may contact it, by the backend's names. */
+export const FACET_SELECTOR_NAMES = [
+	'age',
+	'access',
+	'care_levels',
+	'audiences',
+	'free',
+	'anonymous'
+] as const;
+export type FacetSelectorName = (typeof FACET_SELECTOR_NAMES)[number];
 
 export type CardAddress = 'link' | 'address';
 

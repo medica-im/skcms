@@ -16,6 +16,7 @@ const remote = vi.hoisted(() => ({
 	setListOwnerEntry: vi.fn(),
 	setDirectoryMinimumRole: vi.fn(),
 	setCardDisplay: vi.fn(),
+	setFacetSelectors: vi.fn(),
 	setTitle: vi.fn(),
 	offerEffectorType: vi.fn(),
 	withdrawEffectorType: vi.fn(),
@@ -44,6 +45,7 @@ const directory = (overrides: Partial<DirectorySettings> = {}): DirectorySetting
 	title: null,
 	card_address: 'link' as const,
 	list_navigation: false,
+	facet_selectors: [],
 	...overrides
 });
 
@@ -106,6 +108,13 @@ describe('DirectorySettingsPanel: who may see it', () => {
 		render(DirectorySettingsPanel, { props: { directory: directory() } });
 
 		await expect.element(page.getByRole('radio', { name: 'Adresse complète' })).toBeVisible();
+	});
+
+	it('offers administrators the facet selectors of the list, which are theirs to set', async () => {
+		state.page.data.user.role = 'administrator';
+		render(DirectorySettingsPanel, { props: { directory: directory() } });
+
+		await expect.element(page.getByRole('switch', { name: 'Gratuit', exact: true })).toBeVisible();
 	});
 
 	it('is a 44px target', async () => {

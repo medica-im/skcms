@@ -24,7 +24,8 @@
 		lists_needs: m.CLONE_SETTING_LISTS_NEEDS,
 		offered_types: m.CLONE_SETTING_OFFERED_TYPES,
 		list_owner_entry: m.CLONE_SETTING_LIST_OWNER_ENTRY,
-		minimum_role: m.CLONE_SETTING_MINIMUM_ROLE
+		minimum_role: m.CLONE_SETTING_MINIMUM_ROLE,
+		facet_selectors: m.CLONE_SETTING_FACET_SELECTORS
 	};
 
 	const shown = (value: Difference['source']) =>

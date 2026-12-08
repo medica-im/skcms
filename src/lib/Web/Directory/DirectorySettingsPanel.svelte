@@ -4,6 +4,7 @@
 	import { page } from '$app/state';
 	import DirectoryCardDisplay from './DirectoryCardDisplay.svelte';
 	import DirectoryEffectorTypes from './DirectoryEffectorTypes.svelte';
+	import DirectoryFacetSelectors from './DirectoryFacetSelectors.svelte';
 	import DirectoryTitle from './DirectoryTitle.svelte';
 	import { SlideToggle } from '@skeletonlabs/skeleton';
 	import Fa from 'svelte-fa';
@@ -150,5 +151,6 @@
 	{/if}
 	<DirectoryTitle {directory} />
 	<DirectoryCardDisplay {directory} />
+	<DirectoryFacetSelectors {directory} />
 	<DirectoryEffectorTypes {directory} />
 </section>

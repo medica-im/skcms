@@ -2,7 +2,7 @@ import { getRequestEvent, query, command } from '$app/server';
 import * as z from 'zod';
 import { authReq } from '#lib/utils/request.ts';
 import { variables } from '#lib/utils/constants.ts';
-import type { DirectorySettings } from '#lib/interfaces/v2/directory.ts';
+import { FACET_SELECTOR_NAMES, type DirectorySettings } from '#lib/interfaces/v2/directory.ts';
 
 /**
  * This site's directories with their settings — superusers and administrators.
@@ -94,6 +94,21 @@ const CardDisplayChange = z.object({
  */
 export const setCardDisplay = command(CardDisplayChange, ({ uid, ...change }) =>
 	patchDirectory(uid, change)
+);
+
+const FacetSelectorsChange = z.object({
+	uid: z.string(),
+	facet_selectors: z.array(z.enum(FACET_SELECTOR_NAMES))
+});
+
+/**
+ * The facet selectors a directory's list offers — superusers and administrators.
+ * The whole list each time, in any order: an empty one turns them all off. The
+ * list reads it from the directory endpoint at each page load, so there is no
+ * cache to clear.
+ */
+export const setFacetSelectors = command(FacetSelectorsChange, ({ uid, facet_selectors }) =>
+	patchDirectory(uid, { facet_selectors })
 );
 
 const TitleChange = z.object({

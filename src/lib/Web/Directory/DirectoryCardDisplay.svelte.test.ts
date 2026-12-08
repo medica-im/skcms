@@ -33,6 +33,7 @@ const directory = (overrides: Partial<DirectorySettings> = {}): DirectorySetting
 	card_address: 'link',
 	list_navigation: false,
 	card_name_and_label: false,
+	facet_selectors: [],
 	...overrides
 });
 
