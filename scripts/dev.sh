@@ -30,10 +30,11 @@ usage() {
     echo
     echo "Switches to the dev context described by <name> in $DEV_FILE:"
     echo "checks out the entry's development_skvar_branch in $SUBMODULE_PATH,"
-    echo "warns if production_skvar_branch is ahead of it, ensures the"
-    echo "backend's dev docker compose services are running and healthy"
-    echo "(starting them if needed), symlinks its env_file to .env, then runs"
-    echo "vite on that context's own port from dev.yml."
+    echo "warns if production_skvar_branch is ahead of it, brings the"
+    echo "backend's dev docker compose services up to date and healthy"
+    echo "(recreating those whose config or .env changed, rebuilding the image"
+    echo "when backend docker/ or requirements/ changed), symlinks its env_file"
+    echo "to .env, then runs vite on that context's own port from dev.yml."
     echo
     echo "The server runs in the background, in its own session: a dropped SSH"
     echo "connection does not stop it. It logs to logs/dev-<name>.log (follow it"
@@ -216,30 +217,37 @@ if [[ -f "$NGINX_PORT_MAP" ]]; then
     fi
 fi
 
-backend_services_healthy() {
-    local total up
-    total=$(docker compose -f "$BACKEND_COMPOSE_FILE" config --services 2>/dev/null | wc -l)
-    up=$(docker compose -f "$BACKEND_COMPOSE_FILE" ps --format json 2>/dev/null \
-        | jq -s '[.[] | select(.State == "running" and (.Health == "healthy" or .Health == ""))] | length')
-    [[ "$total" -gt 0 && "$up" -eq "$total" ]]
+# What the backend's dev image is built from. The source is mounted into the
+# containers and reloads, so it is left out: hashing it would rebuild on every
+# commit, and the dev stage reinstalls its packages after copying it.
+backend_image_inputs() {
+    (cd "$BACKEND_DIR" && find docker requirements -type f -print0 | sort -z | xargs -0 sha256sum) \
+        | sha256sum | cut -d' ' -f1
 }
+BACKEND_FINGERPRINT=$(backend_image_inputs)
+BACKEND_STAMP="$REPO_ROOT/logs/.backend-image-inputs"
 
 echo "==> [$NAME] Checking backend services in $BACKEND_DIR"
 (
     cd "$BACKEND_DIR"
-    if backend_services_healthy; then
-        echo -e "${GREEN}==> Backend services are already running and healthy${NC}"
-    else
-        echo "==> Starting backend services (this may take a while)..."
+    BUILD=()
+    if [[ "$(cat "$BACKEND_STAMP" 2>/dev/null || true)" != "$BACKEND_FINGERPRINT" ]]; then
+        echo -e "${ORANGE}==> [$NAME] docker/ or requirements/ changed since the last build: rebuilding the backend image${NC}"
         # --build because some services (the non-root postgres) are built from a
         # local Dockerfile rather than pulled: without it a machine that has
         # never built them tries to pull a name that exists on no registry.
         # USER_ID/GROUP_ID are the build args that keep the database files owned
         # by the invoking user instead of root.
-        USER_ID="${USER_ID:-$(id -u)}" GROUP_ID="${GROUP_ID:-$(id -g)}" \
-            docker compose -f "$BACKEND_COMPOSE_FILE" up -d --build --wait
-        echo -e "${GREEN}==> Backend services are running and healthy${NC}"
+        BUILD=(--build)
     fi
+    # Every time, healthy or not: compose recreates only the services whose
+    # config or environment (backend/.env included) changed, and otherwise
+    # leaves them running.
+    USER_ID="${USER_ID:-$(id -u)}" GROUP_ID="${GROUP_ID:-$(id -g)}" \
+        docker compose -f "$BACKEND_COMPOSE_FILE" up -d "${BUILD[@]}" --wait
+    mkdir -p "$(dirname "$BACKEND_STAMP")"
+    printf '%s\n' "$BACKEND_FINGERPRINT" > "$BACKEND_STAMP"
+    echo -e "${GREEN}==> Backend services are up to date and healthy${NC}"
 )
 
 cd "$REPO_ROOT"
