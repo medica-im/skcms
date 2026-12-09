@@ -128,6 +128,7 @@
   "ADDRESSBOOK_TITLE": "Address book",
   "ADMIN_ACCESS_RESTRICTED": "Access restricted to superusers and administrators.",
   "AFFILIATED_MEMBERS": "Affiliates",
+  "ALTCHA_FAILED": "The anti-robot check failed. Try again by ticking the verification box once more.",
   "AND": "and",
   "APNEA": "sleep apnea",
   "APPOINTMENT": "Appointment",

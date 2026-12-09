@@ -2,12 +2,14 @@
 	import Fa from 'svelte-fa';
 	import { faEnvelope } from '@fortawesome/free-regular-svg-icons';
 	import { faXmark } from '@fortawesome/free-solid-svg-icons';
-	import { enhance, applyAction, type SubmitFunction } from '$app/forms';
+	import { enhance, applyAction, type ActionResult, type SubmitFunction } from '$app/forms';
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { getModalStore } from '@skeletonlabs/skeleton';
 	import * as m from '$msgs';
+	import Altcha from '#lib/Altcha/Altcha.svelte';
+	import { HONEYPOT_FIELD } from '#lib/Ghost/signup-guard.ts';
 
 	import type { ModalSettings } from '@skeletonlabs/skeleton';
 	import type { GhostSiteResponse, GhostSite, GhostAddMemberError } from '#lib/interfaces/ghost.interface.ts';
@@ -22,6 +24,8 @@
 	let inputClass: string = $state('');
 	let email: string = $state('');
 	let disabled: boolean = $state(true);
+	let verified: boolean = $state(false);
+	let altcha: Altcha | undefined = $state();
 	let lastEmails: string[] = $state([]);
 	let latestEmail: string = $state('');
 
@@ -39,6 +43,14 @@
 	const emailIsValid = (value: string) => {
 		return value && !!value.match(/^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/);
 	};
+
+	const isAltchaError = (errors: GhostAddMemberError[] | undefined) =>
+		!!errors?.some((e) => e.context === 'altcha');
+
+	const altchaRefused = (result: ActionResult) =>
+		result.type === 'failure' && isAltchaError(result.data?.errors);
+
+	let altchaFailed = $derived(isAltchaError(page.form?.errors) && !verified);
 
 	$effect(() => {
 		if (
@@ -70,7 +82,7 @@
 	});
 
 	$effect(() => {
-		if (email && emailIsValid(email) && !lastEmails.includes(email)) {
+		if (verified && email && emailIsValid(email) && !lastEmails.includes(email)) {
 			disabled = false;
 		} else {
 			disabled = true;
@@ -93,8 +105,11 @@
 
 	const mySubmitFunction: SubmitFunction = () => {
 		return async ({ result }) => {
-			lastEmails.push(email);
-			latestEmail = email;
+			altcha?.reset();
+			if (!altchaRefused(result)) {
+				lastEmails.push(email);
+				latestEmail = email;
+			}
 			triggered = false;
 			if (result.type === 'redirect') {
 				await goto(result.location);
@@ -157,6 +172,16 @@
 						bind:value={email}
 					/>
 				</label>
+
+				<div class="absolute -left-[9999px]" aria-hidden="true">
+					<input name={HONEYPOT_FIELD} type="text" tabindex="-1" autocomplete="off" />
+				</div>
+
+				<Altcha bind:this={altcha} bind:verified />
+
+				{#if altchaFailed}
+					<p class="text-error-700-200-token" role="alert">{m.ALTCHA_FAILED()}</p>
+				{/if}
 
 				<button
 					type="submit"

@@ -83,6 +83,7 @@
 		"@turf/bbox": "^7.4.0",
 		"@turf/helpers": "^7.4.0",
 		"@zerodevx/svelte-json-view": "^1.0.11",
+		"altcha": "3.8.0",
 		"bigger-picture": "^1.1.20",
 		"cropperjs": "^2.3.1",
 		"esm-seedrandom": "^3.0.5",

@@ -128,6 +128,7 @@
   "ADDRESSBOOK_TITLE": "Annuaire",
   "ADMIN_ACCESS_RESTRICTED": "Accès restreint aux super-utilisateurs et administrateurs.",
   "AFFILIATED_MEMBERS": "Membres affiliés",
+  "ALTCHA_FAILED": "La vérification anti-robot a échoué. Réessayez en cochant à nouveau la case de vérification.",
   "AND": "et",
   "APNEA": "syndrome d'apnées du sommeil",
   "APPOINTMENT": "Rendez-vous",
