@@ -19,7 +19,7 @@ services:
     healthcheck:
       test:
         - CMD
-        - node
+        - /nodejs/bin/node
         - -e
         - "const u=new URL(process.env.LINKCHECK_TARGET_URL);require(u.protocol==='https:'?'https':'http').get({hostname:u.hostname,port:u.port||(u.protocol==='https:'?443:80),path:u.pathname||'/',rejectUnauthorized:false},r=>process.exit(r.statusCode<500?0:1)).on('error',()=>process.exit(1))"
       interval: 10s

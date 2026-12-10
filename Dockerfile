@@ -28,12 +28,9 @@ ENV APP_VERSION=$APP_VERSION
 RUN [ "${ENV_FILE}" = ".env" ] || [ "$(readlink -f ${ENV_FILE})" = "$(readlink -f .env)" ] || cp ${ENV_FILE} .env
 RUN pnpm run -r build
 
-# --- ÉTAPE 3 : Image de PRODUCTION ---
-FROM node:24-slim AS production
-ARG GIT_SHA
-ARG SUBMODULE_SHA
-LABEL git.sha=$GIT_SHA
-LABEL git.submodule.sha=$SUBMODULE_SHA
+# --- ÉTAPE 3 : Dépendances de production ---
+# Installed here because the runtime image has neither a shell nor npm.
+FROM node:24-slim AS prod-deps
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
 ENV NODE_ENV=production
@@ -44,5 +41,18 @@ COPY --from=builder /app/pnpm-lock.yaml .
 COPY --from=builder /app/patches ./patches
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
     pnpm install --prod --frozen-lockfile
+
+# --- ÉTAPE 4 : Image de PRODUCTION ---
+# Distroless: no shell, package manager or OS utilities to carry CVEs, and a
+# non-root user. Its entrypoint is /nodejs/bin/node, which is not on PATH.
+FROM gcr.io/distroless/nodejs24-debian13:nonroot AS production
+ARG GIT_SHA
+ARG SUBMODULE_SHA
+LABEL git.sha=$GIT_SHA
+LABEL git.submodule.sha=$SUBMODULE_SHA
+ENV NODE_ENV=production
+WORKDIR /app
+COPY --from=prod-deps /app/package.json .
+COPY --from=prod-deps /app/node_modules ./node_modules
 COPY --from=builder /app/build .
-CMD [ "node", "index.js" ]
+CMD [ "index.js" ]
