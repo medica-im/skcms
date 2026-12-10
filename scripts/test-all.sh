@@ -37,6 +37,12 @@ BACKEND_DIR="${BACKEND_DIR:-$(cd "$FRONTEND_DIR/../backend" 2>/dev/null && pwd |
 COMPOSE_FILE="${COMPOSE_FILE:-docker-compose-development.yml}"
 COMPOSE_CMD="${COMPOSE_CMD:-docker compose}"
 
+# The WordPress that owns WP_SITE's root, everything but its /annuaire. That
+# site's sitemap merges WordPress's pages, so a stopped WordPress fails its
+# spec with a 503 that reads like an app bug.
+WP_SITE="${WP_SITE:-unipa.fr}"
+WP_DIR="${WP_DIR:-$HOME/git/wp-unipa}"
+
 # Container/service that owns the Python test run and the Django shell.
 BACKEND_TEST_SERVICE="${BACKEND_TEST_SERVICE:-fastapi}"
 BACKEND_SHELL_SERVICE="${BACKEND_SHELL_SERVICE:-django}"
@@ -364,6 +370,27 @@ ensure_stack() {
     compose up -d --wait --wait-timeout "$STACK_WAIT_TIMEOUT" || true
     stack_healthy || { fail "backend stack is not fully healthy"; compose ps; return 1; }
     ok "backend stack healthy"
+}
+
+# Started, not only checked, like the backend stack: a run left alone should
+# not fail on a container someone stopped. --no-recreate leaves a running
+# WordPress exactly as it is. Asked through nginx at the site's origin, which
+# is where the sitemap reads it: a running php-fpm can still sit behind a 502.
+ensure_wordpress() {
+    local origin status
+    origin="$(site_origin "dev.$WP_SITE")"
+    if [[ ! -f "$WP_DIR/docker-compose.yml" ]]; then
+        fail "WordPress compose file not found: $WP_DIR/docker-compose.yml (set WP_DIR)"
+        return 1
+    fi
+    (cd "$WP_DIR" && $COMPOSE_CMD up -d --no-recreate --wait --wait-timeout "$STACK_WAIT_TIMEOUT" >/dev/null 2>&1) || true
+    status="$(curl -sk -o /dev/null -w '%{http_code}' --max-time 20 "$origin/wp-json/")"
+    if [[ "$status" != "200" ]]; then
+        fail "WordPress at $origin answers ${status:-nothing} on /wp-json/"
+        (cd "$WP_DIR" && $COMPOSE_CMD ps -a)
+        return 1
+    fi
+    ok "WordPress at $origin answering"
 }
 
 # --- Frontend dev servers for the BDD suite ----------------------------------
@@ -1162,6 +1189,10 @@ suite_bdd() {
     fi
 
     if (( run_sites )); then
+        if sites_project_hosts | grep -qxF "$WP_SITE" && ! ensure_wordpress; then
+            record "bdd sites (wordpress)" fail 0
+            rc=1
+        fi
         # The `sites` project browses the real dev.<site> hostname, not a worker
         # origin, so the worker servers do not cover it. Started before
         # Playwright because a 502 here reads as a broken page.
