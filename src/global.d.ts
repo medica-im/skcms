@@ -18,7 +18,7 @@ declare namespace App {
 	// interface Stuff { }
 }
 
-declare module '@medecinelibre/timelinejs/src/js/timeline/Timeline.mjs';
+declare module '@knight-lab/timelinejs/src/js/timeline/Timeline';
 
 // Ships no types, and TypeScript 6 no longer lets an untyped module pass.
 declare module 'esm-seedrandom' {
