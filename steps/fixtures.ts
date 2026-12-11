@@ -129,10 +129,10 @@ export function basePathOf(baseURL: string | undefined): string {
  * their home, and a hardcoded path is right on one tenant only.
  */
 export async function directoryPath(baseURL: string | undefined): Promise<string> {
-	const response = await fetch(`${new URL(baseURL!).origin}/api/v1/directory/`, {
+	const response = await fetch(`${new URL(baseURL!).origin}/api/v2/directory`, {
 		headers: { Accept: 'application/json', 'Cache-Control': 'no-cache' }
 	});
-	if (!response.ok) throw new Error(`GET /api/v1/directory/ -> ${response.status}`);
+	if (!response.ok) throw new Error(`GET /api/v2/directory -> ${response.status}`);
 	const body = (await response.json()) as { setting?: { path?: string | null } };
 	return directoryPathOn(basePathOf(baseURL), body.setting?.path ?? '');
 }

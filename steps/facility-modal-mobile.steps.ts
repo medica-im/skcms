@@ -38,13 +38,12 @@ async function facilitySlug(): Promise<string> {
 	const facilities = (await response.json()) as { slug?: string; address?: { zip?: string } }[];
 	// The geocoder offers only addresses within the directory's postal codes, and
 	// the API lists facilities in no particular order: take one inside them.
-	const directoryResponse = await fetch(`${API_ORIGIN}/api/v1/directory/`, {
+	const directoryResponse = await fetch(`${API_ORIGIN}/api/v2/directory`, {
 		headers: { Accept: 'application/json', 'Cache-Control': 'no-cache' }
 	});
 	expect(directoryResponse.ok, `GET directory -> ${directoryResponse.status}`).toBeTruthy();
-	const directoryBody = await directoryResponse.json();
-	const prefixes: string[] =
-		(Array.isArray(directoryBody) ? directoryBody[0] : directoryBody)?.postal_codes ?? [];
+	const directoryBody = (await directoryResponse.json()) as { postal_codes?: string[] | null };
+	const prefixes: string[] = directoryBody.postal_codes ?? [];
 	const inArea = (zip: string) => !prefixes.length || prefixes.some((p) => zip.startsWith(p));
 	const candidate = facilities.find((f) => f.slug && f.address?.zip && inArea(f.address.zip));
 	expect(
