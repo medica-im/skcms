@@ -5,19 +5,26 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
 /**
- * The two questions test-all's backend stage asks of the compose stack before
- * it runs anything: is neo4j healthy, and is a pytest session already running.
+ * The questions test-all's backend stage asks of the compose stack before it
+ * runs anything: is neo4j healthy, is the whole stack healthy, and is a pytest
+ * session already running.
  *
- * On 2026-11-18 both answered wrongly and failed the run without a test
- * executing. The first waited on `backend-neo4j-1`, a name hard-coded for
+ * On 2026-11-18 two of them answered wrongly and failed the run without a test
+ * executing. The neo4j check waited on `backend-neo4j-1`, a name hard-coded for
  * another compose project, so an exited container of that name read
  * `unhealthy` for 180 s while the stack's own neo4j (backend-dev-neo4j-1) was
- * up in 13 s. The second ran `pgrep` in a container that has none, and took
- * the exec error for a running session.
+ * up in 13 s. The pytest check ran `pgrep` in a container that has none, and
+ * took the exec error for a running session.
+ *
+ * On 2026-12-11 the stack check failed the same way: `up` recreated redis,
+ * rabbitmq and postgres for a new image, celery lost its broker and was marked
+ * unhealthy, and `up --wait` gave up on that mark at once. Celery was pinging
+ * again within the minute.
  */
 
 const NEO4J_HEALTH = resolve(__dirname, '../../scripts/neo4j-health.sh');
 const PYTEST_RUNNING = resolve(__dirname, '../../scripts/pytest-running.sh');
+const WAIT_STACK_HEALTHY = resolve(__dirname, '../../scripts/wait-stack-healthy.sh');
 
 let dir: string;
 beforeEach(() => {
@@ -65,6 +72,79 @@ describe('neo4j-health.sh', () => {
 		const docker = fake('docker', `echo healthy`);
 
 		expect(health(compose(''), docker).out).toBe('missing');
+	});
+});
+
+describe('wait-stack-healthy.sh', () => {
+	type Row = { Service: string; State: string; Health: string };
+	const SERVICES = ['neo4j', 'celery', 'redis'];
+	const healthy: Row[] = [
+		{ Service: 'neo4j', State: 'running', Health: 'healthy' },
+		{ Service: 'celery', State: 'running', Health: 'healthy' },
+		// No health check: running is all it can say.
+		{ Service: 'redis', State: 'running', Health: '' }
+	];
+	const withCelery = (State: string, Health: string): Row[] =>
+		healthy.map((r) => (r.Service === 'celery' ? { ...r, State, Health } : r));
+
+	/** A compose whose `ps` answers each poll with the next state, the last one from then on. */
+	function compose(polls: Row[][]): string {
+		polls.forEach((rows, i) =>
+			writeFileSync(join(dir, `ps${i}`), rows.map((r) => JSON.stringify(r)).join('\n') + '\n')
+		);
+		return fake(
+			'compose',
+			String.raw`case "$1" in
+	config) printf '%s\n' ${SERVICES.join(' ')} ;;
+	ps) n=$(cat "${dir}/n" 2>/dev/null || echo 0)
+	    f="${dir}/ps$n"; [[ -f "$f" ]] || f="${dir}/ps${polls.length - 1}"
+	    cat "$f"; echo $((n + 1)) > "${dir}/n" ;;
+esac`
+		);
+	}
+
+	function wait(composeCmd: string, timeout = 5) {
+		const result = spawnSync('bash', [WAIT_STACK_HEALTHY], {
+			encoding: 'utf8',
+			env: {
+				...process.env,
+				COMPOSE: composeCmd,
+				STACK_WAIT_TIMEOUT: String(timeout),
+				STACK_POLL_INTERVAL: '0.1'
+			}
+		});
+		return { code: result.status, out: result.stdout, err: result.stderr };
+	}
+
+	it('returns at once when every service runs healthy or has no health check', () => {
+		expect(wait(compose([healthy])).code).toBe(0);
+	});
+
+	it('waits for a service marked unhealthy to recover, instead of failing on the mark', () => {
+		const { code, out } = wait(
+			compose([withCelery('running', 'unhealthy'), withCelery('running', 'unhealthy'), healthy])
+		);
+
+		expect(code).toBe(0);
+		expect(out).toContain('celery (unhealthy)');
+	});
+
+	it('gives up after the timeout, naming each service still not healthy and why', () => {
+		const { code, err } = wait(compose([withCelery('exited', '')]), 1);
+
+		expect(code).toBe(1);
+		expect(err).toContain('celery (exited)');
+		expect(err).not.toContain('neo4j');
+	});
+
+	it('counts a service with no container as not healthy', () => {
+		const { code, err } = wait(
+			compose([healthy.filter((r) => r.Service !== 'redis')]),
+			1
+		);
+
+		expect(code).toBe(1);
+		expect(err).toContain('redis (missing)');
 	});
 });
 

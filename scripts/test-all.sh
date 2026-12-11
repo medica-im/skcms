@@ -368,7 +368,8 @@ ensure_stack() {
     wait_for_neo4j || { fail "neo4j did not become healthy in ${NEO4J_HEALTH_TIMEOUT}s"; return 1; }
     # Now the rest, which depend on a healthy neo4j.
     compose up -d --wait --wait-timeout "$STACK_WAIT_TIMEOUT" || true
-    stack_healthy || { fail "backend stack is not fully healthy"; compose ps; return 1; }
+    STACK_WAIT_TIMEOUT="$STACK_WAIT_TIMEOUT" compose_scoped wait-stack-healthy.sh \
+        || { fail "backend stack is not fully healthy"; compose ps; return 1; }
     ok "backend stack healthy"
 }
 
