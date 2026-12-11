@@ -7,6 +7,7 @@
 	import { AppRail, AppRailTile, AppRailAnchor, getDrawerStore } from '@skeletonlabs/skeleton';
 	import SoMed from '#lib/SoMed/SoMed.svelte';
 	import Website from '#lib/components/Website/Website.svelte';
+	import { isOwnSite } from '#lib/Website/ownSite.ts';
 	import Fa from 'svelte-fa';
 	import { org } from '#lib/state.svelte.js';
 	import { faBlog, faCalendar } from '@fortawesome/free-solid-svg-icons';
@@ -208,8 +209,9 @@
 			{#if page.data.organization.contact?.websites}
 				{#each page.data.organization.contact?.websites as website}
 					<!-- See SkeletonAppBar: hidden under a base path, where the
-				     organisation's site is the page hosting this one. -->
-					{#if !base()}
+				     organisation's site is the page hosting this one, and for a
+				     website that is the site being viewed. -->
+					{#if !base() && !isOwnSite(website.url, page.url.hostname)}
 						<Website website={website} appRail={true} />
 					{/if}
 				{/each}
