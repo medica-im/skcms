@@ -41,6 +41,7 @@
 	import EntryToggleActive from '#lib/Web/Entry/EntryToggleActive.svelte';
 	import EffectorTypeEdit from '#lib/Web/Entry/EffectorTypeEdit.svelte';
 	import EntrySlugEdit from '#lib/Web/Entry/EntrySlugEdit.svelte';
+	import EntryContactForm from '#lib/Messaging/EntryContactForm.svelte';
 	import EntryDescription from '#lib/Web/Entry/EntryDescription.svelte';
 	import Tag from '#lib/Tag/Tag.svelte';
 	import { setEditMode, getEditMode, setEntryUid, setEffectorUid } from './context';
@@ -160,6 +161,7 @@
 				<Appointment data={fullentry.appointments} />
 			</div>
 		{/if}
+		<EntryContactForm entryUid={fullentry.uid} editMode={$editMode} />
 		{#if fullentry.phones?.length || $editMode}
 			<div class="d-flex justify-content-between align-items-start">
 				<div class="flex items-center py-2">

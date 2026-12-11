@@ -6,6 +6,7 @@
 	import * as m from '$msgs';
 	import Contact from '#lib/Contact/Contact.svelte';
 	import Establishments from '#lib/Contact/Establishments.svelte';
+	import ContactForm from '#lib/Messaging/ContactForm.svelte';
     import type { PageProps } from './$types';
 	let { data }: PageProps = $props();
 </script>
@@ -25,6 +26,16 @@
 			<h2 class="h2 mb-4">Siège social</h2>
 		{/if}
 		<Contact data={data.fullentry} />
+		{#if data.contactInbox.open && data.contactInbox.uid}
+			<hr class="my-8 opacity-50" />
+			<div class="mx-auto max-w-2xl">
+				<ContactForm
+					inboxUid={data.contactInbox.uid}
+					signedIn={!!page.data.session}
+					retentionMonths={data.contactInbox.retention_months}
+				/>
+			</div>
+		{/if}
 	</div>
 </section>
 

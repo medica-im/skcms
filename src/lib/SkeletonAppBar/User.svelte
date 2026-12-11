@@ -21,6 +21,7 @@
 	import Fa from 'svelte-fa';
 	import {
 		faAt,
+		faInbox,
 	faCopy,
 		faBars,
 		faInfo,
@@ -139,7 +140,11 @@
 								<span class="w-6 text-center"><Fa icon={faUser} /></span>
 								<span>{session.user.name}</span>
 							</a>
-							<a href="{base()}/web/guide-utilisation">
+							<a href="{base()}/web/messages">
+									<span class="w-6 text-center"><Fa icon={faInbox} /></span>
+									<span>{m.MESSAGING_MENU_MESSAGES()}</span>
+								</a>
+								<a href="{base()}/web/guide-utilisation">
 								<span class="w-6 text-center"><Fa icon={faHexagonNodes} /></span>
 								<span>Guide d'utilisation</span>
 							</a>

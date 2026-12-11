@@ -7,6 +7,7 @@
     import Fa from 'svelte-fa';
     import { faBan } from '@fortawesome/free-solid-svg-icons';
     import * as m from '$msgs';
+    import DirectInboxSettings from '#lib/Messaging/DirectInboxSettings.svelte';
     const session = $derived(page.data.session);
 
     // Suspension withholds privileges without ending the identity: signing in
@@ -43,6 +44,7 @@
 		{#if page.data.user?.uid}
 			<UserEntries userUid={page.data.user.uid} />
 		{/if}
+		<DirectInboxSettings />
 	</div>
 {/if}
 </div>

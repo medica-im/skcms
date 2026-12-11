@@ -26,6 +26,7 @@
 	} from '@fortawesome/free-solid-svg-icons';
 	import BookUser from '@lucide/svelte/icons/book-user';
 	import User from '#lib/SkeletonAppBar/User.svelte';
+	import Settings from '#lib/SkeletonAppBar/Settings.svelte';
 	// Types
 	import type { ModalSettings } from '@skeletonlabs/skeleton';
 	import type { DrawerSettings } from '@skeletonlabs/skeleton';
@@ -34,6 +35,7 @@
 	import AddressBookLogo from '#lib/Logos/AddressBookLogo.svelte';
 	import SocialNetworks from '../SoMed/SoMed.svelte';
 	import Website from '#lib/components/Website/Website.svelte';
+	import { isOwnSite } from '#lib/Website/ownSite.ts';
 	// Components
 	import { AppBar } from '@skeletonlabs/skeleton';
 	import { LightSwitch } from '@skeletonlabs/skeleton';
@@ -521,8 +523,9 @@
 			<!-- Only when this instance is served at a domain root. Under a base
 			     path the app is a section of someone else's site — the
 			     organisation's own website is the page around it, so linking
-			     out to it from the toolbar sends a visitor in a circle. -->
-					{#if !base()}
+			     out to it from the toolbar sends a visitor in a circle. The same
+			     goes for a website that is the site being viewed. -->
+					{#if !base() && !isOwnSite(website.url, page.url.hostname)}
 						<Website website={website} appBar={true} />
 					{/if}
 				{/each}
@@ -530,6 +533,7 @@
 
 		</div>
 
+		<Settings />
 		<User />
 		<!--
 			The hamburger, at the end of the row, for a site embedded in one that

@@ -5,6 +5,7 @@ import { mspPostgres } from '#lib/constants.ts';
 import { establishments } from '#lib/components/Directory/sites.ts';
 import { fetchFacilities } from '#lib/Facility/facility.ts';
 import type { EntryFull } from '#lib/store/directoryStoreInterface.ts';
+import type { ContactInbox } from '#lib/Messaging/types.ts';
 import type { PageLoad } from './$types';
 
 export const load: PageLoad = async ({ fetch, params, parent }) => {
@@ -21,8 +22,16 @@ export const load: PageLoad = async ({ fetch, params, parent }) => {
 		organization.category.name === mspPostgres && entries !== undefined
 			? establishments(await fetchFacilities(fetch), entries, organization.uid)
 			: [];
+	let contactInbox: ContactInbox = { uid: null, open: false };
+	try {
+		const inbox = await fetch(`${ORIGIN}/api/v2/contact-inbox`);
+		if (inbox.ok) contactInbox = await inbox.json();
+	} catch (error) {
+		console.error('contact inbox unreachable', error);
+	}
 	return {
 		fullentry: entry,
-		establishments: places
+		establishments: places,
+		contactInbox
 	};
 };

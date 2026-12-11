@@ -14,6 +14,7 @@
     import SuspensionModal from '#lib/User/SuspensionModal.svelte';
     import AccessHistory from '#lib/User/AccessHistory.svelte';
     import { base } from '#lib/utils/base.ts';
+    import DirectMessage from '#lib/Messaging/DirectMessage.svelte';
 
     let { data }: { data: PageData } = $props();
     let userDetail = $derived(data.userDetail);
@@ -72,6 +73,7 @@
         {#if userDetail}
             <!-- User summary card -->
             <UserCard user={userDetail} showLink={false} showInvitation />
+            <DirectMessage userUid={userDetail.uid} />
 
             <!-- Accounts section -->
             <section class="mt-8">
