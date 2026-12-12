@@ -16,7 +16,8 @@
 
 	const inbox = $derived(data.messaging.contact_inbox);
 	let enabled = $derived(inbox.enabled);
-	let audience: Audience = $derived(inbox.audience);
+	// Administrators only is no longer offered: one stored that way reads as the team until saved.
+	let audience: Audience = $derived(inbox.audience === 'public' ? 'public' : 'staff');
 	let retention = $derived(data.messaging.settings.retention_months);
 	let entryForms = $derived(data.messaging.settings.entry_forms);
 	let userInbox = $derived(data.messaging.settings.user_inbox);
@@ -43,8 +44,7 @@
 
 	const audiences: [Audience, () => string][] = [
 		['public', () => m.MESSAGING_AUDIENCE_PUBLIC()],
-		['staff', () => m.MESSAGING_AUDIENCE_STAFF()],
-		['administrator', () => m.MESSAGING_AUDIENCE_ADMINISTRATOR()]
+		['staff', () => m.MESSAGING_AUDIENCE_STAFF()]
 	];
 
 	const statusWords: Record<MessageStatus, () => string> = {
@@ -126,7 +126,7 @@
 
 		<label class="label">
 			<span>{m.MESSAGING_SETTINGS_CONTACT_AUDIENCE()}</span>
-			<select class="select min-h-11" bind:value={audience}>
+			<select class="select min-h-11 {enabled ? '' : 'opacity-60'}" bind:value={audience} disabled={!enabled}>
 				{#each audiences as [value, words]}
 					<option {value}>{words()}</option>
 				{/each}

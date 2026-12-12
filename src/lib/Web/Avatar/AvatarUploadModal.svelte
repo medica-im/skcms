@@ -18,10 +18,23 @@
 		faTrash
 	} from '@fortawesome/free-solid-svg-icons';
 	let {
-		entryUid,
+		entryUid = '',
 		hasAvatar = false,
-		access = DEFAULT_AVATAR_ACCESS
-	}: { entryUid: string; hasAvatar: boolean; access?: string } = $props();
+		access = DEFAULT_AVATAR_ACCESS,
+		target = 'entry',
+		onuploaded
+	}: {
+		entryUid?: string;
+		hasAvatar: boolean;
+		access?: string;
+		/** An entry's public avatar, or the signed-in user's own picture for internal screens. */
+		target?: 'entry' | 'user';
+		onuploaded?: () => void;
+	} = $props();
+
+	const endpoint = $derived<`api/avatar/${string}`>(
+		target === 'user' ? 'api/avatar/me' : `api/avatar/${entryUid}`
+	);
 
 	// Minimum role required to see the picture (see avatarAccess.ts).
 	let selectedAccess = $state(access);
@@ -271,15 +284,16 @@
 
 		try {
 			const formData = new FormData();
-			formData.append('file', blob, `avatar-${entryUid}.jpg`);
-			formData.append('access', selectedAccess);
+			formData.append('file', blob, `avatar-${target === 'user' ? 'me' : entryUid}.jpg`);
+			if (target === 'entry') formData.append('access', selectedAccess);
 
-			const response = await fetch(resolve(`api/avatar/${entryUid}`), { method: 'PUT', body: formData });
+			const response = await fetch(resolve(endpoint), { method: 'PUT', body: formData });
 
 			if (response.ok) {
 				result = { success: true };
 				invalidate('entry:now');
 				invalidate('app:entries');
+				onuploaded?.();
 			} else {
 				const data = await response.json().catch(() => ({}));
 				result = {
@@ -299,7 +313,7 @@
 		result = undefined;
 
 		try {
-			const response = await fetch(resolve(`api/avatar/${entryUid}`), {
+			const response = await fetch(resolve(endpoint), {
 				method: 'PATCH',
 				headers: { 'content-type': 'application/json' },
 				body: JSON.stringify({ access: selectedAccess })
@@ -324,12 +338,13 @@
 		result = undefined;
 
 		try {
-			const response = await fetch(resolve(`api/avatar/${entryUid}`), { method: 'DELETE' });
+			const response = await fetch(resolve(endpoint), { method: 'DELETE' });
 
 			if (response.ok) {
 				result = { success: true, message: m.AVATAR_DELETE_SUCCESS() };
 				invalidate('entry:now');
 				invalidate('app:entries');
+				onuploaded?.();
 			} else {
 				result = { success: false, message: `Erreur ${response.status}` };
 			}
@@ -355,7 +370,7 @@
 		cleanup();
 		dialog?.showModal();
 	}}
-	class="btn btn-sm variant-ghost-surface"
+	class="btn {target === 'user' ? 'min-h-11' : 'btn-sm'} variant-ghost-surface"
 	title={hasAvatar ? m.AVATAR_CHANGE() : m.AVATAR_UPLOAD()}
 >
 	<span>{hasAvatar ? m.AVATAR_CHANGE() : m.AVATAR_UPLOAD()}</span>
@@ -397,6 +412,11 @@
 			     is decided just before sending, not while placing the crop, and
 			     those ~90px are what pushed the crop button off a 720px window.
 			     Kept in the DOM for the same reason as the file input above. -->
+			{#if target === 'user'}
+				<p class="max-w-sm text-surface-700-200-token" class:hidden={imageSrc && !croppedPreview}>
+					{m.USER_PICTURE_VISIBILITY()}
+				</p>
+			{:else}
 			<label class="label max-w-sm" class:hidden={imageSrc && !croppedPreview}>
 				<span>{m.AVATAR_ACCESS_LABEL()}</span>
 				<!-- Inert once the picture is sent: the only remaining button is
@@ -415,6 +435,7 @@
 				</select>
 				<span class="text-sm text-surface-500">{selectedAccessDescription}</span>
 			</label>
+			{/if}
 
 			<!-- Cropper area. Hidden while a crop is under review, so the dialog
 			     never shows the live cropper beside a frozen copy of its output. -->
@@ -510,7 +531,7 @@
 							{m.AVATAR_UPLOAD_BTN()}
 						{/if}
 					</button>
-				{:else if hasAvatar && !result?.success}
+				{:else if hasAvatar && !result?.success && target === 'entry'}
 					<!-- Existing avatar: allow changing only its visibility -->
 					<button
 						onclick={saveAccess}

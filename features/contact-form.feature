@@ -34,7 +34,7 @@ Feature: Writing to the organization from its contact page
     Scenario: A visitor writes and the reader finds the message from an unverified sender
       Given I am signed out
       When I open the contact page
-      And I fill in the contact form as "Jean Dupont" with the email "jean.dupont@e2e.example.org" and the message "Bonjour, une question sur vos horaires."
+      And I fill in the contact form as "Jean Dupont" with the email "jean.dupont.e2e@example.org" and the message "Bonjour, une question sur vos horaires."
       And I send the message
       Then I am told the message was sent
       And the "staff" test user finds that message from an unverified sender named "Jean Dupont"

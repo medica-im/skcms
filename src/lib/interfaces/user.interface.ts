@@ -19,7 +19,10 @@ export interface User {
 	uid: string;
 	name: string;
 	email: string;
-	picture: string;
+	/** The Google photo, from the sign-in token. */
+	picture: string | null;
+	/** The picture the user uploaded here, which wins over the Google one. */
+	uploaded_picture?: { sm: string; lg: string } | null;
 	full_name: string | null;
 	role: string;
 	effector: string | null;

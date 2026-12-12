@@ -29,7 +29,7 @@ Feature: Reading the messages sent to the site
       And I am signed in with the role "staff"
       When I open my messages
       Then the first message is from "Marie Durand" and marked verified
-      And the first message shows the role "Administrateur"
+      And the first message shows the role "Admin"
 
   Rule: A link in a message is shown but never followable
 
@@ -53,11 +53,12 @@ Feature: Reading the messages sent to the site
       And I delete it and confirm
       Then one message less is listed
 
-    Scenario: Someone who is not a reader has no inbox
+    Scenario: Someone who is not a reader never sees the site's messages
       Given a message from the visitor "Jean Dupont" saying "Confidentiel."
       And I am signed in with the role "registered"
       When I open my messages
-      Then I read no inbox
+      Then no folder of the site's messages is offered
+      And the page shows neither "Confidentiel." nor "Jean Dupont"
 
   Rule: An administrator sees the activity, never the content
 
@@ -67,3 +68,68 @@ Feature: Reading the messages sent to the site
       When I open the messaging settings
       Then the activity lists the message
       And the page shows neither "Texte secret." nor "Jean Dupont"
+
+  Rule: The notification choice lives in its own folder
+
+    Whether the notification email carries the body of a message is the reader's own
+    choice, made once, so it sits in the settings folder and not in the way of the list.
+
+    Scenario: A reader finds it under « Réglages », not in the list
+      Given I am signed in with the role "staff"
+      When I open my messages
+      Then the notification choice is not in the list
+      When I open the settings folder
+      Then I can choose whether the notification email includes the body of the message
+
+  Rule: On a phone a message opens full screen and stays open
+
+    Opening a message marks it seen, which reloads the list behind it. That reload must not
+    close the message the reader just opened, and both the arrow and the phone's own back
+    button return to the list.
+
+    Scenario: A tapped message stays open until the reader goes back
+      Given a message from the visitor "Jean Dupont" saying "Une question."
+      And I am signed in with the role "staff"
+      And I use a phone
+      When I open my messages
+      And I tap the first message
+      Then the message stays open
+      When I press the arrow to go back
+      Then the list is shown again
+
+    Scenario: The phone's back button returns to the list and stays on the page
+      Given a message from the visitor "Jean Dupont" saying "Une question."
+      And I am signed in with the role "staff"
+      And I use a phone
+      When I open my messages
+      And I tap the first message
+      And I press the phone's back button
+      Then the list is shown again
+      And I am still on my messages
+
+  Rule: Messages are kept in folders, and each kind has its own Indésirables
+
+    Like a mail client: « Tous les messages » lists every inbox a reader reads, and one folder
+    per kind of inbox (Page contact, Fiches, Messages directs) narrows it. Each kind keeps its
+    own Indésirables, so held-back messages of one kind never hide among another's, and the
+    number beside it counts those not looked at yet. On a phone the folders are a drawer from
+    the left, so the list keeps the whole screen.
+
+    Scenario: A kind's Indésirables narrows the list and « Tous les messages » brings everything back
+      Given I am signed in with the role "staff"
+      When I open my messages
+      And I open the Indésirables of the contact page
+      Then I am told what lands there
+      When I open all the messages
+      Then everything is listed again
+
+    Scenario: On a phone the folders are a drawer, and back returns to the folder read before
+      Given I am signed in with the role "staff"
+      And I use a phone
+      When I open my messages
+      And I open the folders
+      And I open the Indésirables of the contact page
+      Then I am told what lands there
+      And the folders are closed
+      When I press the phone's back button
+      Then everything is listed again

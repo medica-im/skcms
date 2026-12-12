@@ -6,7 +6,7 @@
 	import * as m from '$msgs';
 	import { APP_URL } from '#lib/utils/appUrl.ts';
 	import { saveEntryInbox } from '$src/messaging.remote.ts';
-	import ContactForm from './ContactForm.svelte';
+	import FormDialog from './FormDialog.svelte';
 	import type { Audience, ContactInbox, PersonalInbox } from './types';
 
 	let { entryUid, editMode = false }: { entryUid: string; editMode?: boolean } = $props();
@@ -14,7 +14,6 @@
 	let contact = $state<ContactInbox | null>(null);
 	/** Set only for an owner: the backend answers 403 to anyone else. */
 	let owned = $state<PersonalInbox | null>(null);
-	let writing = $state(false);
 	let enabled = $state(false);
 	let audience: Audience = $state('public');
 	let saving = $state(false);
@@ -22,9 +21,11 @@
 
 	const audiences: [Audience, () => string][] = [
 		['public', () => m.MESSAGING_AUDIENCE_PUBLIC()],
-		['staff', () => m.MESSAGING_AUDIENCE_STAFF()],
-		['administrator', () => m.MESSAGING_AUDIENCE_ADMINISTRATOR()]
+		['staff', () => m.MESSAGING_AUDIENCE_STAFF()]
 	];
+
+	// Administrators only is no longer offered: one stored that way reads as the team until saved.
+	const chosen = (stored: Audience | undefined): Audience => (stored === 'staff' || stored === 'administrator' ? 'staff' : 'public');
 
 	async function get<T>(path: string): Promise<T | null> {
 		try {
@@ -39,13 +40,13 @@
 		contact = await get<ContactInbox>(`/entries/${entryUid}/contact-inbox`);
 		owned = page.data.session ? await get<PersonalInbox>(`/entries/${entryUid}/inbox`) : null;
 		enabled = owned?.inbox?.enabled ?? false;
-		audience = owned?.inbox?.audience ?? 'public';
+		audience = chosen(owned?.inbox?.audience);
 	}
 
 	onMount(refresh);
 
 	const changed = $derived(
-		(owned?.inbox?.enabled ?? false) !== enabled || (owned?.inbox?.audience ?? 'public') !== audience
+		(owned?.inbox?.enabled ?? false) !== enabled || chosen(owned?.inbox?.audience) !== audience
 	);
 
 	async function save(event: SubmitEvent) {
@@ -75,13 +76,24 @@
 				<span>{m.MESSAGING_ENTRY_SETTINGS_ENABLED()}</span>
 			</label>
 			<label class="label">
-				<span>{m.MESSAGING_SETTINGS_CONTACT_AUDIENCE()}</span>
-				<select class="select min-h-11" bind:value={audience}>
+				<span class={enabled ? '' : 'opacity-60'}>{m.MESSAGING_SETTINGS_CONTACT_AUDIENCE()}</span>
+				<select
+					class="select min-h-11 {enabled ? '' : 'opacity-60'}"
+					bind:value={audience}
+					disabled={!enabled}
+					aria-describedby="entry-audience-hint"
+					data-testid="entry-audience"
+				>
 					{#each audiences as [value, words]}
 						<option {value}>{words()}</option>
 					{/each}
 				</select>
 			</label>
+			{#if !enabled}
+				<p class="text-surface-700-200-token" id="entry-audience-hint" data-testid="entry-audience-hint">
+					{m.MESSAGING_ENTRY_AUDIENCE_HINT()}
+				</p>
+			{/if}
 			<p class="text-surface-700-200-token">{m.MESSAGING_ENTRY_SETTINGS_PRIVATE()}</p>
 			<div class="flex flex-wrap items-center gap-3">
 				<button type="submit" class="btn min-h-11 variant-filled-primary" disabled={!changed || saving}>
@@ -97,17 +109,12 @@
 	</form>
 {:else if contact?.open && contact.uid}
 	<div class="my-4 space-y-3" data-testid="entry-contact">
-		{#if writing}
-			<ContactForm
-				inboxUid={contact.uid}
-				signedIn={!!page.data.session}
-				retentionMonths={contact.retention_months}
-			/>
-		{:else}
-			<button type="button" class="btn min-h-11 variant-filled-primary" onclick={() => (writing = true)}>
-				<Fa icon={faEnvelope} />
-				<span>{m.MESSAGING_ENTRY_WRITE()}</span>
-			</button>
-		{/if}
+		<FormDialog
+			inboxUid={contact.uid}
+			triggerLabel={m.MESSAGING_ENTRY_WRITE()}
+			heading={m.MESSAGING_ENTRY_WRITE()}
+			signedIn={!!page.data.session}
+			retentionMonths={contact.retention_months}
+		/>
 	</div>
 {/if}

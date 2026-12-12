@@ -11,8 +11,32 @@
 	let {
 		inboxUid,
 		signedIn = false,
-		retentionMonths = null
-	}: { inboxUid: string; signedIn?: boolean; retentionMonths?: number | null } = $props();
+		retentionMonths = null,
+		consent = true,
+		title,
+		body = $bindable(''),
+		onsent,
+		oncancel,
+		framed = true
+	}: {
+		inboxUid: string;
+		signedIn?: boolean;
+		retentionMonths?: number | null;
+		/** The line about what is done with what is typed and for how long. Not for direct messages, which are kept until their user clears them. */
+		consent?: boolean;
+		/** Left out: « Écrivez-nous », for a form to the organization. null: none, when the page already says who it is for. */
+		title?: string | null;
+		/** What has been typed, for a parent that must know whether abandoning would lose something. */
+		body?: string;
+		/** Called once the message is accepted, for a parent that moves on by itself. */
+		onsent?: () => void;
+		/** Given, an « Annuler » button sits beside « Envoyer ». */
+		oncancel?: () => void;
+		/** A card of its own; off inside a dialog, which is the frame already. */
+		framed?: boolean;
+	} = $props();
+
+	let showContact = $state(false);
 
 	const words: Record<MessageKey, (params: { suggestion: string }) => string> = {
 		MESSAGING_FORM_ERROR_NAME_MISSING: () => m.MESSAGING_FORM_ERROR_NAME_MISSING(),
@@ -33,7 +57,6 @@
 	let name = $state('');
 	let email = $state('');
 	let phone = $state('');
-	let body = $state('');
 	let website = $state('');
 	let emailConfirmed = $state(false);
 	let verified = $state(false);
@@ -51,7 +74,8 @@
 	const say = (key: MessageKey | undefined, suggestion = '') =>
 		key ? words[key]({ suggestion }) : '';
 
-	const canSend = $derived(verified && !sending && body.trim() !== '');
+	// A signed-in sender is known and limited by account: no proof of work for them.
+	const canSend = $derived((signedIn || verified) && !sending && body.trim() !== '');
 
 	async function send(event: SubmitEvent) {
 		event.preventDefault();
@@ -78,6 +102,7 @@
 			});
 			if (response.ok) {
 				sent = true;
+				onsent?.();
 			} else {
 				const json = await response.json().catch(() => null);
 				explained = explain(response.status, json?.detail);
@@ -91,6 +116,11 @@
 		}
 	}
 
+	function again() {
+		body = '';
+		sent = false;
+	}
+
 	function useSuggestion() {
 		if (explained?.suggestion) email = explained.suggestion;
 		explained = null;
@@ -99,11 +129,6 @@
 	function keepAddress() {
 		emailConfirmed = true;
 		explained = null;
-	}
-
-	function again() {
-		body = '';
-		sent = false;
 	}
 </script>
 
@@ -114,17 +139,19 @@
 			{m.MESSAGING_FORM_SENT_TITLE()}
 		</h3>
 		<p>{m.MESSAGING_FORM_SENT()}</p>
-		<button type="button" class="btn min-h-11 variant-filled-primary" onclick={again}>
-			{m.MESSAGING_FORM_SEND_ANOTHER()}
-		</button>
+		{#if signedIn}
+			<button type="button" class="btn min-h-11 variant-ghost-surface" onclick={again} data-testid="send-another">
+				{m.MESSAGING_FORM_SEND_ANOTHER()}
+			</button>
+		{/if}
 	</div>
 {:else}
-	<form bind:this={form} class="card p-4 space-y-4" onsubmit={send} data-testid="contact-form">
-		<h3 class="h3">{m.MESSAGING_FORM_TITLE()}</h3>
+	<form bind:this={form} class="space-y-4 {framed ? 'card p-4' : ''}" onsubmit={send} data-testid="contact-form">
+		{#if title !== null}
+			<h3 class="h3">{title ?? m.MESSAGING_FORM_TITLE()}</h3>
+		{/if}
 
-		{#if signedIn}
-			<p data-testid="contact-form-signed-in">{m.MESSAGING_FORM_SIGNED_IN_AS()}</p>
-		{:else}
+		{#if !signedIn}
 			<label class="label">
 				<span>{m.MESSAGING_FORM_NAME()}</span>
 				<input
@@ -142,53 +169,9 @@
 			</label>
 		{/if}
 
-		<p class="text-surface-700-200-token" data-testid="contact-hint">
-			{signedIn ? m.MESSAGING_FORM_CONTACT_OPTIONAL() : m.MESSAGING_FORM_CONTACT_HINT()}
-		</p>
-		{#if explained?.fields.contact}
-			<p class="text-error-700-200-token" role="alert">{say(explained.fields.contact)}</p>
+		{#if !signedIn}
+			{@render contactFields()}
 		{/if}
-
-		<label class="label">
-			<span>{m.MESSAGING_FORM_EMAIL()}</span>
-			<input
-				class="input min-h-11 {explained?.fields.email ? 'input-error' : ''}"
-				type="email"
-				name="email"
-				autocomplete="email"
-				bind:value={email}
-				oninput={() => (emailConfirmed = false)}
-			/>
-			{#if explained?.fields.email}
-				<span class="text-error-700-200-token" role="alert"
-					>{say(explained.fields.email, explained.suggestion ?? '')}</span
-				>
-			{/if}
-		</label>
-		{#if explained?.suggestion}
-			<div class="flex flex-wrap gap-2">
-				<button type="button" class="btn min-h-11 variant-filled-primary" onclick={useSuggestion}>
-					{m.MESSAGING_FORM_USE_SUGGESTION()}
-				</button>
-				<button type="button" class="btn min-h-11 variant-ghost-surface" onclick={keepAddress}>
-					{m.MESSAGING_FORM_KEEP_ADDRESS()}
-				</button>
-			</div>
-		{/if}
-
-		<label class="label">
-			<span>{m.MESSAGING_FORM_PHONE()}</span>
-			<input
-				class="input min-h-11 {explained?.fields.phone ? 'input-error' : ''}"
-				type="tel"
-				name="phone"
-				autocomplete="tel"
-				bind:value={phone}
-			/>
-			{#if explained?.fields.phone}
-				<span class="text-error-700-200-token" role="alert">{say(explained.fields.phone)}</span>
-			{/if}
-		</label>
 
 		<label class="label">
 			<span>{m.MESSAGING_FORM_BODY()}</span>
@@ -202,6 +185,21 @@
 			></textarea>
 		</label>
 
+		{#if signedIn}
+			{#if showContact || explained?.fields.email || explained?.fields.phone}
+				{@render contactFields()}
+			{:else}
+				<button
+					type="button"
+					class="anchor min-h-11 text-left"
+					onclick={() => (showContact = true)}
+					data-testid="add-contact"
+				>
+					{m.MESSAGING_FORM_ADD_CONTACT()}
+				</button>
+			{/if}
+		{/if}
+
 		<div class="absolute -left-[9999px]" aria-hidden="true">
 			<label>
 				Website
@@ -209,7 +207,9 @@
 			</label>
 		</div>
 
-		<Altcha bind:this={altcha} bind:verified />
+		{#if !signedIn}
+			<Altcha bind:this={altcha} bind:verified />
+		{/if}
 
 		{#if explained?.general}
 			<p class="flex items-start gap-2 text-error-700-200-token" role="alert" data-testid="contact-form-error">
@@ -218,14 +218,74 @@
 			</p>
 		{/if}
 
-		<p class="text-surface-700-200-token" data-testid="contact-consent">
-			{retentionMonths
-				? m.MESSAGING_FORM_CONSENT_MONTHS({ months: retentionMonths })
-				: m.MESSAGING_FORM_CONSENT()}
-		</p>
+		{#if consent}
+			<p class="text-surface-700-200-token" data-testid="contact-consent">
+				{retentionMonths
+					? m.MESSAGING_FORM_CONSENT_MONTHS({ months: retentionMonths })
+					: m.MESSAGING_FORM_CONSENT()}
+			</p>
+		{/if}
 
-		<button type="submit" class="btn min-h-11 variant-filled-primary" disabled={!canSend}>
-			{sending ? m.MESSAGING_FORM_SENDING() : m.MESSAGING_FORM_SEND()}
-		</button>
+		<div class="flex flex-wrap items-center gap-3">
+			<button type="submit" class="btn min-h-11 px-4 variant-filled-primary" disabled={!canSend}>
+				{sending ? m.MESSAGING_FORM_SENDING() : m.MESSAGING_FORM_SEND()}
+			</button>
+			{#if oncancel}
+				<button type="button" class="btn min-h-11 px-4 variant-ghost-surface" onclick={oncancel}>
+					{m.CANCEL()}
+				</button>
+			{/if}
+		</div>
 	</form>
+
+	{#snippet contactFields()}
+		<p class="text-surface-700-200-token" data-testid="contact-hint">
+				{signedIn ? m.MESSAGING_FORM_CONTACT_OPTIONAL() : m.MESSAGING_FORM_CONTACT_HINT()}
+			</p>
+			{#if explained?.fields.contact}
+				<p class="text-error-700-200-token" role="alert">{say(explained.fields.contact)}</p>
+			{/if}
+
+			<label class="label">
+				<span>{m.MESSAGING_FORM_EMAIL()}</span>
+				<input
+					class="input min-h-11 {explained?.fields.email ? 'input-error' : ''}"
+					type="email"
+					name="email"
+					autocomplete="email"
+					bind:value={email}
+					oninput={() => (emailConfirmed = false)}
+				/>
+				{#if explained?.fields.email}
+					<span class="text-error-700-200-token" role="alert"
+						>{say(explained.fields.email, explained.suggestion ?? '')}</span
+					>
+				{/if}
+			</label>
+			{#if explained?.suggestion}
+				<div class="flex flex-wrap gap-2">
+					<button type="button" class="btn min-h-11 variant-filled-primary" onclick={useSuggestion}>
+						{m.MESSAGING_FORM_USE_SUGGESTION()}
+					</button>
+					<button type="button" class="btn min-h-11 variant-ghost-surface" onclick={keepAddress}>
+						{m.MESSAGING_FORM_KEEP_ADDRESS()}
+					</button>
+				</div>
+			{/if}
+
+			<label class="label">
+				<span>{m.MESSAGING_FORM_PHONE()}</span>
+				<input
+					class="input min-h-11 {explained?.fields.phone ? 'input-error' : ''}"
+					type="tel"
+					name="phone"
+					autocomplete="tel"
+					bind:value={phone}
+				/>
+				{#if explained?.fields.phone}
+					<span class="text-error-700-200-token" role="alert">{say(explained.fields.phone)}</span>
+				{/if}
+			</label>
+
+	{/snippet}
 {/if}

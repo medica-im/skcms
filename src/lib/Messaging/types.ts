@@ -34,6 +34,22 @@ export interface Message {
 	status: MessageStatus;
 	quarantine_reason: string | null;
 	created_at: string;
+	/** Reached a recipient, and first opened: what the sender sees as ticks. */
+	delivered_at?: string | null;
+	read_at?: string | null;
+	/** Only in a reader's list of an inbox several people read: who else has seen it. */
+	shared?: boolean;
+	seen_by?: Viewer[];
+	/** In the sent box, who a direct message went to; empty for a form message. */
+	recipients?: string[];
+}
+
+/** A reader who has seen a message; the picture only for staff and above. */
+export interface Viewer {
+	user_uid: string;
+	name: string | null;
+	avatar?: { sm: string; lg: string } | null;
+	seen_at: string;
 }
 
 /** What an administrator may know of a message: never what it says. */
@@ -61,6 +77,8 @@ export interface Inbox {
 export interface InboxSummary {
 	inbox: Inbox;
 	unread: number;
+	/** Held back as unwanted and not looked at yet. */
+	unwanted: number;
 	with_body: boolean;
 }
 
@@ -91,6 +109,8 @@ export interface Recipient {
 	user_uid: string;
 	name: string | null;
 	inbox_uid: string;
+	/** Only given to staff and above, who may see members' pictures. */
+	avatar?: { sm: string; lg: string } | null;
 }
 
 /** An entry's form or a user's direct messages, as its owner sees it. */

@@ -53,4 +53,6 @@ export interface User {
      * site. Only the single-user endpoint sends it.
      */
     invitationUid?: string | null;
+    /** The picture to show for them on a list of members: what they uploaded, else their Google photo. */
+    avatar?: { sm: string; lg: string } | null;
 }

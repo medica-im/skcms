@@ -4,11 +4,11 @@
 	import Fa from 'svelte-fa';
 	import {
 		faEnvelope,
-		faUser,
 		faChevronRight,
 		faEnvelopeOpenText
 	} from '@fortawesome/free-solid-svg-icons';
 	import RoleBadge from '#lib/RoleBadge.svelte';
+	import UserPicture from '#lib/User/UserPicture.svelte';
 	import { base } from '#lib/utils/base.ts';
 	import ListDateTime from '#lib/components/DateTime/ListDateTime.svelte';
 	import * as m from '$msgs';
@@ -27,9 +27,7 @@
 <div data-testid="user-card" class="card variant-ghost relative p-3 flex flex-col gap-3 lg:grid lg:grid-cols-[40px_1fr_1.5fr_150px_120px_36px] lg:items-center lg:justify-items-start lg:gap-4 hover:variant-soft transition-colors {showLink ? 'pr-10 lg:pr-3' : ''}">
 	<!-- Avatar/Icon -->
 	<div class="flex items-center gap-3 lg:contents">
-		<div class="w-10 h-10 rounded-full bg-surface-500/10 flex items-center justify-center flex-shrink-0">
-			<Fa icon={faUser} class="text-surface-600" />
-		</div>
+		<UserPicture picture={user.avatar} />
 
 		<!-- Name. As a link it stretches over the whole card (after:inset-0), so the row opens the
 			 user wherever it is clicked while staying one link, named after the person. -->

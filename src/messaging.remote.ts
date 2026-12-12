@@ -30,7 +30,11 @@ export const replyToMessage = command(
 	({ uid, body }) => call(`/messages/${uid}/reply`, 'POST', { body })
 );
 
-export const reportSpam =command(Uid, ({ uid }) => call(`/messages/${uid}/spam`, 'POST'));
+export const markSeen = command(Uid, ({ uid }) => call(`/messages/${uid}/seen`, 'POST'));
+
+export const deleteSentMessage = command(Uid, ({ uid }) => call(`/me/sent/${uid}`, 'DELETE'));
+
+export const reportSpam = command(Uid, ({ uid }) => call(`/messages/${uid}/spam`, 'POST'));
 
 export const setNotifyWithBody = command(
 	z.object({ uid: z.string().min(1), with_body: z.boolean() }),

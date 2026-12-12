@@ -6,7 +6,7 @@
 	import type { PersonalInbox } from './types';
 
 	let mine: PersonalInbox | null = $state(null);
-	let enabled = $state(false);
+	let enabled = $state(true);
 	let saving = $state(false);
 	let result: 'saved' | 'error' | null = $state(null);
 
@@ -17,7 +17,8 @@
 		} catch {
 			mine = null;
 		}
-		enabled = mine?.inbox?.enabled ?? false;
+		// Direct messages are opt out: a member who never chose accepts them.
+		enabled = mine?.inbox?.enabled ?? true;
 	}
 
 	onMount(refresh);

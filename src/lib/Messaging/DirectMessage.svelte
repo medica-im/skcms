@@ -4,13 +4,12 @@
 	import { faEnvelope } from '@fortawesome/free-solid-svg-icons';
 	import * as m from '$msgs';
 	import { APP_URL } from '#lib/utils/appUrl.ts';
-	import ContactForm from './ContactForm.svelte';
+	import FormDialog from './FormDialog.svelte';
 	import type { ContactInbox } from './types';
 
 	let { userUid }: { userUid: string } = $props();
 
 	let contact: ContactInbox | null = $state(null);
-	let writing = $state(false);
 
 	onMount(async () => {
 		try {
@@ -26,13 +25,12 @@
 
 {#if contact?.open && contact.uid}
 	<div class="space-y-3" data-testid="direct-message">
-		{#if writing}
-			<ContactForm inboxUid={contact.uid} signedIn retentionMonths={contact.retention_months} />
-		{:else}
-			<button type="button" class="btn min-h-11 variant-filled-primary" onclick={() => (writing = true)}>
-				<Fa icon={faEnvelope} />
-				<span>{m.MESSAGING_DIRECT_WRITE()}</span>
-			</button>
-		{/if}
+		<FormDialog
+			inboxUid={contact.uid}
+			triggerLabel={m.MESSAGING_DIRECT_WRITE()}
+			heading={m.MESSAGING_DIRECT_WRITE()}
+			signedIn
+			consent={false}
+		/>
 	</div>
 {/if}

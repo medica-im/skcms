@@ -1,3 +1,4 @@
+import type { Page } from '@playwright/test';
 import { createBdd } from 'playwright-bdd';
 import { test, expect } from './fixtures';
 import { djangoShell } from './seed';
@@ -5,12 +6,28 @@ import { createSessionCookie, sessionCookieName, type TestRole } from '../tests/
 
 const { Given, When, Then, After } = createBdd(test);
 
+/**
+ * Acts, then looks for the sign that it was heard, until it was. A click or a keystroke before the
+ * page hydrates reaches no handler, and toBeVisible / toBeEnabled are already true in that window.
+ */
+async function until(action: () => Promise<unknown>, probe: () => Promise<unknown>, timeout = 20_000) {
+	await expect(async () => {
+		await action();
+		await probe();
+	}).toPass({ timeout, intervals: [250, 500, 1_000] });
+}
+
+/** What a scenario typed into the contact form, typed again when the form is sent: before hydration it is lost. */
+let typed: Record<string, string> = {};
+
 /** What a scenario leaves behind, so the After hook can put it back. */
 const own: { orgUid?: string; inboxUid?: string; touched: boolean } = { touched: false };
 
 /** Rows these scenarios create are recognisable by this, and only by this. */
 const E2E_HASH = 'e2e';
 const E2E_MAIL = '@e2e.example.org';
+/** A visitor's address that a real mail domain can receive: the form refuses one it cannot. */
+const E2E_VISITOR_MAIL = '.e2e@example.org';
 
 async function api(
 	baseURL: string,
@@ -54,7 +71,7 @@ After(async ({ baseURL }) => {
 	await djangoShell(`
 from django.db.models import Q
 from messaging.models import Message
-Message.objects.filter(Q(ip_hash=${JSON.stringify(E2E_HASH)}) | Q(sender_email__endswith=${JSON.stringify(E2E_MAIL)})).delete()
+Message.objects.filter(Q(ip_hash=${JSON.stringify(E2E_HASH)}) | Q(sender_email__endswith=${JSON.stringify(E2E_MAIL)}) | Q(sender_email__endswith=${JSON.stringify(E2E_VISITOR_MAIL)})).delete()
 Message.objects.filter(sender_user_uid__isnull=False, body__startswith="Bonjour, depuis mon compte").delete()
 `);
 	own.touched = false;
@@ -129,9 +146,8 @@ When(
 	'I fill in the contact form as {string} with the email {string} and the message {string}',
 	async ({ page }, name: string, email: string, body: string) => {
 		const form = page.getByTestId('contact-form');
-		await form.locator('input[name="name"]').fill(name);
-		await form.locator('input[name="email"]').fill(email);
-		await form.locator('textarea[name="body"]').fill(body);
+		typed = { 'input[name="name"]': name, 'input[name="email"]': email, 'textarea[name="body"]': body };
+		for (const [selector, value] of Object.entries(typed)) await form.locator(selector).fill(value);
 	}
 );
 
@@ -139,18 +155,34 @@ When(
 	'I write the message {string} with the phone {string}',
 	async ({ page }, body: string, phone: string) => {
 		const form = page.getByTestId('contact-form');
-		await expect(page.getByTestId('contact-form-signed-in')).toBeVisible();
-		await form.locator('input[name="phone"]').fill(phone);
-		await form.locator('textarea[name="body"]').fill(body);
+		// A signed-in sender is not asked for a name: the account gives it.
+		await expect(form.locator('input[name="name"]')).toHaveCount(0);
+		// The phone is behind « Ajouter un e-mail ou un téléphone » for someone signed in.
+		const phoneField = form.locator('input[name="phone"]');
+		await until(
+			async () => {
+				if (!(await phoneField.isVisible())) await form.getByTestId('add-contact').click();
+			},
+			() => expect(phoneField).toBeVisible({ timeout: 2_000 })
+		);
+		typed = { 'input[name="phone"]': phone, 'textarea[name="body"]': body };
+		for (const [selector, value] of Object.entries(typed)) await form.locator(selector).fill(value);
 	}
 );
 
 When('I send the message', async ({ page }) => {
 	const form = page.getByTestId('contact-form');
 	const send = form.locator('button[type="submit"]');
-	// The proof of work solves when a field is focused, and the button stays
-	// off until it has: that is what makes the form safe to send.
-	await expect(send).toBeEnabled({ timeout: 60_000 });
+	// The proof of work solves when a field is focused, and the button stays off until it has:
+	// that is what makes the form safe to send. Typed again each time, so a field the page
+	// lost while it hydrated is filled and focused once something is listening.
+	await until(
+		async () => {
+			for (const [selector, value] of Object.entries(typed)) await form.locator(selector).fill(value);
+		},
+		() => expect(send).toBeEnabled({ timeout: 5_000 }),
+		60_000
+	);
 	await send.click();
 });
 
@@ -206,8 +238,10 @@ When('I open my messages', async ({ page }) => {
 });
 
 When('I open the first message', async ({ page }) => {
-	await page.getByTestId('message-row').first().click();
-	await expect(page.getByTestId('message-detail').getByTestId('message-meta')).toBeVisible();
+	await until(
+		() => page.getByTestId('message-row').first().click(),
+		() => expect(page.getByTestId('message-detail').getByTestId('message-meta')).toBeVisible({ timeout: 2_000 })
+	);
 });
 
 Then(
@@ -216,7 +250,7 @@ Then(
 		const badge = page.getByTestId('message-row').first().getByTestId('sender-badge');
 		await expect(badge).toContainText(name);
 		await expect(badge).toHaveAttribute('data-verified', String(state === 'verified'));
-		if (state === 'unverified') await expect(badge).toContainText('identité non vérifiée');
+		if (state === 'unverified') await expect(badge).toContainText('non vérifiée');
 	}
 );
 
@@ -255,15 +289,17 @@ let rowsBefore = 0;
 When('I delete it and confirm', async ({ page }) => {
 	rowsBefore = await page.getByTestId('message-row').count();
 	page.once('dialog', (dialog) => dialog.accept());
-	await page.getByRole('button', { name: 'Supprimer' }).click();
+	await page.getByTestId('message-detail').getByRole('button', { name: 'Supprimer' }).click();
 });
 
 Then('one message less is listed', async ({ page }) => {
 	await expect(page.getByTestId('message-row')).toHaveCount(rowsBefore - 1);
 });
 
-Then('I read no inbox', async ({ page }) => {
-	await expect(page.getByTestId('no-inbox')).toBeVisible();
+Then("no folder of the site's messages is offered", async ({ page }) => {
+	// Everyone signed in has their direct messages, so the list itself is there: only the site's folders are not.
+	await expect(page.getByTestId('folder-column').getByTestId('folder-contact')).toHaveCount(0);
+	await expect(page.getByTestId('folder-column').getByTestId('folder-fiches')).toHaveCount(0);
 });
 
 When('I open the messaging settings', async ({ page }) => {
@@ -282,3 +318,93 @@ Then(
 		await expect(body).not.toContainText(second);
 	}
 );
+
+Then('the notification choice is not in the list', async ({ page }) => {
+	await expect(page.getByTestId('message-list')).toBeVisible();
+	await expect(page.getByTestId('messaging-app').getByRole('checkbox')).toHaveCount(0);
+});
+
+/** On a phone the column is hidden and the drawer holds the same folders: only the visible one is meant. */
+const folder = (page: Page, key: string) => page.getByTestId(`folder-${key}`).locator('visible=true');
+
+When('I open the settings folder', async ({ page }) => {
+	await folder(page, 'settings').click();
+	await expect(page.getByTestId('messaging-settings')).toBeVisible();
+});
+
+Then(
+	'I can choose whether the notification email includes the body of the message',
+	async ({ page }) => {
+		const box = page.getByTestId('messaging-settings').getByRole('checkbox').first();
+		await expect(box).toBeVisible();
+		await expect(page.getByTestId('messaging-settings')).toContainText(
+			"Inclure le corps du message dans l'e-mail de notification"
+		);
+	}
+);
+
+Given('I use a phone', async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+});
+
+When('I tap the first message', async ({ page }) => {
+	await until(
+		() => page.getByTestId('message-row').first().click(),
+		() => expect(page.getByTestId('message-detail').getByTestId('back-to-list')).toBeVisible({ timeout: 2_000 })
+	);
+});
+
+Then('the message stays open', async ({ page }) => {
+	await expect(page.getByTestId('message-detail').getByTestId('back-to-list')).toBeVisible();
+	// The tap marks it seen and reloads the list behind it: wait that out, then look again.
+	await page.waitForTimeout(3_000);
+	await expect(page.getByTestId('message-detail').getByTestId('back-to-list')).toBeVisible();
+	await expect(page.getByTestId('message-list')).toBeHidden();
+});
+
+When('I press the arrow to go back', async ({ page }) => {
+	await page.getByTestId('back-to-list').click();
+});
+
+When("I press the phone's back button", async ({ page }) => {
+	await page.waitForTimeout(3_000);
+	await page.goBack();
+});
+
+Then('the list is shown again', async ({ page }) => {
+	await expect(page.getByTestId('message-list')).toBeVisible();
+	await expect(page.getByTestId('back-to-list')).toBeHidden();
+});
+
+Then('I am still on my messages', async ({ page }) => {
+	await expect(page).toHaveURL(/\/web\/messages/);
+});
+
+When('I open the Indésirables of the contact page', async ({ page }) => {
+	await folder(page, 'contact-unwanted').click();
+	await expect(page).toHaveURL(/folder=contact&unwanted=1/);
+});
+
+When('I open all the messages', async ({ page }) => {
+	await folder(page, 'all').click();
+});
+
+When('I open the folders', async ({ page }) => {
+	await until(
+		() => page.getByTestId('folders-open').click(),
+		() => expect(page.getByTestId('folder-drawer')).toBeVisible({ timeout: 2_000 })
+	);
+});
+
+Then('the folders are closed', async ({ page }) => {
+	await expect(page.getByTestId('folder-drawer')).toHaveCount(0);
+});
+
+Then('I am told what lands there', async ({ page }) => {
+	await expect(page.getByTestId('messaging-app')).toContainText('Messages retenus automatiquement');
+});
+
+Then('everything is listed again', async ({ page }) => {
+	await expect(page).not.toHaveURL(/folder=/);
+	await expect(page.getByTestId('messaging-app')).not.toContainText('Messages retenus automatiquement');
+});

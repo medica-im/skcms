@@ -50,6 +50,27 @@ export function formatFullDateTime(value: DateTimeValue, locale: string): string
 }
 
 /**
+ * A moment in the fewest words, for a line of detail: "11 déc., 14:30", with the year only
+ * when it is not this one: "11 déc. 2025, 09:05". Never relative ("hier"), so it reads the
+ * same whenever it is looked at.
+ */
+export function formatShortDateTime(
+	value: DateTimeValue,
+	{ locale, now = new Date() }: { locale: string; now?: Date }
+): string | null {
+	const time = toTime(value);
+	if (time === null) return null;
+	const sameYear = new Date(time).getFullYear() === now.getFullYear();
+	return new Intl.DateTimeFormat(locale, {
+		day: 'numeric',
+		month: 'short',
+		...(sameYear ? {} : { year: 'numeric' }),
+		hour: '2-digit',
+		minute: '2-digit'
+	}).format(time);
+}
+
+/**
  * The day alone, "28 septembre 2026". `timeZone` is the organization's: left
  * out, SSR (UTC) and hydration (the browser) can disagree on the day.
  */

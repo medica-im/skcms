@@ -8,7 +8,7 @@
  * built in local time, as the formatter reads calendar days in local time.
  */
 import { describe, it, expect } from 'vitest';
-import { formatListDateTime, formatFullDateTime, formatDate } from './dateTimeFormat';
+import { formatListDateTime, formatFullDateTime, formatDate, formatShortDateTime } from './dateTimeFormat';
 
 const now = new Date(2026, 8, 28, 16, 0); // 28 Sep 2026, 16:00 local
 const at = (d: number, h: number, m: number) => new Date(2026, 8, d, h, m).getTime();
@@ -98,5 +98,27 @@ describe('formatDate', () => {
 	it('is null when there is no date', () => {
 		expect(formatDate(null, paris)).toBeNull();
 		expect(formatDate('', paris)).toBeNull();
+	});
+});
+
+
+describe('formatShortDateTime', () => {
+	const short = (value: Parameters<typeof formatShortDateTime>[0]) =>
+		formatShortDateTime(value, { locale: 'fr', now });
+
+	it('writes day, short month and time within the current year', () => {
+		expect(short(new Date(2026, 11, 11, 14, 30).getTime())).toBe('11 déc., 14:30');
+	});
+
+	it('adds the year for another year, which the short form would otherwise hide', () => {
+		expect(short(new Date(2025, 11, 11, 9, 5).getTime())).toBe('11 déc. 2025, 09:05');
+	});
+
+	it('is the same whether the day is today or not: no relative words', () => {
+		expect(short(at(28, 14, 30))).toBe('28 sept., 14:30');
+	});
+
+	it('is nothing when there is no date', () => {
+		expect(short(null)).toBeNull();
 	});
 });
