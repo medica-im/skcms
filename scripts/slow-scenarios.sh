@@ -9,12 +9,19 @@
 #   ./scripts/slow-scenarios.sh            # the 20 slowest
 #   ./scripts/slow-scenarios.sh 5          # anything over 5x the median
 #
-# Reads test-results/results.json, written by the json reporter in
-# playwright.config.ts. Run a suite first; the file is per-run, not cumulative.
+# Reads the results.json the json reporter in playwright.config.ts writes: of
+# the last test-all run, the layout that ran the most scenarios (test-all keeps
+# each run's artifacts beside its log), or else test-results/results.json from a
+# plain `playwright test`. RESULTS=path picks another. The file is per-run, not
+# cumulative.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
-RESULTS="test-results/results.json"
+if [[ -z "${RESULTS:-}" ]]; then
+    last_run=$(ls -1dt logs/test-all-2*/ 2>/dev/null | head -1 || true)
+    RESULTS=$( [[ -n "$last_run" ]] && ls -1S "$last_run"*/test-results/results.json 2>/dev/null | head -1 || true)
+    RESULTS="${RESULTS:-test-results/results.json}"
+fi
 [[ -f "$RESULTS" ]] || { echo "no $RESULTS — run a suite first" >&2; exit 1; }
 
 FACTOR="${1:-}"

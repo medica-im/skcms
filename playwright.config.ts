@@ -101,7 +101,29 @@ const E2E_WORKERS = Number(setting('E2E_WORKERS') ?? 8);
  * because Playwright empties its output folders when a run starts.
  */
 const PHASE = process.env.PLAYWRIGHT_PHASE || undefined;
-const OUTPUT_DIR = PHASE === 'sites' ? 'test-results/sites' : 'test-results';
+
+/**
+ * Where one playwright run keeps its traces, page snapshots and report, when
+ * scripts/test-all.sh names it: a folder of its own beside the run log, kept as
+ * long as that log is.
+ *
+ * Playwright empties its output folders when a run starts, and test-all runs
+ * playwright once per layout and once more for the sites. Sharing one folder,
+ * each run erased the one before: on 2026-12-12 the contact-form failures of the
+ * proxied and home layouts were wiped by the 13 green scenarios that ran last,
+ * and the run said only that they failed, never why.
+ */
+const ARTIFACTS = process.env.PLAYWRIGHT_ARTIFACTS || undefined;
+const OUTPUT_DIR = ARTIFACTS
+	? `${ARTIFACTS}/test-results`
+	: PHASE === 'sites'
+		? 'test-results/sites'
+		: 'test-results';
+const REPORT_DIR = ARTIFACTS
+	? `${ARTIFACTS}/report`
+	: PHASE === 'sites'
+		? 'playwright-report/sites'
+		: 'playwright-report';
 
 /**
  * Features that measure or drag real layout boxes, and so need the machine to
@@ -158,7 +180,7 @@ export default defineConfig({
 	reporter: [
 		['list'],
 		['json', { outputFile: `${OUTPUT_DIR}/results.json` }],
-		['html', { open: 'never', outputFolder: PHASE === 'sites' ? 'playwright-report/sites' : 'playwright-report' }]
+		['html', { open: 'never', outputFolder: REPORT_DIR }]
 	],
 	// 60s, from the measured distribution rather than from headroom.
 	//

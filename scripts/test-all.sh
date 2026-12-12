@@ -1167,6 +1167,16 @@ suite_bdd() {
     # Vites and their browsers and missed requireSite's 15s budget.
     # BDD_PROJECT names one project, so it runs the phase that project is in.
     local run_workers=1 run_sites=1
+    # Each playwright run keeps its traces, page snapshots and report in a folder of
+    # its own beside the run log (PLAYWRIGHT_ARTIFACTS in playwright.config.ts):
+    # playwright empties its output folder when it starts, so runs sharing one
+    # erased each other's failures.
+    local artifacts="${RUN_LOG:+${RUN_LOG%.log}}"
+    artifacts="${artifacts:-$FRONTEND_DIR/test-results/run-$(date +%Y%m%d-%H%M%S)}"
+    failed_run() {
+        info "why it failed: pnpm exec playwright show-report $1/report"
+        info "traces and page snapshots: $1/test-results"
+    }
     if [[ -n "${BDD_PROJECT:-}" ]]; then
         if [[ "$BDD_PROJECT" == sites* ]]; then run_workers=0; else run_sites=0; fi
     fi
@@ -1177,7 +1187,8 @@ suite_bdd() {
             if use_layout "$layout" && ensure_e2e_workers; then
                 mapfile -t layout_args < <(layout_grep_args "$layout")
                 info "playwright: every project but the site ones, on the $layout layout"
-                (cd "$FRONTEND_DIR" && PLAYWRIGHT_PHASE=workers "${runner[@]}" "${project_args[@]}" "${layout_args[@]}") || rc=$?
+                (cd "$FRONTEND_DIR" && PLAYWRIGHT_PHASE=workers PLAYWRIGHT_ARTIFACTS="$artifacts/$layout" \
+                    "${runner[@]}" "${project_args[@]}" "${layout_args[@]}") || { rc=$?; failed_run "$artifacts/$layout"; }
             else
                 rc=1
             fi
@@ -1205,7 +1216,8 @@ suite_bdd() {
             rc=1
         else
             info "playwright: the site projects"
-            (cd "$FRONTEND_DIR" && PLAYWRIGHT_PHASE=sites "${runner[@]}" "${project_args[@]}") || rc=$?
+            (cd "$FRONTEND_DIR" && PLAYWRIGHT_PHASE=sites PLAYWRIGHT_ARTIFACTS="$artifacts/sites" \
+                "${runner[@]}" "${project_args[@]}") || { rc=$?; failed_run "$artifacts/sites"; }
         fi
     fi
     release_servers
@@ -1314,8 +1326,11 @@ if [[ -n "$RUN_LOG" ]]; then
     RUN_LOG_DIR="$(dirname "$RUN_LOG")"
     mkdir -p "$RUN_LOG_DIR"
     if [[ -z "${TEE_LOG+set}" ]]; then
-        # Keep the last 20 runs; only this script's own files are touched.
-        ls -1t "$RUN_LOG_DIR"/test-all-2*.log 2>/dev/null | tail -n +20 | xargs -r rm -f --
+        # Keep the last 20 runs, each log with its playwright artifacts; only this
+        # script's own files are touched.
+        ls -1t "$RUN_LOG_DIR"/test-all-2*.log 2>/dev/null | tail -n +20 | while IFS= read -r old; do
+            rm -rf -- "$old" "${old%.log}"
+        done
         ln -sfn "$(basename "$RUN_LOG")" "$RUN_LOG_DIR/test-all-latest.log"
     fi
     export FORCE_COLOR=1

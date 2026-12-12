@@ -264,7 +264,12 @@ export default defineConfig(({ mode }) => {
 					'**/.git/**',
 					'**/build/**',
 					'**/.svelte-kit/**',
-					'**/dist/**'
+					'**/dist/**',
+					// What test runs write: each run keeps its report and traces under logs/, and a
+					// report is hundreds of files, every one of them a full page reload here.
+					'**/logs/**',
+					'**/test-results/**',
+					'**/playwright-report/**'
 				]
 			},
 			proxy: {
