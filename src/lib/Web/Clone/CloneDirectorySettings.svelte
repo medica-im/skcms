@@ -25,6 +25,7 @@
 		offered_types: m.CLONE_SETTING_OFFERED_TYPES,
 		list_owner_entry: m.CLONE_SETTING_LIST_OWNER_ENTRY,
 		minimum_role: m.CLONE_SETTING_MINIMUM_ROLE,
+		quality_box: m.CLONE_SETTING_QUALITY_BOX,
 		facet_selectors: m.CLONE_SETTING_FACET_SELECTORS
 	};
 

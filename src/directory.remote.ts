@@ -78,6 +78,19 @@ export const setDirectoryMinimumRole = command(MinimumRole, ({ uid, minimum_role
 	patchDirectory(uid, { minimum_role })
 );
 
+const QualityBox = z.object({
+	uid: z.string(),
+	quality_box: z.enum(['off', 'superuser', 'administrator', 'owner'])
+});
+
+/**
+ * Who sees « À corriger sur cette fiche » on this directory's entries — superusers only, like the
+ * other switches here: the backend refuses anyone else.
+ */
+export const setDirectoryQualityBox = command(QualityBox, ({ uid, quality_box }) =>
+	patchDirectory(uid, { quality_box })
+);
+
 const CardDisplayChange = z.object({
 	uid: z.string(),
 	card_address: z.enum(['link', 'address']).optional(),

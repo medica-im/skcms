@@ -1,11 +1,34 @@
 import { createBdd } from 'playwright-bdd';
 import { test, expect } from './fixtures';
+import { api } from './api';
 import { ctx } from './entry-effector-type-edit.steps';
 
-const { When, Then } = createBdd(test);
+const { Given, When, Then, After } = createBdd(test);
 
 // The person, the facility and the entry, signing in, edit mode and the description widget are
 // the creation-flow, type-edit and description steps' (the feature carries their tags).
+
+/** The worker site's own directory, and what its quality box was set to: put back after the scenario. */
+let directory: { uid: string; before: string } | undefined;
+
+Given('the directory shows the quality box to {string}', async ({ baseURL }, level: string) => {
+	const listed = (await (await api(baseURL, 'superuser', 'GET', '/directories')).json()) as {
+		uid: string;
+		main: boolean;
+		quality_box: string;
+	}[];
+	const main = listed.find((d) => d.main);
+	if (!main) throw new Error('this site has no main directory');
+	directory = { uid: main.uid, before: main.quality_box };
+	const response = await api(baseURL, 'superuser', 'PATCH', `/directories/${main.uid}`, { quality_box: level });
+	if (!response.ok) throw new Error(`PATCH /directories/${main.uid} -> ${response.status}`);
+});
+
+After(async ({ baseURL }) => {
+	if (!directory) return;
+	await api(baseURL, 'superuser', 'PATCH', `/directories/${directory.uid}`, { quality_box: directory.before });
+	directory = undefined;
+});
 
 const box = (page: import('@playwright/test').Page) => page.getByTestId('entry-quality');
 

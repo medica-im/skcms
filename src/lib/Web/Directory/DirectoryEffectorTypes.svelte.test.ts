@@ -38,7 +38,8 @@ const directory = (effector_types: { uid: string; label: string }[]) => ({
 	list_owner_entry: true,
 	effector_types,
 	main: false,
-	minimum_role: 'anonymous' as const
+	minimum_role: 'anonymous' as const,
+	quality_box: 'off' as const
 });
 
 const answered = (effector_types: { uid: string; label: string }[]) => ({

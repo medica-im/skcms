@@ -28,6 +28,7 @@ const directory = (overrides: Partial<DirectorySettings> = {}): DirectorySetting
 	effector_types: [],
 	main: false,
 	minimum_role: 'anonymous',
+	quality_box: 'off',
 	card_address: 'link',
 	list_navigation: false,
 	card_name_and_label: false,

@@ -12,16 +12,19 @@ Feature: An entry says what it is missing
   * to administrators and superusers, for the whole directory, on one page, rule by rule,
     each with the entries to fix.
 
-  For now (decided 2026-11-27) the box on an entry page is shown to superusers only, while
-  the rules are being settled; the backend still allows the others. Giving it back to
-  everyone who may fix the entry is `QUALITY_BOX_ROLES = null` in
-  src/lib/Web/Quality/quality.ts, and the owner scenario below then says the opposite.
+  The box on an entry page is a setting of the entry's directory, off until a superuser turns
+  it on, because the rules are still being settled and a directory decides when its entries
+  are ready to be told what they miss. When on, it is shown to superusers only, to
+  administrators and up, or to the entry's owner or creator and up: the backend refuses anyone
+  else, so the box can never be read past the setting. The report for the whole directory is
+  not affected: it is for administrators and superusers whatever the setting.
 
   Background:
     Given a person and a facility created by a staff member of this site
 
   Scenario: A superuser sees what the entry is missing, and each fix removes its line
-    Given an entry for them as "ligne d'écoute", owned by that staff member
+    Given the directory shows the quality box to "superuser"
+    And an entry for them as "ligne d'écoute", owned by that staff member
     And I am signed in with the role "superuser"
     When I open that entry in edit mode
     Then the quality box says "Ligne d'écoute sans numéro de téléphone"
@@ -30,14 +33,30 @@ Feature: An entry says what it is missing
     Then the quality box no longer says "Pas de présentation"
     And the quality box says "Ligne d'écoute sans numéro de téléphone"
 
-  Scenario: For now, the owner is not shown the box
-    Given an entry for them as "ligne d'écoute", owned by that staff member
+  Scenario: A directory that has not turned the box on shows it to nobody, a superuser included
+    Given the directory shows the quality box to "off"
+    And an entry for them as "ligne d'écoute", owned by that staff member
+    And I am signed in with the role "superuser"
+    When I open that entry in edit mode
+    Then there is no quality box
+
+  Scenario: When the directory says so, the entry's owner sees the box
+    Given the directory shows the quality box to "owner"
+    And an entry for them as "ligne d'écoute", owned by that staff member
+    And I am signed in with the role "staff"
+    When I open that entry in edit mode
+    Then the quality box says "Ligne d'écoute sans numéro de téléphone"
+
+  Scenario: Reserved to administrators, the owner does not see the box
+    Given the directory shows the quality box to "administrator"
+    And an entry for them as "ligne d'écoute", owned by that staff member
     And I am signed in with the role "staff"
     When I open that entry in edit mode
     Then there is no quality box
 
   Scenario: Outside edit mode the page says nothing of what is missing
-    Given an entry for them as "ligne d'écoute", owned by that staff member
+    Given the directory shows the quality box to "superuser"
+    And an entry for them as "ligne d'écoute", owned by that staff member
     And I am signed in with the role "superuser"
     When I look at that entry without editing
     Then there is no quality box

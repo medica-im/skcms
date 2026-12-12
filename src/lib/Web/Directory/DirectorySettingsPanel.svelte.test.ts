@@ -15,6 +15,7 @@ import { page } from 'vitest/browser';
 const remote = vi.hoisted(() => ({
 	setListOwnerEntry: vi.fn(),
 	setDirectoryMinimumRole: vi.fn(),
+	setDirectoryQualityBox: vi.fn(),
 	setCardDisplay: vi.fn(),
 	setFacetSelectors: vi.fn(),
 	setTitle: vi.fn(),
@@ -42,6 +43,7 @@ const directory = (overrides: Partial<DirectorySettings> = {}): DirectorySetting
 	effector_types: [],
 	main: false,
 	minimum_role: 'anonymous' as const,
+	quality_box: 'off' as const,
 	title: null,
 	card_address: 'link' as const,
 	list_navigation: false,

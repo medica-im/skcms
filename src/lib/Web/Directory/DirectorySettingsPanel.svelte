@@ -5,6 +5,7 @@
 	import DirectoryCardDisplay from './DirectoryCardDisplay.svelte';
 	import DirectoryEffectorTypes from './DirectoryEffectorTypes.svelte';
 	import DirectoryFacetSelectors from './DirectoryFacetSelectors.svelte';
+	import DirectoryQualityBox from './DirectoryQualityBox.svelte';
 	import DirectoryTitle from './DirectoryTitle.svelte';
 	import { SlideToggle } from '@skeletonlabs/skeleton';
 	import Fa from 'svelte-fa';
@@ -148,6 +149,7 @@
 			{/if}
 		</div>
 	{/if}
+	<DirectoryQualityBox {directory} />
 	{/if}
 	<DirectoryTitle {directory} />
 	<DirectoryCardDisplay {directory} />
