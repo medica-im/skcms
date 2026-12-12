@@ -30,6 +30,14 @@ declare global {
 			editing?: unknown;
 			deleting?: unknown;
 			facilityCreate?: unknown;
+			/** The Messagerie's « Écrire un message » dialog is open: the back button closes it. */
+			composing?: boolean;
+			/** On a phone, a message is open full screen: the back button returns to the list. */
+			reading?: boolean;
+			/** The answer to the open message is being written: the back button closes it. */
+			replying?: boolean;
+			/** On a phone, the Messagerie's folders drawer is open: the back button closes it. */
+			folders?: boolean;
 		}
 		interface Platform {}
 	}
