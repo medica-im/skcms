@@ -4,7 +4,13 @@ import { join, relative, resolve } from 'node:path';
 import { skvarSource } from './skvarSource';
 
 /**
- * What the contact page's load does when the facility cannot be fetched.
+ * What the "Nous trouver" page's load does when the facility cannot be fetched, and what the
+ * contact page's load gives: the coordinator, and the contact form when the site opened it.
+ *
+ * Lyon 3's contact used to be one page with both; it is now two ("Nous écrire" at /contact, the
+ * place at /nous-trouver), each with its own load.
+ *
+ * The first part is about the facility:
  *
  * It used to do nothing: the response was read only `if (response.ok)`, so a
  * 404 left `facility` undefined and the load returned successfully. The page
@@ -53,7 +59,8 @@ const fetchReturning = (status: number, body: unknown = {}) =>
 			})
 	) as unknown as typeof fetch;
 
-const ROUTE_FILE = 'contact/+page.server.ts';
+const CONTACT_FILE = 'contact/+page.server.ts';
+const PLACE_FILE = 'nous-trouver/+page.server.ts';
 
 /**
  * The page's `load`, compiled from that source.
@@ -85,15 +92,15 @@ const ROUTE_FILE = 'contact/+page.server.ts';
  * runs and report a "cannot find module" nobody can act on. The name carries
  * the pid so concurrent vitest workers cannot delete each other's copy.
  */
-async function loadContactPage() {
-	const page = skvarSource('santelyon3.fr', ROUTE_FILE);
+async function loadPage(file: string) {
+	const page = skvarSource('santelyon3.fr', file);
 	const spec = (absolute: string) => /* @vite-ignore */ `./${relative(`${__dirname}/`, absolute)}`;
 
 	if (page.workingTreeFile) return (await import(spec(page.workingTreeFile))).load;
 
 	const scratch = resolve(__dirname, '../../.vitest-scratch');
 	mkdirSync(scratch, { recursive: true });
-	const temp = join(scratch, `contact-page.from-git.${process.pid}.ts`);
+	const temp = join(scratch, `${file.split('/')[0]}-page.from-git.${process.pid}.ts`);
 	writeFileSync(temp, page.source);
 	try {
 		return (await import(spec(temp))).load;
@@ -102,7 +109,8 @@ async function loadContactPage() {
 	}
 }
 
-const contactLoad = await loadContactPage();
+const contactLoad = await loadPage(CONTACT_FILE);
+const placeLoad = await loadPage(PLACE_FILE);
 
 /** The visitor's session, as SvelteKit hands the cookies to the load. */
 const cookies = { getAll: () => [{ name: 'authjs.session-token', value: 'visitor-session' }] };
@@ -112,10 +120,12 @@ const cookies = { getAll: () => [{ name: 'authjs.session-token', value: 'visitor
  * person through the global one, carrying the session as the entry page does,
  * so both are pointed at the same fake API.
  */
-const run = (fetchFn: typeof globalThis.fetch) => {
+const runLoad = (load: unknown, fetchFn: typeof globalThis.fetch) => {
 	vi.stubGlobal('fetch', fetchFn);
-	return (contactLoad as any)({ fetch: fetchFn, cookies });
+	return (load as any)({ fetch: fetchFn, cookies });
 };
+const run = (fetchFn: typeof globalThis.fetch) => runLoad(placeLoad, fetchFn);
+const runContact = (fetchFn: typeof globalThis.fetch) => runLoad(contactLoad, fetchFn);
 
 afterEach(() => {
 	vi.unstubAllGlobals();
@@ -139,7 +149,7 @@ const json =
 	() =>
 		new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 
-describe('the contact page load', () => {
+describe('the "Nous trouver" page load', () => {
 	it('returns the facility when the slug resolves', async () => {
 		const facility = { uid: 'abc', name: 'Coordination', slug: 'coordination-cpts-lyon-3' };
 		const result = await run(fetchReturning(200, facility));
@@ -174,20 +184,20 @@ describe('the contact page load', () => {
 	});
 });
 
-describe('the contact person on the contact page', () => {
-	const facility = json({ uid: 'f1', slug: 'coordination-cpts-lyon-3' });
+describe('the contact person on the "Nous écrire" page', () => {
+	const inbox = json({ uid: null, open: false });
 	const person = { uid: 'e1', name: 'Camille Bordagaray' };
 
 	it('is returned as the backend gave it for this visitor', async () => {
-		const result = await run(
-			api({ 'facilities-slug': facility, 'fullentries/slug/': json(person) })
+		const result = await runContact(
+			api({ 'contact-inbox': inbox, 'fullentries/slug/': json(person) })
 		);
 		expect(result.contact).toMatchObject(person);
 	});
 
 	it('is asked for with the visitor session, so the backend can filter by role', async () => {
-		const fetch = api({ 'facilities-slug': facility, 'fullentries/slug/': json(person) });
-		await run(fetch);
+		const fetch = api({ 'contact-inbox': inbox, 'fullentries/slug/': json(person) });
+		await runContact(fetch);
 		const request = fetch.mock.calls
 			.map((call) => call[0] as RequestInfo | URL)
 			.find((input) => urlOf(input).includes('fullentries/slug/')) as Request;
@@ -195,9 +205,9 @@ describe('the contact person on the contact page', () => {
 	});
 
 	it('is found under its new slug after a recorded rename', async () => {
-		const result = await run(
+		const result = await runContact(
 			api({
-				'facilities-slug': facility,
+				'contact-inbox': inbox,
 				'fullentries/slug/renamed-slug': json(person),
 				'entry-slugs/': json({ uid: 'e1', slug: 'renamed-slug' })
 			})
@@ -206,29 +216,47 @@ describe('the contact person on the contact page', () => {
 	});
 
 	it('is left out, without failing the page, when the backend errors', async () => {
-		const result = await run(
-			api({ 'facilities-slug': facility, 'fullentries/slug/': json({}, 500) })
+		const result = await runContact(
+			api({ 'contact-inbox': inbox, 'fullentries/slug/': json({}, 500) })
 		);
-		expect(result.facility).toMatchObject({ slug: 'coordination-cpts-lyon-3' });
 		expect(result.contact).toBeNull();
 	});
 
 	it('is left out when its slug leads nowhere', async () => {
-		const result = await run(api({ 'facilities-slug': facility }));
-		expect(result.facility).toBeTruthy();
+		const result = await runContact(api({ 'contact-inbox': inbox }));
 		expect(result.contact).toBeNull();
 	});
 
 	it('is left out when the request itself fails', async () => {
-		const result = await run(
+		const result = await runContact(
 			api({
-				'facilities-slug': facility,
+				'contact-inbox': inbox,
 				'fullentries/slug/': () => {
 					throw new TypeError('fetch failed');
 				}
 			})
 		);
-		expect(result.facility).toBeTruthy();
 		expect(result.contact).toBeNull();
+	});
+});
+
+
+describe('the contact form on the "Nous écrire" page', () => {
+	const open = { uid: 'inbox-1', open: true, retention_months: 12 };
+
+	it('is the site contact inbox, as the backend gives it for this visitor', async () => {
+		const result = await runContact(api({ 'contact-inbox': json(open) }));
+		expect(result.contactInbox).toEqual(open);
+	});
+
+	it('is closed, and the page still loads, when the site has not opened it', async () => {
+		const result = await runContact(api({ 'contact-inbox': json({ uid: null, open: false }) }));
+		expect(result.contactInbox).toEqual({ uid: null, open: false });
+	});
+
+	it('is closed, and the page still loads, when the backend errors', async () => {
+		vi.spyOn(console, 'error').mockImplementation(() => {});
+		const result = await runContact(api({ 'contact-inbox': json({}, 500) }));
+		expect(result.contactInbox).toEqual({ uid: null, open: false });
 	});
 });
