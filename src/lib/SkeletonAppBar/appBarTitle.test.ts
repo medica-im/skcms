@@ -54,6 +54,32 @@ describe('appBarTitle', () => {
 		});
 	});
 
+	describe('on a phone (compact)', () => {
+		// The bar is one row there: the name shares it with the menu button and the account
+		// button, and a full name wrapped onto a second line, taller than the row and pushing
+		// the menu down with it. Whoever is looking, the short label is what fits.
+		it('prefers the short label to a visitor too', () => {
+			expect(appBarTitle(GADAGNE, false, true)).toBe('MSP Gadagne');
+		});
+
+		it('prefers the short label to a connected user', () => {
+			expect(appBarTitle(GADAGNE, true, true)).toBe('MSP Gadagne');
+		});
+
+		it('falls back to the full name when there is no usable short label', () => {
+			expect(appBarTitle({ formatted_name: 'maison de santé de Gadagne' }, false, true)).toBe(
+				'maison de santé de Gadagne'
+			);
+			expect(appBarTitle({ ...GADAGNE, formatted_name_short: '  ' }, false, true)).toBe(
+				'maison de santé de Gadagne'
+			);
+		});
+
+		it('returns an empty string rather than throwing when the organisation is missing', () => {
+			expect(appBarTitle(undefined, false, true)).toBe('');
+		});
+	});
+
 	describe('when the organisation is missing', () => {
 		it('returns an empty string rather than throwing', () => {
 			expect(appBarTitle(undefined, true)).toBe('');

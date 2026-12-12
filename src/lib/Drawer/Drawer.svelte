@@ -39,7 +39,13 @@
 	const widthSetting = $derived(navLinks?.length ? 'w-[85%] max-w-sm' : 'w-auto');
 </script>
 
-<Drawer width={widthSetting}>
+<!--
+	Opened under the app bar rather than over it: the bar is painted above the drawer, so a
+	drawer from the top of the screen lost its first rows, the « Accueil » tile among them, and
+	the bar's hamburger stays reachable to close it. The bar's height varies, so it is read from
+	--app-bar-height (appBarHeight.ts), not guessed.
+-->
+<Drawer width={widthSetting} regionBackdrop="!top-[var(--app-bar-height,0px)]">
 	{#if $drawerStore.id === 'doc-sidenav'}
 		<Sidebar />
 	{:else if $drawerStore.id === 'mobile'}

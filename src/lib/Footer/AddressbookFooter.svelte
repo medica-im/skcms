@@ -7,8 +7,12 @@
 	import SocialNetworks from '../SoMed/SoMed.svelte';
 	import BlogIconLink from '#lib/Ghost/BlogIconLink.svelte';
 	import { capitalizeFirstLetter } from '#lib/helpers/stringHelpers.ts';
-	import { programsNavLinks } from '$var/variables.ts';
+	import { programsNavLinks, menuNavCats } from '$var/variables.ts';
+	import { contactPages } from '#lib/SkeletonAppBar/contactRail.ts';
 	import { programsHeading } from '#lib/HealthPrograms/copy.ts';
+
+	// A site that split its contact into pages lists them as a chapter of their own; the others keep the one link.
+	const contact = contactPages(menuNavCats);
 </script>
 
 <footer class="page-footer text-xs md:text-base">
@@ -33,7 +37,8 @@
 					</div>
 				</a>
 			</div>
-			<div class="grid grid-cols-2 gap-8 sm:gap-6 sm:grid-cols-3">
+			<!-- Four chapters make two rows of two on a phone, with no hole in the second. -->
+			<div class="grid grid-cols-2 gap-8 sm:gap-6 {contact.length ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-3'}">
 				<div>
 					<h6 class="mb-6 text-sm font-semibold uppercase">
 						{capitalizeFirstLetter(m.RESOURCES(), getLocale())}
@@ -56,9 +61,21 @@
 							<li class="mb-4"><a href="{base()}/calendrier">{m.CALENDAR()}</a></li>
 						{/if}
 
-						<li class="mb-4"><a href="{base()}/contact">Contact</a></li>
+						{#if !contact.length}
+							<li class="mb-4"><a href="{base()}/contact">Contact</a></li>
+						{/if}
 					</ul>
 				</div>
+				{#if contact.length}
+					<div data-testid="footer-contact">
+						<h6 class="mb-6 text-sm font-semibold uppercase">Contact</h6>
+						<ul class="font-medium">
+							{#each contact as { href, label }}
+								<li class="mb-4"><a href={`${base()}${href}`} class="hover:underline">{label}</a></li>
+							{/each}
+						</ul>
+					</div>
+				{/if}
 				<!--
 					Built from programsNavLinks rather than listed here, so a mission
 					added to the site's nav data reaches the footer at the same time

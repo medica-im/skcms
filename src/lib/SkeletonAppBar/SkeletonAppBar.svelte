@@ -9,6 +9,7 @@
 	import { faCaretSquareDown } from '@fortawesome/free-regular-svg-icons';
 	import {
 		faBars,
+		faXmark,
 		faCaretDown,
 		faInfo,
 		faTimeline,
@@ -65,6 +66,11 @@
 		)
 	);
 
+	// The same name on a phone, where it shares the row and must fit on one line.
+	const compactTitle = $derived(
+		capitalizeFirstLetter(appBarTitle(page.data.organization, Boolean(page.data.session?.user), true), variables.DEFAULT_LANGUAGE)
+	);
+
 	const dirPath = `${base()}${page.data?.directory?.setting?.path || "/"}`;
 	const drawerStore = getDrawerStore();
 	const modalStore = getModalStore();
@@ -79,8 +85,12 @@
 		isOsMac = os.search('Mac') !== -1;
 	}
 
-	// Drawer Handler
-	function drawerOpen(): void {
+	// The menu button opens the drawer and, the bar staying above it, closes it again.
+	function toggleDrawer(): void {
+		if ($drawerStore.open) {
+			drawerStore.close();
+			return;
+		}
 		const s: DrawerSettings = {
 			id: 'mobile'
 		};
@@ -197,6 +207,7 @@
 	padding="p-2 lg:p-4"
 	gap="gap-2 lg:gap-4"
 	slotTrail="!space-x-1 lg:!space-x-4"
+	slotDefault="min-w-0"
 >
 	<svelte:fragment slot="lead">
 		<!-- Hamburger Menu -->
@@ -223,8 +234,14 @@
 			the trail slot in that case; see below.
 		-->
 		{#if !siteMenu}
-			<button on:click={drawerOpen} class="btn-icon !w-11 xl:!hidden">
-				<Fa icon={faBars} />
+			<button
+				on:click={toggleDrawer}
+				class="btn-icon !w-11 xl:!hidden"
+				aria-expanded={$drawerStore.open}
+				aria-label={$drawerStore.open ? m.NAVBAR_MENU_CLOSE() : m.NAVBAR_MENU_OPEN()}
+				data-testid="menu-button"
+			>
+				<Fa icon={$drawerStore.open ? faXmark : faBars} />
 			</button>
 		{/if}
 	</svelte:fragment>
@@ -283,14 +300,14 @@
 				title={m.NAVBAR_GO_DIRECTORY_HOME()}
 				class="flex items-center min-h-11 px-1"
 			>
-				<span class="block lg:hidden">{m.ADDRESSBOOK_TITLE()}</span>
+				<span class="block truncate lg:hidden" data-testid="app-bar-title">{m.ADDRESSBOOK_TITLE()}</span>
 				<span class="max-lg:hidden"><h4 class="h4">{m.ADDRESSBOOK_TITLE()}</h4></span>
 			</a>
 		</div>
 	{:else}
-		<a data-sveltekit-preload-data="false" href="/" title={m.NAVBAR_GO_HOME()}>
+		<a data-sveltekit-preload-data="false" href="/" title={m.NAVBAR_GO_HOME()} class="block min-w-0">
 			<!-- gap only from lg, where there is a logo for it to separate. -->
-			<div class="flex items-center lg:gap-2">
+			<div class="flex min-w-0 items-center lg:gap-2">
 				<!--
 					No logo below lg: the bar is a fixed cost on every page and the
 					icon is the part of it that carries no information — the title
@@ -305,8 +322,8 @@
 						<Fa style="font-size:2em" icon={faAddressBook} class="align-middle" />
 					{/if}
 				</div>
-				<div class="block lg:hidden">
-					{title}
+				<div class="block min-w-0 truncate lg:hidden" data-testid="app-bar-title">
+					{compactTitle}
 				</div>
 				<span class="max-lg:hidden"
 					><h4 class="h4">
@@ -460,14 +477,16 @@
 			the width do not, so the row keeps its proportions.
 		-->
 		<button
-			class="btn-sm lg:btn-md btn hover-soft-primary min-h-11"
+			class="btn-sm lg:btn-md btn hover-soft-primary min-h-11 max-lg:!w-11 max-lg:!p-0 max-lg:inline-flex max-lg:items-center max-lg:justify-center"
 			use:popup={{ event: 'click', target: 'theme' }}
+			aria-label={m.NAVBAR_THEME()}
+			data-testid="theme-button"
 		>
-			<span class="2xl:hidden">
+			<span class="max-lg:!ml-0 flex items-center justify-center 2xl:hidden">
 				<Fa icon={faPalette} size="sm" />
 			</span>
 			<span class="hidden 2xl:inline-block">{m.NAVBAR_THEME()}</span>
-			<span class="opacity-50"><Fa icon={faCaretDown} /></span>
+			<span class="opacity-50 max-lg:hidden"><Fa icon={faCaretDown} /></span>
 		</button>
 		<!-- popup -->
 		{#if browser}
@@ -542,8 +561,14 @@
 			the two ever renders.
 		-->
 		{#if siteMenu}
-			<button on:click={drawerOpen} class="btn-icon !w-11 xl:!hidden">
-				<Fa icon={faBars} />
+			<button
+				on:click={toggleDrawer}
+				class="btn-icon !w-11 xl:!hidden"
+				aria-expanded={$drawerStore.open}
+				aria-label={$drawerStore.open ? m.NAVBAR_MENU_CLOSE() : m.NAVBAR_MENU_OPEN()}
+				data-testid="menu-button"
+			>
+				<Fa icon={$drawerStore.open ? faXmark : faBars} />
 			</button>
 		{/if}
 	</svelte:fragment>

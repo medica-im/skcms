@@ -13,6 +13,7 @@
 	import { faBlog, faCalendar } from '@fortawesome/free-solid-svg-icons';
 	import BookUser from '@lucide/svelte/icons/book-user';
 	import { menuNavCats } from '$var/variables.ts';
+	import { ownContactTile } from './contactRail.ts';
 	import { siteMenu, visibleItems, menuWithOwnPages } from '#lib/SiteMenu/siteMenu.ts';
 	import ParentSiteTree from '#lib/SiteMenu/ParentSiteTree.svelte';
 	import ArchiveBadge from '#lib/ArchiveBadge/ArchiveBadge.svelte';
@@ -100,6 +101,7 @@
 <div
 	bind:this={panel}
 	tabindex="-1"
+	data-testid="mobile-menu"
 	class="grid h-full bg-surface-50-900-token border-r border-surface-500/30 focus:outline-none {parentMenu.length
 		? 'grid-cols-[1fr]'
 		: navLinks?.length
@@ -221,20 +223,22 @@
 			address, and ours would answer with the organisation behind the
 			directory rather than the one the visitor came looking for.
 		-->
-			<AppRailAnchor
-				href={siteMenu?.footer.contactHref ?? resolve(`contact`)}
-				rel={siteMenu ? 'noopener' : undefined}
-				selected={page.url.pathname == `${base()}/contact` && !currentRailCategory}
-				class="lg:hidden"
-				on:click={() => {
-					onClickAnchor();
-				}}
-			>
-			<svelte:fragment slot="lead"
-				><DocsIcon name="envelope" width="w-6" height="h-6" /></svelte:fragment
-			>
-				<span>Contact</span>
-			</AppRailAnchor>
+			{#if ownContactTile(menuNavCats)}
+				<AppRailAnchor
+					href={siteMenu?.footer.contactHref ?? resolve(`contact`)}
+					rel={siteMenu ? 'noopener' : undefined}
+					selected={page.url.pathname == `${base()}/contact` && !currentRailCategory}
+					class="lg:hidden"
+					on:click={() => {
+						onClickAnchor();
+					}}
+				>
+				<svelte:fragment slot="lead"
+					><DocsIcon name="envelope" width="w-6" height="h-6" /></svelte:fragment
+				>
+					<span>Contact</span>
+				</AppRailAnchor>
+			{/if}
 		</AppRail>
 	{/if}
 	{#if navLinks?.length}

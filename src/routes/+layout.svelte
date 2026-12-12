@@ -16,6 +16,7 @@
     import maskIcon from '$assets/favicon/mask-icon.svg';
     import appleTouchIcon from '$assets/favicon/apple-touch-icon.png';
     import { AppShell } from '@skeletonlabs/skeleton';
+    import { watchAppBarHeight } from '#lib/Drawer/appBarHeight.ts';
     import { Toast } from '@skeletonlabs/skeleton';
     // Modal Components
     import Search from '#lib/Search/Search.svelte';
@@ -116,6 +117,10 @@
 	// vanished. page.url is the address actually being viewed, which is also
 	// the right answer when one build serves several hostnames.
 	const dataDomain = () => page.url.hostname;
+
+	// The phone menu drawer opens under the bar, whatever its height: see appBarHeight.ts.
+	let appBar: HTMLDivElement | undefined = $state();
+	$effect(() => (appBar ? watchAppBarHeight(appBar) : undefined));
 </script>
 
 <svelte:head>
@@ -146,10 +151,12 @@
 	on:scroll={scrollHandler}
 >
 	<svelte:fragment slot="header">
+		<div bind:this={appBar}>
 			<SkeletonAppBar/>
-		{#if demoBanner}
-			<DemoBanner text={demoBanner} />
-		{/if}
+			{#if demoBanner}
+				<DemoBanner text={demoBanner} />
+			{/if}
+		</div>
 	</svelte:fragment>
 		<svelte:fragment slot="sidebarLeft">
 			<Sidebar/>

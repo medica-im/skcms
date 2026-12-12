@@ -9,7 +9,9 @@
 	const signOutPath = base() ? `${base().slice(1)}/signout` : 'signout';
 	import * as m from '$msgs';
 	import { page } from '$app/state';
-	import { userRoles } from '#lib/auth/roles.ts';
+	import { untrack } from 'svelte';
+	import CountBadge from '#lib/components/Directory/CountBadge.svelte';
+	import { refreshUnread, startLive, unread } from '#lib/Messaging/unread.svelte.ts';
 	import { SignOut } from '@auth/sveltekit/components';
 	import { getDrawerStore } from '@skeletonlabs/skeleton';
 	import { popup } from '@skeletonlabs/skeleton';
@@ -52,11 +54,14 @@
 	}
 
 	let session = $derived(page.data.session);
+	// Once signed in, so the number is there before the menu is first opened.
+	$effect(() => {
+		if (!session?.user) return;
+		untrack(refreshUnread);
+		// Live: the number follows the inboxes without a reload; closed on sign-out.
+		return startLive();
+	});
 	let signin = $derived(encodeURI(resolve(`signin?redirectTo=${page.url.pathname}`)));
-	const r = $derived(userRoles(page.data?.user?.role));
-	let isAdmin = $derived(
-		page.data?.user?.role === 'superuser' || page.data?.user?.role === 'administrator'
-	);
 	let isStaffOrHigher = $derived.by(()=> {
 		const role = page.data?.user?.role;
 		if ( !role ) return false
@@ -96,12 +101,18 @@
 	<div class="flex items-center gap-1 lg:gap-4">
 		<button
 			use:popup={{ event: 'click', target: 'user' }}
+			onclick={refreshUnread}
 			title={session.user.name}
-			class="{classesActive(resolve('dashboard'))} btn btn-sm hover:variant-soft-primary min-h-11"
+			class="{classesActive(resolve('dashboard'))} btn btn-sm hover:variant-soft-primary min-h-11 relative max-lg:!w-11 max-lg:!p-0 max-lg:inline-flex max-lg:items-center max-lg:justify-center"
+			data-testid="user-menu"
 			><span class="hidden lg:inline-block align-text-bottom"><Fa icon={faUser} size="lg" /></span
-			><span class="lg:hidden"><Fa icon={faUser} size="sm" /></span>
+			><span class="max-lg:!ml-0 flex items-center justify-center lg:hidden"><Fa icon={faUser} size="sm" /></span>
 			<span class="hidden lg:inline-block">{session.user.name}</span>
-			<span class="opacity-50"><Fa icon={faCaretDown} /></span>
+			<span class="opacity-50 max-lg:hidden"><Fa icon={faCaretDown} /></span>
+			<!-- Below lg this is the only control beside the name, so the unread count shows on it. -->
+			{#if unread.count}
+				<span class="absolute right-1 top-1 h-3 w-3 rounded-full bg-error-500 lg:hidden" data-testid="unread-dot"></span>
+			{/if}
 		</button>
 		<SignOut
 			signOutPage={signOutPath}
@@ -111,7 +122,7 @@
 			}}
 			className=""
 		>
-			<div slot="submitButton" class="btn btn-sm hover:variant-soft-primary min-h-11">
+			<div slot="submitButton" class="btn btn-sm hover:variant-soft-primary min-h-11 max-lg:hidden">
 				<span class="hidden lg:inline-block align-text-bottom"
 					><Fa icon={faRightFromBracket} size="lg" /></span
 				><span class="lg:hidden align-text-bottom"><Fa icon={faRightFromBracket} size="sm" /></span>
@@ -128,7 +139,7 @@
 		<div class="contents">
 			<!-- popup -->
 			<!-- prettier-ignore -->
-			<div class="card p-4 w-60 shadow-xl" data-popup="user">
+			<div class="card p-4 w-60 shadow-xl" data-popup="user" data-testid="account-menu">
 				<nav class="list-nav">
 					<ul>
 
@@ -142,7 +153,9 @@
 							</a>
 							<a href="{base()}/web/messages">
 									<span class="w-6 text-center"><Fa icon={faInbox} /></span>
-									<span>{m.MESSAGING_MENU_MESSAGES()}</span>
+									<span class="relative pr-4"
+										>{m.MESSAGING_MENU_MESSAGES()}<CountBadge count={unread.count} /></span
+									>
 								</a>
 								<a href="{base()}/web/guide-utilisation">
 								<span class="w-6 text-center"><Fa icon={faHexagonNodes} /></span>
@@ -154,52 +167,18 @@
 									<span>Créer une entrée</span>
 								</a>
 							{/if}
-							{#if isAdmin}
-								<a href="{base()}/web/entries">
-									<span class="w-6 text-center"><Fa icon={faHexagonNodes} /></span>
-									<span>Toutes les entrées</span>
-								</a>
-								<a href="{base()}/web/invite/invitees">
-									<span class="w-6 text-center"><Fa icon={faEnvelope} /></span>
-									<span class="capitalize">{m.invitation({ count: 2 })}</span>
-								</a>
-								<a href="{base()}/web/invite/email-template">
-									<span class="w-6 text-center"><Fa icon={faEnvelopeOpenText} /></span>
-									<span>{m.EMAIL_TEMPLATE_NAV()}</span>
-								</a>
-								<a href="{base()}/web/users">
-									<span class="w-6 text-center"><Fa icon={faUsers} /></span>
-									<span>Utilisateurs</span>
-								</a>
-							{/if}
-							{#if isAdmin}
-								<a href="{base()}/web/association">
-									<span class="w-6 text-center"><BookUser size={16} /></span>
-									<span>{m.ASSOCIATION_TITLE()}</span>
-								</a>
-								<a href="{base()}/web/directories">
-									<span class="w-6 text-center"><Fa icon={faAddressBook} /></span>
-									<span>{m.DIRECTORIES_NAV()}</span>
-								</a>
-								<a href="{base()}/web/quality">
-									<span class="w-6 text-center"><Fa icon={faClipboardCheck} /></span>
-									<span>{m.QUALITY_NAV()}</span>
-								</a>
-							{/if}
-							{#if r.SuperUser}
-								<a href="{base()}/web/effector-types">
-									<span class="w-6 text-center"><Fa icon={faHexagonNodes} /></span>
-									<span>{m.CATEGORIES()}</span>
-								</a>
-								<a href="{base()}/web/email">
-									<span class="w-6 text-center"><Fa icon={faAt} /></span>
-									<span>Email</span>
-								</a>
-								<a href="{base()}/web/clone">
-									<span class="w-6 text-center"><Fa icon={faCopy} /></span>
-									<span>Cloner une fiche</span>
-								</a>
-							{/if}
+							<span class="contents lg:hidden">
+								<SignOut
+									signOutPage={signOutPath}
+									options={{ redirect: true, redirectTo: decodeURIComponent(page.url.pathname) }}
+									className="w-full"
+								>
+									<div slot="submitButton" class="flex items-center gap-4 text-left">
+										<span class="w-6 text-center"><Fa icon={faRightFromBracket} /></span>
+										<span>{m.NAVBAR_LOGOUT()}</span>
+									</div>
+								</SignOut>
+							</span>
 							<!--hr class="my-4"-->
 							<!--a href="/{ facility.category.slug }/projet-de-sante">
 							<span class="w-6 text-center"><Fa icon={faBookMedical} /></span>
@@ -213,12 +192,13 @@
 	</div>
 {:else}
 	<a
-		class="{classesActive(signin)} btn btn-sm lg:btn-md hover:variant-soft-primary min-h-11"
+		class="{classesActive(signin)} btn btn-sm lg:btn-md hover:variant-soft-primary min-h-11 max-lg:!w-11 max-lg:!p-0 max-lg:inline-flex max-lg:items-center max-lg:justify-center"
 		href={signin}
 		title={m.NAVBAR_LOGIN()}
+		data-testid="signin-button"
 	>
 		<span class="hidden lg:inline-block align-text-bottom"><Fa icon={faRightToBracket} size="lg" /></span>
-		<span class="lg:hidden align-text-bottom"><Fa icon={faRightToBracket} size="sm" /></span>
+		<span class="max-lg:!ml-0 flex items-center justify-center lg:hidden"><Fa icon={faRightToBracket} size="sm" /></span>
 		<span class="hidden xl:inline-block">{m.NAVBAR_LOGIN()}</span>
 	</a>
 {/if}
