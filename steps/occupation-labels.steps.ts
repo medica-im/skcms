@@ -7,8 +7,8 @@ import { apiOrigin } from '../tests/fixtures/session';
 
 const { Given, Then, After } = createBdd(test);
 
-/** The occupation buttons rendered by Occupations.svelte. */
-const occupationButtons = (page: import('@playwright/test').Page) => page.locator('a.btn[title]');
+/** The occupation buttons rendered by Occupations.svelte, by their own id: the app bar has `a.btn[title]` links too. */
+const occupationButtons = (page: import('@playwright/test').Page) => page.getByTestId('occupation-button');
 
 Given('the home page team section is displayed', async ({ page }) => {
 	await page.goto('/', { waitUntil: 'networkidle' });
@@ -68,7 +68,7 @@ Then('the occupation button shows {string}', async ({ page }, expected: string) 
  */
 Then("the button's tooltip shows {string}", async ({ page }, expected: string) => {
 	await expect(
-		page.locator(`a.btn[title="${expected}"]`).first(),
+		page.locator(`[data-testid="occupation-button"][title="${expected}"]`).first(),
 		`no occupation button whose tooltip is "${expected}"`
 	).toBeVisible({ timeout: 8_000 });
 });

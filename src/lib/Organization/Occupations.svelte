@@ -36,6 +36,7 @@
 			href={getHref(value)}
 			class="btn variant-ghost-primary btn-sm max-w-full whitespace-normal text-center"
 			title={fullName(key, value)}
+			data-testid="occupation-button"
 		>
 			<span>
 				{value.length}
