@@ -218,6 +218,8 @@ fi
 
 # shellcheck source=lib/test-servers.sh
 source "$FRONTEND_DIR/scripts/lib/test-servers.sh"
+# shellcheck source=lib/unit-runner.sh
+source "$FRONTEND_DIR/scripts/lib/unit-runner.sh"
 
 # Runs a command with the lock file descriptor closed.
 #
@@ -1064,8 +1066,8 @@ suite_typecheck() {
 # Under xvfb when it is available: headless Firefox has no WebGL2 without a
 # display, and a component that mounts a MapLibre map never starts there.
 suite_unit() {
-    local own runner=(npx vitest run)
-    command -v xvfb-run >/dev/null 2>&1 && runner=(xvfb-run -a npx vitest run)
+    local own runner
+    read -ra runner <<< "$(unit_runner)"
     if [[ "${1:-all}" == "all" ]]; then
         (cd "$FRONTEND_DIR" && BASE_PATH= "${runner[@]}") || return 1
         # A second pass of the unit project alone, under a base path: a test that
