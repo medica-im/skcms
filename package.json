@@ -78,7 +78,6 @@
 		"@knight-lab/timelinejs": "3.9.13",
 		"@lucide/svelte": "^0.562.0",
 		"@sveltestack/svelte-query": "^1.6.0",
-		"@tanstack/svelte-query": "^5.90.2",
 		"@ts-ghost/admin-api": "^6.0.0",
 		"@turf/bbox": "^7.4.0",
 		"@turf/helpers": "^7.4.0",

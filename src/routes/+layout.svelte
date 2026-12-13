@@ -34,7 +34,6 @@
 	import { demoBanner } from '#lib/DemoBanner/demoBanner.ts';
 
 	// Theme stylesheet is loaded from LayoutServerData
-    import { QueryClientProvider, QueryClient } from '@tanstack/svelte-query'
 	import type { ComponentProps } from 'svelte';
 	import { scrollY } from '#lib/store/scrollStore.ts';
 	import { PUBLIC_PLAUSIBLE_SCRIPT_SRC } from '$app/env/public';
@@ -107,7 +106,6 @@
 		modalSearch: { ref: Search }
 	};
 
-	const queryClient = new QueryClient();
 	// Plausible wants the bare hostname this site is served on.
 	//
 	// From the request rather than from variables.BASE_URI: that is relative in
@@ -162,9 +160,7 @@
 			<Sidebar/>
 		</svelte:fragment>
 	<!-- Page Content -->
-		<QueryClientProvider client={queryClient}>
-			<slot></slot>
-		</QueryClientProvider>
+		<slot></slot>
 	<svelte:fragment slot="pageFooter">
 		<!--
 				A site embedded in another one gets that site's footer instead of

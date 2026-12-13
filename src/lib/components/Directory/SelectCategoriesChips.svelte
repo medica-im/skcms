@@ -6,11 +6,8 @@
 	import * as m from '$msgs';
 	import Fa from 'svelte-fa';
 	import { faCheck } from '@fortawesome/free-solid-svg-icons';
-	import { createQuery } from '@tanstack/svelte-query';
 	import { uniq } from '#lib/utils/utils.ts';
-	import { variables } from '#lib/utils/constants.ts';
 	import type { Entry, CategorizedEntries, Type } from '#lib/store/directoryStoreInterface.ts';
-	import type { EffectorType } from '#lib/interfaces/v2/effector.ts';
 
 	let { rCFFE }: { rCFFE: CategorizedEntries } = $props();
 
@@ -22,30 +19,8 @@
 
 	let selectCategories = getSelectCategories();
 
-	const url = `${variables.BASE_URI}/api/v2/effector-types`;
-
-	async function downloadRecords(): Promise<Type[]> {
-		const res = await fetch(url);
-		if (!res.ok) {
-			throw new Error(`Response status: ${res.status}`);
-		}
-		const data: EffectorType[] = await res.json();
-		return data.map((t) => ({
-			uid: t.uid,
-			name: t.name_fr,
-			label: t.label_fr,
-			raw_label: t.label_fr,
-			synonyms: t.synonyms_fr,
-			definition: t.definition_fr,
-			slug: t.slug_fr ?? '',
-			labels: []
-		}));
-	}
-
-	const query = createQuery({
-		queryKey: ['types'],
-		queryFn: () => downloadRecords()
-	});
+	/** A chip's type, read from its own entries: their raw_label is the type's short label. */
+	const typeOf = (c: string): Type | undefined => rCFFE.get(c)?.[0]?.effector_type;
 
 	const categoryFromUrl: string = $derived.by(() => {
 		const types = parseUidList(page.url.searchParams.get('types'));
@@ -57,14 +32,14 @@
 		$selectCategories = parseUidList(page.url.searchParams.get('types'));
 	});
 
-	function select(c: string, effectorTypes: Type[]): void {
+	function select(c: string): void {
 		if (categoryFromUrl == c || c == '') {
 			const url = new URL(page.url.href);
 			url.searchParams.delete('types');
 			const newUrl = url.searchParams.toString() ? `${url.pathname}?${url.searchParams}` : url.pathname;
 			goto(newUrl, { reset: false });
 		} else {
-			let effectorType = effectorTypes.find((x) => x.name == c);
+			let effectorType = typeOf(c);
 			if (effectorType) {
 				const url = new URL(page.url.href);
 				url.searchParams.set('types', JSON.stringify([effectorType.uid]));
@@ -77,33 +52,34 @@
 <div class="flex flex-wrap gap-2 items-center text-surface-700">
 	{#if !rCFFE}
 		<div class="placeholder"></div>
-	{:else if $query.status === 'pending'}
-		<div class="placeholder"></div>
-	{:else if $query.error}
-		<p>Error: {$query.error.message}</p>
 	{:else}
 		{#each [...rCFFE] as [c, value], index}
 			<!-- prettier-ignore -->
 			<button onclick={() => {
-					select(c, $query.data);
+					select(c);
 				}} tabindex={index+1}>
 				<span
 				role="button"
 				class="chip {categoryFromUrl === c ? 'variant-filled' : 'variant-soft'}"
+				data-testid="category-chip"
 			>
 				{#if categoryFromUrl === c}<span><Fa icon={faCheck} /></span>{/if}
-				<span>{$query.data.find(x=>x.name==c)?.label ?? c}</span>
+				<span>{typeOf(c)?.raw_label ?? c}</span>
 			</span>
 			</button>
 		{/each}
 		{#if rCFFE.size > 1}
 			<button
 				onclick={() => {
-					select('', $query.data);
+					select('');
 				}}
 				tabindex={rCFFE.size}
 			>
-				<span role="button" class="chip {categoryFromUrl === '' ? 'variant-filled' : 'variant-soft'}">
+				<span
+					role="button"
+					class="chip {categoryFromUrl === '' ? 'variant-filled' : 'variant-soft'}"
+					data-testid="category-chip-all"
+				>
 					{#if categoryFromUrl === ''}<span><Fa icon={faCheck} /></span>{/if}
 					<span>{m.ADDRESSBOOK_CATEGORIES_ALL()}</span>
 				</span>
