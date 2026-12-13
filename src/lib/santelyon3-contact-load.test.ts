@@ -249,6 +249,15 @@ describe('the contact form on the "Nous écrire" page', () => {
 		expect(result.contactInbox).toEqual(open);
 	});
 
+	it('is asked for with the visitor session: who may write depends on their role', async () => {
+		const fetch = api({ 'contact-inbox': json(open) });
+		await runContact(fetch);
+		const request = fetch.mock.calls
+			.map((call) => call[0] as RequestInfo | URL)
+			.find((input) => urlOf(input).includes('contact-inbox')) as Request;
+		expect(request.headers.get('cookie')).toBe('authjs.session-token=visitor-session');
+	});
+
 	it('is closed, and the page still loads, when the site has not opened it', async () => {
 		const result = await runContact(api({ 'contact-inbox': json({ uid: null, open: false }) }));
 		expect(result.contactInbox).toEqual({ uid: null, open: false });

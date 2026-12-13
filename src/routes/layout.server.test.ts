@@ -132,12 +132,12 @@ describe('the root layout’s data', () => {
 
 	it('warns when the backend rejects the session of a signed-in user', async () => {
 		const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-		vi.stubGlobal('fetch', (input: RequestInfo | URL) =>
+		// /users/me goes through the load's fetch, with the session set on the request.
+		const rejecting = (input: RequestInfo | URL) =>
 			new URL(input instanceof Request ? input.url : String(input)).pathname === USER
 				? Promise.resolve(new Response('{}', { status: 401 }))
-				: fakeFetch(input)
-		);
-		const loading = load(event());
+				: fakeFetch(input);
+		const loading = load({ ...(event() as object), fetch: rejecting } as never);
 		await vi.waitFor(() => expect(started()).toEqual(expect.arrayContaining(INDEPENDENT)), {
 			timeout: 1000
 		});

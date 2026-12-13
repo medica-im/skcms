@@ -20,7 +20,7 @@ export const load: LayoutServerLoad = async ({ locals, cookies, fetch, depends }
 	const getUser = async (session: Promise<unknown>): Promise<User | undefined> => {
 		if (!(await session)) return;
 		try {
-			const response = await globalThis.fetch(authReq(`${ORIGIN}/api/v2/users/me`, 'GET', cookies));
+			const response = await fetch(authReq(`${ORIGIN}/api/v2/users/me`, 'GET', cookies));
 			// With a session, a 401 means the backend turned it down: expired, or signed
 			// with a secret it does not know.
 			if (response.status === 401) {
