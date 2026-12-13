@@ -9,6 +9,7 @@
 	const signOutPath = base() ? `${base().slice(1)}/signout` : 'signout';
 	import * as m from '$msgs';
 	import { page } from '$app/state';
+	import { userRoles } from '#lib/auth/roles.ts';
 	import { untrack } from 'svelte';
 	import CountBadge from '#lib/components/Directory/CountBadge.svelte';
 	import { refreshUnread, startLive, unread } from '#lib/Messaging/unread.svelte.ts';
@@ -40,6 +41,7 @@
 		faUserPlus,
 		faUser,
 		faUsers,
+		faGear,
 		faHexagonNodes,
 		faEnvelopeOpenText
 	} from '@fortawesome/free-solid-svg-icons';
@@ -62,6 +64,8 @@
 		return startLive();
 	});
 	let signin = $derived(encodeURI(resolve(`signin?redirectTo=${page.url.pathname}`)));
+	// The site's contact form settings are about messages, so they sit by the inbox.
+	let isAdmin = $derived(userRoles(page.data?.user?.role).Admin);
 	let isStaffOrHigher = $derived.by(()=> {
 		const role = page.data?.user?.role;
 		if ( !role ) return false
@@ -92,11 +96,9 @@
 		stays at its 44px minimum.
 	-->
 	<!--
-		No `flex-wrap`: the row is narrower than the two controls need once the
-		user's name is shown, so wrapping dropped sign-out onto a second line
-		60px below the user menu, where it read as a control knocked out of
-		alignment. They are one group and belong on one line; `items-center`
-		keeps them level whatever their individual heights.
+		The account button alone: signing out is the last entry of its menu, on every screen. It was
+		a button of its own beside this one, which read as a second account control, drifted off
+		its baseline, and took a second 44px of a phone's bar.
 	-->
 	<div class="flex items-center gap-1 lg:gap-4">
 		<button
@@ -114,22 +116,6 @@
 				<span class="absolute right-1 top-1 h-3 w-3 rounded-full bg-error-500 lg:hidden" data-testid="unread-dot"></span>
 			{/if}
 		</button>
-		<SignOut
-			signOutPage={signOutPath}
-			options={{
-				redirect: true,
-				redirectTo: decodeURIComponent(page.url.pathname)
-			}}
-			className=""
-		>
-			<div slot="submitButton" class="btn btn-sm hover:variant-soft-primary min-h-11 max-lg:hidden">
-				<span class="hidden lg:inline-block align-text-bottom"
-					><Fa icon={faRightFromBracket} size="lg" /></span
-				><span class="lg:hidden align-text-bottom"><Fa icon={faRightFromBracket} size="sm" /></span>
-				<span class="hidden lg:inline-block">{m.NAVBAR_LOGOUT()}</span>
-                <input type="hidden" name="redirectTo" value={decodeURIComponent(page.url.pathname)} />
-			</div>
-		</SignOut>
 		<!--
 			`contents`, so the wrapper is not a third item in the flex row above.
 			The popup card it holds is positioned by Skeleton and takes no space,
@@ -157,6 +143,12 @@
 										>{m.MESSAGING_MENU_MESSAGES()}<CountBadge count={unread.count} /></span
 									>
 								</a>
+								{#if isAdmin}
+									<a href="{base()}/web/settings" data-testid="messaging-settings-link">
+										<span class="w-6 text-center"><Fa icon={faGear} /></span>
+										<span>{m.SETTINGS_MESSAGING()}</span>
+									</a>
+								{/if}
 								<a href="{base()}/web/guide-utilisation">
 								<span class="w-6 text-center"><Fa icon={faHexagonNodes} /></span>
 								<span>Guide d'utilisation</span>
@@ -167,7 +159,7 @@
 									<span>Créer une entrée</span>
 								</a>
 							{/if}
-							<span class="contents lg:hidden">
+							<span class="contents">
 								<SignOut
 									signOutPage={signOutPath}
 									options={{ redirect: true, redirectTo: decodeURIComponent(page.url.pathname) }}

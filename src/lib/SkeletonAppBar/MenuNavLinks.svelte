@@ -21,6 +21,7 @@
 		faPersonChalkboard
 	} from '@fortawesome/free-solid-svg-icons';
 	import { menuNavCats } from '$var/variables.ts';
+	import { barCategories } from './contactRail.ts';
 	import ArchiveBadge from '#lib/ArchiveBadge/ArchiveBadge.svelte';
 
 	const lang = variables.DEFAULT_LANGUAGE;
@@ -29,7 +30,7 @@
 	}
 </script>
 
-{#each menuNavCats as navCat}
+{#each barCategories(menuNavCats) as navCat}
 	<!-- trigger -->
 	<button class="btn hover:variant-soft-primary" use:popup={{ event: 'click', target: navCat.id }}>
 		<span>{navCat.title[lang as keyof object]}</span>

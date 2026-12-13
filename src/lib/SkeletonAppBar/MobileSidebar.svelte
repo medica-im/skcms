@@ -122,7 +122,7 @@
 				data-sveltekit-preload-data="false"
 				href="{base()}/"
 				selected={page.url.pathname == (base() || '/') && !currentRailCategory}
-				class="lg:hidden"
+				class="xl:hidden"
 				on:click={() => {
 					onClickAnchor();
 				}}
@@ -136,7 +136,7 @@
 				<AppRailAnchor
 					href={dirPath}
 					selected={page.url.pathname.startsWith(dirPath) && !currentRailCategory}
-					class="lg:hidden"
+					class="xl:hidden"
 					on:click={() => {
 						onClickAnchor();
 					}}
@@ -155,7 +155,7 @@
 				<AppRailAnchor
 					href="{base()}/sites"
 					selected={page.url.pathname == `${base()}/sites` && !currentRailCategory}
-					class="lg:hidden"
+					class="xl:hidden"
 					on:click={() => {
 						onClickAnchor();
 					}}
@@ -170,7 +170,7 @@
 				<AppRailAnchor
 					href="{base()}/calendrier"
 					selected={page.url.pathname == `${base()}/calendrier` && !currentRailCategory}
-					class="lg:hidden"
+					class="xl:hidden"
 					on:click={() => {
 						onClickAnchor();
 					}}
@@ -194,7 +194,7 @@
 				<AppRailAnchor
 					href={variables.BLOG_URI}
 					rel="external"
-					class="lg:hidden"
+					class="xl:hidden"
 					on:click={() => {
 						onClickAnchor();
 					}}
@@ -228,7 +228,7 @@
 					href={siteMenu?.footer.contactHref ?? resolve(`contact`)}
 					rel={siteMenu ? 'noopener' : undefined}
 					selected={page.url.pathname == `${base()}/contact` && !currentRailCategory}
-					class="lg:hidden"
+					class="xl:hidden"
 					on:click={() => {
 						onClickAnchor();
 					}}

@@ -9,7 +9,6 @@
 		faEnvelopeOpenText,
 		faGear,
 		faHexagonNodes,
-		faInbox,
 		faUsers,
 		faCaretDown
 	} from '@fortawesome/free-solid-svg-icons';
@@ -111,12 +110,6 @@
 							<a href="{base()}/web/directories">
 								<span class="w-6 text-center"><Fa icon={faAddressBook} /></span>
 								<span>{m.DIRECTORIES_NAV()}</span>
-							</a>
-						</li>
-						<li>
-							<a href="{base()}/web/settings">
-								<span class="w-6 text-center"><Fa icon={faInbox} /></span>
-								<span>{m.SETTINGS_MESSAGING()}</span>
 							</a>
 						</li>
 						{#if roles.SuperUser}

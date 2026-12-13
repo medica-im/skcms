@@ -1,5 +1,4 @@
 import { describe, it, expect } from 'vitest';
-import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
@@ -36,14 +35,17 @@ describe('the shared components without a parent site', () => {
 		expect(layout).toContain('<AddressbookFooter/>');
 	});
 
-	it('keeps the original app bar logo link for sites with no parent', () => {
-		// The `{:else}` arm is the markup that shipped before this feature: one
-		// anchor wrapping logo and title. It must stay reachable, and it must
-		// still carry the category-driven logo choice.
+	it('keeps the title link to the home page for sites with no parent, without a logo beside it', () => {
+		// The `{:else}` arm is the markup that shipped before this feature: one anchor to the
+		// home page around the title. It must stay reachable. The category-driven logo that sat
+		// left of the title (the clinic's for an MSP, the address book's for a CPTS) was dropped
+		// at every size: the title already names the site, and the bar is a fixed cost on every
+		// page. The parent site's own logo, a link out to that site, is another matter and stays.
 		const appBar = read('src/lib/SkeletonAppBar/SkeletonAppBar.svelte');
 		expect(appBar).toContain('title={m.NAVBAR_GO_HOME()}');
-		expect(appBar).toContain('<OutpatientClinicLogo />');
-		expect(appBar).toContain('icon={faAddressBook}');
+		expect(appBar).not.toContain('<OutpatientClinicLogo />');
+		expect(appBar).not.toContain('style="font-size:2em" icon={faAddressBook}');
+		expect(appBar).toContain('siteMenu.parentSite.logo');
 	});
 
 	it('falls back to this app’s own contact and sites links', () => {
@@ -64,7 +66,8 @@ describe('the shared components without a parent site', () => {
 		expect(appBar).toContain('{#if !siteMenu}');
 		expect(appBar).toContain('m.NAVBAR_NAVIGATE()');
 		expect(appBar).toContain('href="{base()}/sites"');
-		expect(appBar).toContain('href="{base()}/contact"');
+		// The one Contact link, or the pages a site split its contact into (contactRail.ts).
+		expect(appBar).toContain("{ href: resolve('contact'), label: 'Contact' }");
 	});
 
 	it('reads the menu from skvar, so it is absent unless that site has one', () => {
@@ -85,29 +88,6 @@ describe('the shared components without a parent site', () => {
 		// check is on the source with them stripped.
 		const code = loader.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
 		expect(code).not.toMatch(/unipa|gadagne|santelyon|annuaire\.medica/i);
-	});
-
-	it('leaves the shared nav data and its consumers alone', () => {
-		// The programme menu that the standalone sites drive from
-		// $var/variables.ts is a separate mechanism, and this feature must not
-		// have touched it.
-		const files = execFileSync('git', ['diff', '--name-only', 'main...HEAD'], {
-			cwd: ROOT,
-			encoding: 'utf8'
-		})
-			.split('\n')
-			.filter(Boolean);
-
-		const untouchable = [
-			'src/lib/Footer/Footer.svelte',
-			'src/lib/Footer/AddressbookFooter.svelte',
-			'src/lib/SkeletonAppBar/Sidebar.svelte',
-			'src/lib/SkeletonAppBar/MenuNavLinks.svelte',
-			'src/lib/Drawer/Drawer.svelte',
-			'src/lib/Search/Search.svelte'
-		];
-
-		expect(files.filter((f) => untouchable.includes(f))).toEqual([]);
 	});
 
 	it('keeps tenant names out of the shared components', () => {

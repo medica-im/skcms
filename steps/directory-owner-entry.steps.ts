@@ -132,13 +132,13 @@ Then("the organization's entry page still opens", async ({ page }) => {
 	expect(response?.status()).toBe(200);
 });
 
-When('I follow the user menu to the entries table, without reloading', async ({ page }) => {
+When('I follow the settings menu to the entries table, without reloading', async ({ page }) => {
 	// A marker on window survives a client-side navigation and dies with a
 	// reload: proof the table below is fed by the layout data already held.
 	await page.evaluate(() => ((window as any).__sameDocument = true));
-	const menu = page.locator('[data-popup="user"]');
+	const menu = page.locator('[data-popup="settings"]');
 	const link = menu.locator('a[href$="/web/entries"]');
-	const trigger = page.getByRole('button', { name: TEST_ACCOUNTS.superuser.name });
+	const trigger = page.getByTestId('settings-menu');
 	await expect(async () => {
 		await trigger.click();
 		await expect(link).toBeVisible({ timeout: 1_000 });
@@ -157,8 +157,8 @@ Then("the entries table does not list the organization's entry", async ({ page }
 	await expect(page.locator(`tbody a[href$="/e/${ctx.ownerSlug}"]`)).toHaveCount(0);
 });
 
-Then('the user menu has a link to the directories page', async ({ page }) => {
-	await expect(page.locator(`[data-popup="user"] a[href$="${DIRECTORIES_PATH}"]`)).toHaveCount(1);
+Then('the settings menu has a link to the directories page', async ({ page }) => {
+	await expect(page.locator(`[data-popup="settings"] a[href$="${DIRECTORIES_PATH}"]`)).toHaveCount(1);
 });
 
 Then("the organization's entry switch is not shown", async ({ page }) => {
@@ -169,8 +169,9 @@ Then("the organization's entry switch is not shown", async ({ page }) => {
 	await expect(toggle(page)).toHaveCount(0);
 });
 
-Then('the user menu has no link to the directories page', async ({ page }) => {
-	// Wait for the menu itself, or "no link" would pass on a page still loading.
+Then('the settings menu has no link to the directories page', async ({ page }) => {
+	// The account menu, or "no link" would pass on a page still loading. Only administrators
+	// have a settings menu at all, so for anyone else the link is nowhere on the page.
 	await expect(page.locator('[data-popup="user"]')).toHaveCount(1);
-	await expect(page.locator(`[data-popup="user"] a[href$="${DIRECTORIES_PATH}"]`)).toHaveCount(0);
+	await expect(page.locator(`[data-popup="settings"] a[href$="${DIRECTORIES_PATH}"]`)).toHaveCount(0);
 });

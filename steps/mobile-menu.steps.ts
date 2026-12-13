@@ -66,7 +66,16 @@ Then('the account menu offers to sign out', async ({ page }) => {
 });
 
 Then('the account menu offers {string}', async ({ page }, entry: string) => {
-	await expect(page.getByTestId('account-menu').getByRole('link', { name: entry })).toBeVisible();
+	// « Messagerie » is the inbox and, for an administrator, the contact form settings beside it.
+	await expect(page.getByTestId('account-menu').getByRole('link', { name: entry }).first()).toBeVisible();
+});
+
+Then('the account menu offers the contact form settings', async ({ page }) => {
+	await expect(page.getByTestId('account-menu').getByTestId('messaging-settings-link')).toBeVisible();
+});
+
+Then('the account menu does not offer the contact form settings', async ({ page }) => {
+	await expect(page.getByTestId('account-menu').getByTestId('messaging-settings-link')).toHaveCount(0);
 });
 
 Then('the account menu does not offer {string}', async ({ page }, entry: string) => {
@@ -91,6 +100,10 @@ Then('the settings menu offers {string}', async ({ page }, entry: string) => {
 	await expect(page.getByTestId('settings-popup').getByRole('link', { name: entry })).toBeVisible();
 });
 
+Then('the settings menu does not offer {string}', async ({ page }, entry: string) => {
+	await expect(page.getByTestId('settings-popup').getByRole('link', { name: entry })).toHaveCount(0);
+});
+
 Then('there is no settings menu', async ({ page }) => {
 	await expect(page.getByTestId('user-menu').locator('visible=true')).toBeVisible();
 	await expect(page.getByTestId('settings-menu')).toHaveCount(0);
@@ -110,4 +123,43 @@ Then('the icons of the app bar are centred in their buttons', async ({ page }) =
 		expect(Math.abs(outer.x + outer.width / 2 - (icon.x + icon.width / 2)), `${id} horizontally`).toBeLessThanOrEqual(1);
 		expect(Math.abs(outer.y + outer.height / 2 - (icon.y + icon.height / 2)), `${id} vertically`).toBeLessThanOrEqual(1);
 	}
+});
+
+// Everything the menu offers to press: a link, a category tile (a label), a button.
+const choices = (page: import('@playwright/test').Page) =>
+	menu(page).locator('a, label, button').locator('visible=true');
+
+let noted = 0;
+
+When('I note the choices of the phone menu', async ({ page }) => {
+	await expect(choices(page).first()).toBeVisible();
+	noted = await choices(page).count();
+	expect(noted, 'the menu offers something').toBeGreaterThan(0);
+});
+
+When('the screen becomes {int} px wide', async ({ page }, width: number) => {
+	await page.setViewportSize({ width, height: 740 });
+});
+
+Then('the phone menu offers as many choices as noted', async ({ page }) => {
+	await expect(choices(page).first()).toBeVisible();
+	expect(await choices(page).count()).toBe(noted);
+});
+
+const nameInBar = async (page: import('@playwright/test').Page) => {
+	const name = page.getByTestId('app-bar-title').locator('visible=true');
+	await expect(name).toBeVisible();
+	return (await name.innerText()).trim();
+};
+
+let notedName = '';
+
+When('I note the name in the app bar', async ({ page }) => {
+	notedName = await nameInBar(page);
+	expect(notedName.length).toBeGreaterThan(0);
+});
+
+Then('the name in the app bar is not shorter than noted', async ({ page }) => {
+	const wide = await nameInBar(page);
+	expect(wide.length, `"${wide}" from 2xl, "${notedName}" below it`).toBeGreaterThanOrEqual(notedName.length);
 });

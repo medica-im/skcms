@@ -32,7 +32,6 @@
 	import type { ModalSettings } from '@skeletonlabs/skeleton';
 	import type { DrawerSettings } from '@skeletonlabs/skeleton';
 	// Docs
-	import OutpatientClinicLogo from '#lib/Logos/OutpatientClinicLogo.svelte';
 	import AddressBookLogo from '#lib/Logos/AddressBookLogo.svelte';
 	import SocialNetworks from '../SoMed/SoMed.svelte';
 	import Website from '#lib/components/Website/Website.svelte';
@@ -51,6 +50,9 @@
 	import { storeTheme } from '#lib/store/skeletonStores.ts';
 	import { initialTheme } from '#lib/theme/initialTheme.ts';
 	import { getDrawerStore } from '@skeletonlabs/skeleton';
+	import { menuNavCats } from '$var/variables.ts';
+	import { contactPages } from './contactRail.ts';
+	import { resolve } from '$app/paths';
 	import * as m from '$msgs';
 	import { capitalizeFirstLetter } from '#lib/helpers/stringHelpers.ts';
 	import { appBarTitle } from '#lib/SkeletonAppBar/appBarTitle.ts';
@@ -70,6 +72,8 @@
 	const compactTitle = $derived(
 		capitalizeFirstLetter(appBarTitle(page.data.organization, Boolean(page.data.session?.user), true), variables.DEFAULT_LANGUAGE)
 	);
+
+	const contactLinks = contactPages(menuNavCats).map(({ href, label }) => ({ href: `${base()}${href}`, label }));
 
 	const dirPath = `${base()}${page.data?.directory?.setting?.path || "/"}`;
 	const drawerStore = getDrawerStore();
@@ -207,7 +211,7 @@
 	padding="p-2 lg:p-4"
 	gap="gap-2 lg:gap-4"
 	slotTrail="!space-x-1 lg:!space-x-4"
-	slotDefault="min-w-0"
+	slotDefault="max-lg:min-w-0"
 >
 	<svelte:fragment slot="lead">
 		<!-- Hamburger Menu -->
@@ -301,31 +305,17 @@
 				class="flex items-center min-h-11 px-1"
 			>
 				<span class="block truncate lg:hidden" data-testid="app-bar-title">{m.ADDRESSBOOK_TITLE()}</span>
-				<span class="max-lg:hidden"><h4 class="h4">{m.ADDRESSBOOK_TITLE()}</h4></span>
+				<span class="max-lg:hidden" data-testid="app-bar-title"><h4 class="h4">{m.ADDRESSBOOK_TITLE()}</h4></span>
 			</a>
 		</div>
 	{:else}
-		<a data-sveltekit-preload-data="false" href="/" title={m.NAVBAR_GO_HOME()} class="block min-w-0">
-			<!-- gap only from lg, where there is a logo for it to separate. -->
-			<div class="flex min-w-0 items-center lg:gap-2">
-				<!--
-					No logo below lg: the bar is a fixed cost on every page and the
-					icon is the part of it that carries no information — the title
-					beside it already names the site, and the hamburger already marks
-					this as the toolbar. Dropping it on mobile buys back its width for
-					the title and lets the row size to the text alone.
-				-->
-				<div class="hidden lg:inline-block">
-					{#if page.data?.organization?.category?.name == 'msp'}
-						<div class="w-6 h-6"><OutpatientClinicLogo /></div>
-					{:else if page.data?.organization?.category?.name == 'cpts'}
-						<Fa style="font-size:2em" icon={faAddressBook} class="align-middle" />
-					{/if}
-				</div>
-				<div class="block min-w-0 truncate lg:hidden" data-testid="app-bar-title">
+		<a data-sveltekit-preload-data="false" href="/" title={m.NAVBAR_GO_HOME()} class="max-lg:block max-lg:min-w-0">
+			<div class="flex items-center max-lg:min-w-0">
+				<!-- The short name below 2xl, where the bar shares its width with the menus: the full one from there up. -->
+				<div class="block min-w-0 truncate font-bold 2xl:hidden" data-testid="app-bar-title">
 					{compactTitle}
 				</div>
-				<span class="max-lg:hidden"
+				<span class="max-2xl:hidden" data-testid="app-bar-title"
 					><h4 class="h4">
 						{title}
 					</h4>
@@ -398,12 +388,15 @@
 									</a>
 								</li>
 							{/if}
-							<li>
-								<a href="{base()}/contact">
-									<span class="w-6 text-center"><Fa icon={faEnvelope} /></span>
-									<span>Contact</span>
-								</a>
-							</li>
+							<!-- The pages a site split its contact into, or the one Contact link. -->
+							{#each contactLinks.length ? contactLinks : [{ href: resolve('contact'), label: 'Contact' }] as { href, label }}
+								<li>
+									<a {href}>
+										<span class="w-6 text-center"><Fa icon={faEnvelope} /></span>
+										<span>{label}</span>
+									</a>
+								</li>
+							{/each}
 						</ul>
 					</nav>
 				</div>
@@ -533,7 +526,8 @@
             <SocialNetworks data={page.data.organization.contact.socialnetworks} appBar={true} />
 			{/if}
 			{#if variables.BLOG_URI}
-			<a href={variables.BLOG_URI} title={'blog'} class="btn hover:variant-soft-primary" target="_blank" rel="noreferrer">
+			<!-- From 2xl only: below it the bar's room goes to the site's name and its menus. The footer links the blog too. -->
+			<a href={variables.BLOG_URI} title={'blog'} class="btn hover:variant-soft-primary max-2xl:hidden" target="_blank" rel="noreferrer">
 				<span>Blog</span>
 			</a>
 			{/if}

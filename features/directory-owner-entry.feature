@@ -22,9 +22,9 @@ Feature: A directory may leave its organization's entry out of its lists
       Given I am signed in with the role "superuser"
       And this site's directory lists its organization's entry
 
-    Scenario: The user menu leads to the directories page
+    Scenario: The settings menu leads to the directories page
       When I open "/"
-      Then the user menu has a link to the directories page
+      Then the settings menu has a link to the directories page
 
     Scenario: Turned off, the organization's entry leaves the address book
       When I open the directories page
@@ -41,7 +41,7 @@ Feature: A directory may leave its organization's entry out of its lists
       When I open the directories page
       And I open this site's directory page
       And I turn off the organization's entry
-      And I follow the user menu to the entries table, without reloading
+      And I follow the settings menu to the entries table, without reloading
       Then the entries table does not list the organization's entry
 
     Scenario: Turned back on, it returns at once
@@ -65,13 +65,13 @@ Feature: A directory may leave its organization's entry out of its lists
     Scenario: A staff member's menu has no link to it
       Given I am signed in with the role "staff"
       When I open "/"
-      Then the user menu has no link to the directories page
+      Then the settings menu has no link to the directories page
 
     Scenario: An administrator reaches the page without the switch
       Given I am signed in with the role "administrator"
       And this site's directory lists its organization's entry
       When I open "/"
-      Then the user menu has a link to the directories page
+      Then the settings menu has a link to the directories page
       When I open the directories page
       And I open this site's directory page
       Then the organization's entry switch is not shown

@@ -244,16 +244,24 @@ When(
 	}
 );
 
-When('I sign out', async ({ page, context, baseURL }) => {
+/**
+ * Signing out is the last entry of the user menu, on every screen: open the menu, press it.
+ * (The /signout page has a form of its own only for a session that names a known provider,
+ * which a test session does not, so the menu is the one way out in every scenario.)
+ */
+async function signOutFromTheMenu(page: import('@playwright/test').Page) {
+	const account = page.getByTestId('user-menu').locator('visible=true');
+	const signOut = page.getByTestId('account-menu').getByRole('button', { name: /se déconnecter/i });
+	await expect(async () => {
+		await account.click();
+		await expect(signOut).toBeVisible({ timeout: 2_000 });
+	}).toPass({ timeout: 20_000 });
+	await signOut.click();
+}
+
+When('I sign out', async ({ page, context }) => {
 	await page.goto('/signout', { waitUntil: 'networkidle' });
-	// Scope to the sign-out form: the page also renders theme-picker buttons.
-	// The action carries the base path, exactly as the sign-IN form does: on a
-	// prefixed site the form posts to /annuaire/signout, so a selector built
-	// from the bare path matches nothing and the click waits out the timeout.
-	await page
-		.locator(`form[action="${basePathOf(baseURL)}/signout"] button`)
-		.first()
-		.click();
+	await signOutFromTheMenu(page);
 	// Signing out clears the session cookie but keeps the user on /signout,
 	// so wait for the cookie to disappear rather than for a navigation.
 	await expect
@@ -271,13 +279,7 @@ When('I sign out', async ({ page, context, baseURL }) => {
  * to survive, hence a dedicated step.
  */
 When('I sign out from the app bar', async ({ page, context }) => {
-	await page
-		.locator('form')
-		.filter({ has: page.locator('input[name="redirectTo"]') })
-		.first()
-		.locator('button, [type=submit]')
-		.first()
-		.click();
+	await signOutFromTheMenu(page);
 	await expect
 		.poll(
 			async () =>

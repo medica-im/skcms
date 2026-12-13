@@ -5,7 +5,7 @@
  * the rail shows as a tile opening both: the standalone tile then goes, or Contact shows twice.
  */
 import { describe, expect, it } from 'vitest';
-import { ownContactTile, contactPages } from './contactRail';
+import { ownContactTile, contactPages, barCategories } from './contactRail';
 import type { MenuNavCat } from '#lib/interfaces/variables.interface.ts';
 
 const category = (id: string, links: { href: string; label: string; active?: boolean }[] = []) =>
@@ -57,5 +57,22 @@ describe('contactPages', () => {
 	it('is empty for a site whose menu has no contact group', () => {
 		expect(contactPages([category('cpts')])).toEqual([]);
 		expect(contactPages([])).toEqual([]);
+	});
+});
+
+/**
+ * On a wide screen the contact group is not a dropdown of the app bar's own: a fifth dropdown
+ * wrapped the menu onto a second row and squeezed the site's name into three lines. Its pages
+ * are in « Naviguer », in place of the single Contact link.
+ */
+describe('barCategories', () => {
+	it('leaves the contact group out of the bar', () => {
+		const ids = barCategories([category('cpts'), category('contact'), category('prevention')]).map((c) => c.id);
+
+		expect(ids).toEqual(['cpts', 'prevention']);
+	});
+
+	it('keeps every category of a site with no contact group', () => {
+		expect(barCategories([category('cpts'), category('prevention')]).map((c) => c.id)).toEqual(['cpts', 'prevention']);
 	});
 });

@@ -71,6 +71,7 @@ const SAME_IN_BOTH = new Set([
 	'PAGINATION_PAGE',
 	'SITES_PLURAL',
 	'SITES_SINGULAR',
+	'SETTINGS_GROUP_SITE',
 	'SITES_TITLE',
 	'VACANT',
 	// Product names, which no language translates.
