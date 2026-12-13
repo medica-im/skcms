@@ -3,6 +3,8 @@ import { sequence, type Handle, type HandleServerError } from '@sveltejs/kit/hoo
 import { handle as handleAuth } from '#lib/auth.ts';
 import { DEBUG_MODE, SITE_THEME } from '$app/env/private';
 
+export { handleApiFetch as handleFetch } from '#lib/utils/apiFetch.ts';
+
 export const handleError: HandleServerError = async ({ error }) => {
 	console.error('[SSR Error]', (error as Error).message, (error as Error).stack);
 	if (DEBUG_MODE === 'true') {
