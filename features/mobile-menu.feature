@@ -62,7 +62,8 @@ Feature: The phone menu
 
     The account menu is the person's own (messages, guide, creating an entry, signing out);
     what an administrator does for the site is in the settings menu beside it, in three titled
-    groups, so neither has to hold the other's entries.
+    groups, so neither has to hold the other's entries. The contact form's settings are the
+    site's, not the person's: they are in the settings menu, not beside the inbox.
 
     Scenario Outline: A signed-in administrator's bar is one row, its icons centred
       Given the screen is <width> px wide
@@ -84,7 +85,7 @@ Feature: The phone menu
       And I open the account menu
       Then the account menu offers to sign out
       And the account menu offers "Messagerie"
-      And the account menu offers the contact form settings
+      And the account menu does not offer the contact form settings
       And the account menu does not offer "Toutes les entrées"
 
     Scenario: The settings menu holds the site's, in three groups
@@ -96,7 +97,7 @@ Feature: The phone menu
       And the settings menu offers "Toutes les entrées"
       And the settings menu offers "Utilisateurs"
       And the settings menu offers "Annuaires"
-      And the settings menu does not offer "Messagerie"
+      And the settings menu offers the contact form settings
 
     Scenario: A staff member has no settings menu, and no contact form settings
       Given the screen is 390 px wide

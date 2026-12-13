@@ -66,8 +66,7 @@ Then('the account menu offers to sign out', async ({ page }) => {
 });
 
 Then('the account menu offers {string}', async ({ page }, entry: string) => {
-	// « Messagerie » is the inbox and, for an administrator, the contact form settings beside it.
-	await expect(page.getByTestId('account-menu').getByRole('link', { name: entry }).first()).toBeVisible();
+	await expect(page.getByTestId('account-menu').getByRole('link', { name: entry })).toBeVisible();
 });
 
 Then('the account menu offers the contact form settings', async ({ page }) => {
@@ -98,6 +97,10 @@ Then('the settings menu has the groups {string}, {string} and {string}', async (
 
 Then('the settings menu offers {string}', async ({ page }, entry: string) => {
 	await expect(page.getByTestId('settings-popup').getByRole('link', { name: entry })).toBeVisible();
+});
+
+Then('the settings menu offers the contact form settings', async ({ page }) => {
+	await expect(page.getByTestId('settings-popup').getByTestId('messaging-settings-link')).toBeVisible();
 });
 
 Then('the settings menu does not offer {string}', async ({ page }, entry: string) => {

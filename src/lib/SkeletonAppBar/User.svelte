@@ -9,7 +9,6 @@
 	const signOutPath = base() ? `${base().slice(1)}/signout` : 'signout';
 	import * as m from '$msgs';
 	import { page } from '$app/state';
-	import { userRoles } from '#lib/auth/roles.ts';
 	import { untrack } from 'svelte';
 	import CountBadge from '#lib/components/Directory/CountBadge.svelte';
 	import { refreshUnread, startLive, unread } from '#lib/Messaging/unread.svelte.ts';
@@ -64,8 +63,6 @@
 		return startLive();
 	});
 	let signin = $derived(encodeURI(resolve(`signin?redirectTo=${page.url.pathname}`)));
-	// The site's contact form settings are about messages, so they sit by the inbox.
-	let isAdmin = $derived(userRoles(page.data?.user?.role).Admin);
 	let isStaffOrHigher = $derived.by(()=> {
 		const role = page.data?.user?.role;
 		if ( !role ) return false
@@ -143,12 +140,6 @@
 										>{m.MESSAGING_MENU_MESSAGES()}<CountBadge count={unread.count} /></span
 									>
 								</a>
-								{#if isAdmin}
-									<a href="{base()}/web/settings" data-testid="messaging-settings-link">
-										<span class="w-6 text-center"><Fa icon={faGear} /></span>
-										<span>{m.SETTINGS_MESSAGING()}</span>
-									</a>
-								{/if}
 								<a href="{base()}/web/guide-utilisation">
 								<span class="w-6 text-center"><Fa icon={faHexagonNodes} /></span>
 								<span>Guide d'utilisation</span>
