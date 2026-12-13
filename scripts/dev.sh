@@ -22,6 +22,7 @@ NGINX_PORT_MAP="${NGINX_PORT_MAP:-$REPO_ROOT/scripts/nginx/dev-site-ports.conf}"
 usage() {
     echo "Usage: $0 [--foreground] <name>"
     echo "       $0 --list"
+    echo "       $0 --stop [<name>]"
     echo "       $0"
     echo
     echo "With no name: which dev server is running, the .env and skvar branch"
@@ -47,6 +48,8 @@ usage() {
     echo "renders fine and then dies on hydration."
     echo
     echo "  --list        print the contexts and their ports, marking the one running"
+    echo "  --stop        stop the dev server of <name>, or whichever is up; nothing else"
+    echo "                is started, checked out or relinked, and test servers stay up"
     echo "  --foreground  run vite in this terminal (-f); Ctrl-C stops it"
     echo "  --restart     accepted for older callers; restarting is the default"
 }
@@ -151,6 +154,49 @@ show_status() {
     return 0
 }
 
+# Prints the pid listening on a port, or nothing. Always succeeds: an empty
+# result is a normal answer ("nothing is listening"), and under `set -e` a
+# non-zero grep here would abort the script instead.
+pid_on_port() { ss -ltnpH "sport = :$1" 2>/dev/null | grep -oP 'pid=\K[0-9]+' | head -1 || true; }
+
+port_free() { ! ss -ltnH "sport = :$1" 2>/dev/null | grep -q .; }
+
+# Stop a dev server and wait for the port to come back, so the exec below does
+# not race the kernel releasing it and die on --strictPort.
+stop_server() {
+    local pid="$1" port="$2"
+    kill "$pid" 2>/dev/null || true
+    for _ in $(seq 100); do
+        port_free "$port" && return 0
+        sleep 0.1
+    done
+    echo "error: pid $pid still holds port $port" >&2
+    return 1
+}
+
+# --stop: the dev server of the site named, or whichever is up. Only Vite on a
+# port dev.yml gives a site is touched: the test servers, and anything else
+# holding a port, are left alone. Nothing is started, checked out or relinked.
+stop_dev_servers() {
+    local only="${1:-}" name port stopped=0 pid
+    if [[ -n "$only" ]] && ! contexts_tsv | cut -f1 | grep -qx "$only"; then
+        echo "error: no entry named '$only' in $DEV_FILE" >&2
+        return 1
+    fi
+    read_listeners
+    while IFS=$'\t' read -r name port _ _; do
+        [[ -z "$port" ]] && continue
+        [[ -n "$only" && "$name" != "$only" ]] && continue
+        pid=$(vite_pid "$port")
+        [[ -z "$pid" ]] && continue
+        stop_server "$pid" "$port" || return 1
+        echo "stopped $name on :$port (pid $pid)"
+        stopped=1
+    done < <(contexts_tsv)
+    [[ "$stopped" == 0 ]] && echo "no dev server running${only:+ for $only}"
+    return 0
+}
+
 if [[ $# -lt 1 ]]; then
     show_status
     echo
@@ -160,6 +206,7 @@ fi
 
 ARGS=()
 FOREGROUND=0
+STOP=0
 while [[ $# -gt 0 ]]; do
     case "$1" in
         --list)
@@ -167,12 +214,18 @@ while [[ $# -gt 0 ]]; do
             exit 0
             ;;
         --restart) shift ;;
+        --stop) STOP=1; shift ;;
         --foreground|-f) FOREGROUND=1; shift ;;
         -h|--help) usage; exit 0 ;;
         -*) echo "error: unknown option '$1'" >&2; usage >&2; exit 1 ;;
         *) ARGS+=("$1"); shift ;;
     esac
 done
+
+if [[ "$STOP" == 1 && ${#ARGS[@]} -le 1 ]]; then
+    stop_dev_servers "${ARGS[0]:-}"
+    exit $?
+fi
 
 if [[ ${#ARGS[@]} -ne 1 ]]; then
     usage >&2
@@ -311,26 +364,6 @@ if [[ -n "$SVELTE_VERSION" ]]; then
         printf '%s' "$SVELTE_VERSION" > "$VITE_STAMP"
     fi
 fi
-
-# Prints the pid listening on a port, or nothing. Always succeeds: an empty
-# result is a normal answer ("nothing is listening"), and under `set -e` a
-# non-zero grep here would abort the script instead.
-pid_on_port() { ss -ltnpH "sport = :$1" 2>/dev/null | grep -oP 'pid=\K[0-9]+' | head -1 || true; }
-
-port_free() { ! ss -ltnH "sport = :$1" 2>/dev/null | grep -q .; }
-
-# Stop a dev server and wait for the port to come back, so the exec below does
-# not race the kernel releasing it and die on --strictPort.
-stop_server() {
-    local pid="$1" port="$2"
-    kill "$pid" 2>/dev/null || true
-    for _ in $(seq 100); do
-        port_free "$port" && return 0
-        sleep 0.1
-    done
-    echo "error: pid $pid still holds port $port" >&2
-    return 1
-}
 
 # Only one site runs at a time: any *other* context's server is stopped here,
 # and named as it is, since it may be serving another terminal's browser.

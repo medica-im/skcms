@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
-import { mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readlinkSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -167,5 +167,89 @@ describe('dev.sh with no site named', () => {
 
 	it('still shows how to switch site', () => {
 		expect(run().out).toMatch(/Usage: .*dev\.sh \[--foreground\] <name>/);
+	});
+});
+
+/** Whether the process is gone, given a moment for the signal to land. */
+const exits = (child: ChildProcess) =>
+	new Promise<boolean>((done) => {
+		if (child.exitCode !== null || child.signalCode !== null) return done(true);
+		const timer = setTimeout(() => done(false), 3000);
+		child.once('exit', () => {
+			clearTimeout(timer);
+			done(true);
+		});
+	});
+
+/**
+ * `dev.sh --stop` ends the dev server and nothing else: no site is started, no
+ * branch checked out, no .env relinked, no container touched. Stopping is for
+ * the moments between work -- clearing the Vite caches, freeing the memory for a
+ * test run -- when starting again is the next step's business.
+ */
+describe('dev.sh --stop', () => {
+	it('stops the running dev server, naming it', async () => {
+		const server = await listen(ports.lyon3);
+		const { out, status } = run('--stop');
+		expect(status).toBe(0);
+		expect(out).toContain(`lyon3 on :${ports.lyon3} (pid ${server.pid})`);
+		expect(await exits(server)).toBe(true);
+	});
+
+	it('stops the one named, and leaves another site’s server up', async () => {
+		const lyon3 = await listen(ports.lyon3);
+		const gadagne = await listen(ports.gadagne);
+		const { status } = run('--stop', 'gadagne');
+		expect(status).toBe(0);
+		expect(await exits(gadagne)).toBe(true);
+		expect(lyon3.exitCode).toBeNull();
+		expect(lyon3.signalCode).toBeNull();
+	});
+
+	it('says nothing runs when nothing does, and succeeds', () => {
+		const { out, status } = run('--stop');
+		expect(status).toBe(0);
+		expect(out).toMatch(/no dev server running/);
+	});
+
+	it('leaves a port held by something that is not Vite alone', async () => {
+		const other = await listen(ports.lyon3, 'postgres');
+		const { out, status } = run('--stop');
+		expect(status).toBe(0);
+		expect(out).toMatch(/no dev server running/);
+		expect(other.exitCode).toBeNull();
+		expect(other.signalCode).toBeNull();
+	});
+
+	it('leaves the test servers running', async () => {
+		const worker = await listen(ports.e2e);
+		const siteServer = await listen(ports.lyon3 + ports.testAllOffset);
+		run('--stop');
+		for (const server of [worker, siteServer]) {
+			expect(server.exitCode).toBeNull();
+			expect(server.signalCode).toBeNull();
+		}
+	});
+
+	it('refuses a name dev.yml does not know, and stops nothing', async () => {
+		const server = await listen(ports.lyon3);
+		const { err, status } = run('--stop', 'nowhere');
+		expect(status).toBe(1);
+		expect(err).toMatch(/no entry named 'nowhere'/);
+		expect(server.exitCode).toBeNull();
+		expect(server.signalCode).toBeNull();
+	});
+
+	it('changes neither the .env nor the skvar checkout', async () => {
+		await listen(ports.lyon3);
+		run('--stop');
+		expect(readlinkSync(join(dir, '.env'))).toBe('.env.dev.santelyon3.fr');
+		expect(spawnSync('git', ['-C', join(dir, 'skvar'), 'branch', '--show-current'], { encoding: 'utf8' }).stdout.trim()).toBe(
+			'santelyon3.fr'
+		);
+	});
+
+	it('is in the usage', () => {
+		expect(run().out).toMatch(/--stop/);
 	});
 });
