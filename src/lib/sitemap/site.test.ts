@@ -42,6 +42,14 @@ const member = (slug: string) => ({
 	effector_type: { uid: `t-${slug}`, name: slug, slug }
 });
 
+/** The labels of an occupation in the three genders, singular and plural, as /effector-type-labels gives them. */
+const labelsOf = (slug: string) => ({
+	[`t-${slug}`]: {
+		S: { F: slug, M: slug, N: slug },
+		P: { F: `${slug}s`, M: `${slug}s`, N: `${slug}s` }
+	}
+});
+
 interface Answers {
 	organization?: object;
 	directory?: object;
@@ -64,7 +72,8 @@ function stubFetch({ organization, directory, organizationStatus = 200 }: Answer
 		'/api/v2/sitemap/facilities': () =>
 			new Response(JSON.stringify([{ uid: 'f1', slug: 'maison-de-sante', lastmod: 0 }])),
 		'/api/v2/entries': () => new Response(JSON.stringify([member('orthophoniste'), member('dentiste')])),
-		'/api/v2/effector-type-labels': () => new Response('{}')
+		'/api/v2/effector-type-labels': () =>
+			new Response(JSON.stringify({ ...labelsOf('orthophoniste'), ...labelsOf('dentiste') }))
 	};
 	vi.stubGlobal(
 		'fetch',
