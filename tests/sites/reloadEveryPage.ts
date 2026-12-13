@@ -13,7 +13,7 @@
  * network-idle timeout. A page fails on:
  *   - an HTTP status of 400 or more for the document;
  *   - an uncaught exception in the page (hydration errors land here);
- *   - a console error;
+ *   - a console error, except another site's resource that failed to load (a map tile: otherSiteFetch.ts);
  *   - a navigation that times out twice. Once is forgiven and reported: a
  *     check run straight after a release meets servers still warming up;
  *   - a load cut by a network change (ERR_NETWORK_CHANGED) that is cut again
@@ -29,6 +29,7 @@
  */
 import { expect, type Browser } from '@playwright/test';
 import { hasNetworkChange } from './networkChange';
+import { isOtherSiteFetchFailure } from './otherSiteFetch';
 import { basePathFor, originFor, type SiteName } from './sites';
 
 /**
@@ -119,7 +120,12 @@ async function load(browser: Browser, url: string) {
 	page.on('pageerror', (e) => errors.push(`exception: ${e.message}`));
 	page.on('console', (m) => {
 		const where = m.location().url;
-		if (m.type() !== 'error' || isAnonymousUserCheck(m.text(), where) || isThirdParty(where, url))
+		if (
+			m.type() !== 'error' ||
+			isAnonymousUserCheck(m.text(), where) ||
+			isThirdParty(where, url) ||
+			isOtherSiteFetchFailure(m.text(), url)
+		)
 			return;
 		errors.push(`console: ${m.text()}${where && where !== url ? ` (${where})` : ''}`);
 	});
