@@ -20,7 +20,8 @@
 # The developer's own dev servers (:3000, 3010-3016) are listed and never stopped.
 #
 # release-staging.sh and check-staging.sh call the test side themselves;
-# test-all.sh calls `stop staging` at the start and `start staging` when it ends.
+# test-all.sh calls `stop staging` at the start and leaves staging stopped when it ends:
+# `start staging` is how it comes back.
 set -uo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

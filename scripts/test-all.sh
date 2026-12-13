@@ -905,7 +905,7 @@ release_servers() {
 
 # Interrupting the run must not cost the user their dev server.
 trap 'start_dev_server' INT TERM
-trap 'start_dev_server; release_servers; restore_staging' EXIT
+trap 'start_dev_server; release_servers' EXIT
 
 # Make the worker sites one layout: their directories' Setting.path now, and
 # E2E_LAYOUT for e2e-workers.sh, which serves the layout's base path and skvar
@@ -1356,7 +1356,7 @@ if [[ -n "$RUN_LOG" ]]; then
             sleep 0.1
         done
     }
-    trap 'start_dev_server; release_servers; restore_staging; finish_run_log' EXIT
+    trap 'start_dev_server; release_servers; finish_run_log' EXIT
 fi
 
 # --- Run ---------------------------------------------------------------------
@@ -1382,9 +1382,10 @@ info "sites:    ${CONTEXTS[*]}"
 reap_leftover_test_servers "$(ps -o sid= -p $$ | tr -d ' ')"
 
 # Staging runs on this machine too, and a test run has no use for it: about
-# 6 GB that the browsers and the dev backend can use. Stopped here and started
-# again when the run ends (restore_staging, in the EXIT traps). TEST_ALL_STOP_STAGING
-# is ask (the default: asks on a terminal, does nothing without one), yes or no.
+# 6 GB that the browsers and the dev backend can use. Stopped here, and left
+# stopped when the run ends: whoever needs staging back starts it, with
+# `./scripts/free-machine.sh start staging`. TEST_ALL_STOP_STAGING is ask (the
+# default: asks on a terminal, does nothing without one), yes or no.
 stop_staging_args=()
 case "${TEST_ALL_STOP_STAGING:-ask}" in
     yes) stop_staging_args=(--yes) ;;
