@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { beforeNavigate, invalidateAll } from '$app/navigation';
 	import { updated } from '$app/state';
-	import { setLocale } from "../paraglide/runtime.js";
+	import { setLocale } from "$prgld/runtime.js";
 	import { initializeStores, Modal } from '@skeletonlabs/skeleton';
     import '../app.postcss';
 	import '#lib/assets/css/svelte-select.css';

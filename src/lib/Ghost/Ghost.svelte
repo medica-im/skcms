@@ -3,7 +3,7 @@
 	import SignupForm from '#lib/Ghost/SignupForm.svelte';
 	import type { GhostSiteResponse, GhostSite, GhostError } from "#lib/interfaces/ghost.interface.ts";
 	import { page } from '$app/state';
-	import { getLocale } from '../../paraglide/runtime.js';
+	import { getLocale } from '$prgld/runtime.js';
 	import { formatDate } from '#lib/utils/dateTimeFormat.ts';
 
 	let { data, ghost }: {

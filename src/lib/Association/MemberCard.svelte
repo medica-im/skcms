@@ -3,7 +3,7 @@
 	import { faUser } from '@fortawesome/free-solid-svg-icons';
 	import Fa from 'svelte-fa';
 	import * as m from '$msgs';
-	import { getLocale } from '../../paraglide/runtime.js';
+	import { getLocale } from '$prgld/runtime.js';
 	import type { BoardMember, Officer, OrganizationRole } from '#lib/interfaces/v2/association.ts';
 	import type { Entry } from '#lib/store/directoryStoreInterface.ts';
 	import type { Labels } from '#lib/interfaces/label.interace.ts';

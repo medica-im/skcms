@@ -1,6 +1,6 @@
 <script lang="ts">
 	import * as m from '$msgs';
-	import { getLocale } from '../../paraglide/runtime.js';
+	import { getLocale } from '$prgld/runtime.js';
 	import { page } from '$app/state';
 	import { capitalizeFirstLetter } from '#lib/helpers/stringHelpers.ts';
 	import type { SveltekitError } from '#lib/interfaces/error.interface.ts';

@@ -136,15 +136,18 @@ export default defineConfig(({ mode }) => {
 			}),
 			paraglideVitePlugin({
 				project: './project.inlang',
-				// Normally ./src/paraglide. Overridable because the plugin
-				// *clears* this directory before writing, and the BDD suite
-				// runs one dev server per Playwright worker from this single
-				// checkout (scripts/e2e-workers.sh): sharing the outdir has
-				// them deleting each other's messages mid-write, leaving
-				// src/paraglide/messages empty and every page 500ing on
-				// "Cannot find module '$msgs'".
+				// Normally ./src/paraglide. Overridable because the BDD suite runs
+				// one dev server per Playwright worker from this single checkout
+				// (scripts/e2e-workers.sh), and before paraglide 2.18 the plugin
+				// cleared its outdir before writing: a shared one had them deleting
+				// each other's messages mid-write, every page 500ing on "Cannot
+				// find module '$msgs'". One outdir per server is still the safe way.
 				outdir: PARAGLIDE_OUT_DIR,
-				strategy: ['baseLocale']
+				strategy: ['baseLocale'],
+				// Paraglide 3 builds with virtual modules by default and no longer
+				// writes messages/_index.js, which $msgs points to: dev and tests
+				// would pass and the production build fail. The same files everywhere.
+				outputStructure: 'locale-modules'
 			})
 		],
 		test: {
