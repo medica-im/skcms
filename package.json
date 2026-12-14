@@ -98,7 +98,9 @@
 		"videojs-contrib-quality-levels": "^4.1.0"
 	},
 	"pnpm": {
-		"overrides": {},
+		"overrides": {
+			"zod@4.3.5": "4.6.7"
+		},
 		"patchedDependencies": {
 			"@skeletonlabs/tw-plugin": "patches/@skeletonlabs__tw-plugin.patch",
 			"@auth/sveltekit@1.11.3": "patches/@auth__sveltekit@1.11.3.patch"
