@@ -1,0 +1,4790 @@
+{
+	"ACCESS.ACCESS_CONTROL": {
+		"fr": "Visibilité de l'entrée",
+		"en": "Entry visibility"
+	},
+	"ACCESS.CHOICES.ADMIN": {
+		"fr": "Administrateurs",
+		"en": "Administrator"
+	},
+	"ACCESS.CHOICES.PUBLIC": {
+		"fr": "Public",
+		"en": "Everyone"
+	},
+	"ACCESS.CHOICES.SUPERUSER": {
+		"fr": "Super-utilisateur",
+		"en": "Superuser"
+	},
+	"ACCESS.CHOICES.TEAM": {
+		"fr": "Équipe",
+		"en": "Team"
+	},
+	"ACCESS.ENTRY.ADMIN": {
+		"fr": "Cette entrée est visible uniquement par les administrateurs de l'organisation authentifiés, après connexion.",
+		"en": "This entry is visible only to authenticated administrators of the organization, after login."
+	},
+	"ACCESS.ENTRY.PUBLIC": {
+		"fr": "Cette entrée est visible par tous les visiteurs du site.",
+		"en": "This entry is visible to all visitors of the site."
+	},
+	"ACCESS.ENTRY.SUPERUSER": {
+		"fr": "Cette entrée est visible uniquement par les développeurs de l'application authentifiés, après connexion.",
+		"en": "This entry is visible only to authenticated application developers, after login."
+	},
+	"ACCESS.ENTRY.TEAM": {
+		"fr": "Cette entrée est visible uniquement par les membres de l'organisation authentifiés, après connexion.",
+		"en": "This entry is visible only to authenticated members of the organization, after login."
+	},
+	"ACCESS.SUMMARY.ADMIN": {
+		"fr": "Uniquement les administrateurs de l'organisation",
+		"en": "Only administrators of the organization"
+	},
+	"ACCESS.SUMMARY.PUBLIC": {
+		"fr": "Accès access",
+		"en": "Public access"
+	},
+	"ACCESS.SUMMARY.TEAM": {
+		"fr": "Uniquement les membres de l'organisation",
+		"en": "Only members of the organization"
+	},
+	"ACCESS_RESTORE": {
+		"fr": "Rétablir l'accès",
+		"en": "Restore access"
+	},
+	"ACCESS_SUSPEND": {
+		"fr": "Suspendre l'accès",
+		"en": "Suspend access"
+	},
+	"ACCESS_SUSPENDED_BADGE": {
+		"fr": "Accès suspendu",
+		"en": "Access suspended"
+	},
+	"ACCESS_SUSPENDED_BANNER": {
+		"fr": "Votre accès a été suspendu. Vous restez connecté, mais vos droits sont retirés jusqu'à ce qu'un super-utilisateur les rétablisse.",
+		"en": "Your access has been suspended. You are still signed in, but your privileges are withheld until a superuser restores them."
+	},
+	"ACCESS_SUSPEND_REASON": {
+		"fr": "Motif",
+		"en": "Reason"
+	},
+	"ADAPTED_PHYSICAL_ACTIVITY": {
+		"fr": "activité physique adaptée",
+		"en": "adapted physical activity"
+	},
+	"ADDRESSBOOK_A11Y_PROFILE_PIC_OF": {
+		"fr": "Photo de profil de",
+		"en": "Profile picture of"
+	},
+	"ADDRESSBOOK_APPOINTMENT_LABEL": {
+		"fr": "Prendre rendez-vous",
+		"en": "Book an appointment"
+	},
+	"ADDRESSBOOK_CATEGORIES_ALL": {
+		"fr": "Toutes catégories",
+		"en": "All categories"
+	},
+	"ADDRESSBOOK_CATEGORIES_PLACEHOLDER": {
+		"fr": "Sélectionner par catégorie....",
+		"en": "Select by category..."
+	},
+	"ADDRESSBOOK_CATEGORY_ONLY_ONE": {
+		"fr": "Seule profession dans cette sélection",
+		"en": "The only profession in this selection"
+	},
+	"ADDRESSBOOK_CLEAR": {
+		"fr": "Effacer",
+		"en": "Clear"
+	},
+	"ADDRESSBOOK_COMMUNES_PLACEHOLDER": {
+		"fr": "Sélectionner par commune...",
+		"en": "Select by municipality..."
+	},
+	"ADDRESSBOOK_COSTS_AND_REIMBURSEMENTS": {
+		"fr": "Tarifs et remboursements",
+		"en": "Costs and reimbursements"
+	},
+	"ADDRESSBOOK_DEPARTMENTS_PLACEHOLDER": {
+		"fr": "Sélectionner par département...",
+		"en": "Select by department..."
+	},
+	"ADDRESSBOOK_FACILITIES_PLACEHOLDER": {
+		"fr": "Sélectionner par établissement...",
+		"en": "Select by facility..."
+	},
+	"ADDRESSBOOK_GEOCODER_ARIA_LABEL": {
+		"fr": "Recherche de l'adresse de la personne",
+		"en": "Search for person's address"
+	},
+	"ADDRESSBOOK_GEOCODER_PLACEHOLDER": {
+		"fr": "Entrer l'adresse de la personne...",
+		"en": "Enter the person's address..."
+	},
+	"ADDRESSBOOK_GEOCODER_UNAVAILABLE": {
+		"fr": "La recherche d'adresse est momentanément indisponible. Réessayez dans un instant.",
+		"en": "Address search is temporarily unavailable. Please try again in a moment."
+	},
+	"ADDRESSBOOK_GOTOADDRESSBOOK": {
+		"fr": "Retourner vers l'annuaire",
+		"en": "Go back to addressbook"
+	},
+	"ADDRESSBOOK_GOTOSEARCH": {
+		"fr": "Retourner aux résultats de recherche",
+		"en": "Go back to search results"
+	},
+	"ADDRESSBOOK_GOTOSITE": {
+		"fr": "Retourner au site",
+		"en": "Go back to site"
+	},
+	"ADDRESSBOOK_INFORMATIONS": {
+		"fr": "informations",
+		"en": "informations"
+	},
+	"ADDRESSBOOK_LOCATION": {
+		"fr": "Lieu d'exercice",
+		"en": "Practice location"
+	},
+	"ADDRESSBOOK_OCCUPATIONS_PLACEHOLDER": {
+		"fr": "Sélectionner par profession...",
+		"en": "Select by profession..."
+	},
+	"ADDRESSBOOK_PAYMENT_METHOD": {
+		"fr": "Moyen de paiement",
+		"en": "Payment method"
+	},
+	"ADDRESSBOOK_PAYMENT_METHODS": {
+		"fr": "Moyens de paiement",
+		"en": "Payment methods"
+	},
+	"ADDRESSBOOK_SEARCH_ARIA_LABEL": {
+		"fr": "Recherche par nom ou prénom",
+		"en": "Search by name"
+	},
+	"ADDRESSBOOK_SEARCH_LABEL": {
+		"fr": "Nom",
+		"en": "Name"
+	},
+	"ADDRESSBOOK_SEARCH_PLACEHOLDER": {
+		"fr": "Nom...",
+		"en": "Name..."
+	},
+	"ADDRESSBOOK_SITUATIONS_PLACEHOLDER": {
+		"fr": "Sélectionner par situation...",
+		"en": "Select by situation..."
+	},
+	"ADDRESSBOOK_SOMED": {
+		"fr": "Réseaux sociaux",
+		"en": "Social media"
+	},
+	"ADDRESSBOOK_SPECIALTY": {
+		"fr": "Spécialité",
+		"en": "specialty"
+	},
+	"ADDRESSBOOK_SPOKEN_LANGUAGE": {
+		"fr": "langue parlée",
+		"en": "spoken language"
+	},
+	"ADDRESSBOOK_SPOKEN_LANGUAGES": {
+		"fr": "langues parlées",
+		"en": "spoken languages"
+	},
+	"ADDRESSBOOK_THIRD_PARTY_PAYER": {
+		"fr": "Tiers payant",
+		"en": "Third-party payer"
+	},
+	"ADDRESSBOOK_TITLE": {
+		"fr": "Annuaire",
+		"en": "Address book"
+	},
+	"ADDRESS_CHECK_KNOWN_BAD": {
+		"fr": "Cette adresse a déjà été rejetée : elle ne recevra pas l’invitation. Vérifiez-la.",
+		"en": "This address was rejected before: it will not receive the invitation. Check it."
+	},
+	"ADDRESS_CHECK_NO_MAIL_DOMAIN": {
+		"fr": "Ce domaine ne reçoit pas d’e-mails : vérifiez l’adresse.",
+		"en": "This domain does not receive email: check the address."
+	},
+	"ADDRESS_CHECK_OPTED_OUT": {
+		"fr": "La personne a refusé les e-mails de cette organisation : l’invitation ne lui sera pas envoyée.",
+		"en": "The person refused this organization's emails: the invitation will not be sent to them."
+	},
+	"ADDRESS_CHECK_SUGGEST": {
+		"fr": "Vouliez-vous dire",
+		"en": "Did you mean"
+	},
+	"ADDRESS_FIX_DONE": {
+		"fr": "Adresse corrigée : l’invitation est envoyée à la nouvelle adresse.",
+		"en": "Address corrected: the invitation is sent to the new address."
+	},
+	"ADDRESS_FIX_FAILED": {
+		"fr": "La correction a échoué. Vérifiez l’adresse et réessayez.",
+		"en": "The correction failed. Check the address and try again."
+	},
+	"ADDRESS_FIX_LABEL": {
+		"fr": "Adresse corrigée",
+		"en": "Corrected address"
+	},
+	"ADDRESS_FIX_SUBMIT": {
+		"fr": "Corriger et renvoyer",
+		"en": "Correct and resend"
+	},
+	"ADDRESS_FLAG_SR": {
+		"fr": "Adresse à vérifier : «reason»",
+		"en": "Address to check: «reason»"
+	},
+	"ADDRESS_PROBLEM_BOUNCED": {
+		"fr": "La boîte de réception n’existe pas ou ne reçoit plus de courrier. Vérifiez l’adresse auprès de la personne, puis corrigez-la : l’invitation partira vers la nouvelle adresse.",
+		"en": "The mailbox does not exist or no longer receives mail. Check the address with the person, then correct it: the invitation will go to the new address."
+	},
+	"ADDRESS_PROBLEM_BOUNCED_SHORT": {
+		"fr": "Adresse rejetée",
+		"en": "Address rejected"
+	},
+	"ADDRESS_PROBLEM_COMPLAINED": {
+		"fr": "La personne a classé nos e-mails en indésirables : plus rien ne lui est envoyé au nom de cette organisation.",
+		"en": "The person marked our emails as spam: nothing more is sent to them on behalf of this organization."
+	},
+	"ADDRESS_PROBLEM_COMPLAINED_SHORT": {
+		"fr": "Signalé comme indésirable",
+		"en": "Reported as spam"
+	},
+	"ADDRESS_PROBLEM_REFUSED": {
+		"fr": "Le service d’envoi a refusé cette adresse telle qu’elle est écrite (faute de frappe ?). Vérifiez l’adresse auprès de la personne, puis corrigez-la.",
+		"en": "The mail service refused this address as written (a typo?). Check the address with the person, then correct it."
+	},
+	"ADDRESS_PROBLEM_REFUSED_SHORT": {
+		"fr": "Adresse invalide",
+		"en": "Invalid address"
+	},
+	"ADDRESS_PROBLEM_SINCE": {
+		"fr": "Depuis le «date»",
+		"en": "Since «date»"
+	},
+	"ADDRESS_PROBLEM_SUPPRESSED": {
+		"fr": "Cette adresse a déjà été rejetée : l’e-mail n’est pas parti. Vérifiez l’adresse auprès de la personne, puis corrigez-la.",
+		"en": "This address was rejected before: the email was not sent. Check the address with the person, then correct it."
+	},
+	"ADDRESS_PROBLEM_SUPPRESSED_SHORT": {
+		"fr": "Non envoyé",
+		"en": "Not sent"
+	},
+	"ADDRESS_PROBLEM_UNSUBSCRIBED": {
+		"fr": "La personne s’est désinscrite : plus rien ne lui est envoyé au nom de cette organisation.",
+		"en": "The person unsubscribed: nothing more is sent to them on behalf of this organization."
+	},
+	"ADDRESS_PROBLEM_UNSUBSCRIBED_SHORT": {
+		"fr": "Désinscrit",
+		"en": "Unsubscribed"
+	},
+	"ADMIN_ACCESS_RESTRICTED": {
+		"fr": "Accès restreint aux super-utilisateurs et administrateurs.",
+		"en": "Access restricted to superusers and administrators."
+	},
+	"AFFILIATED_MEMBERS": {
+		"fr": "Membres affiliés",
+		"en": "Affiliates"
+	},
+	"ALTCHA_FAILED": {
+		"fr": "La vérification anti-robot a échoué. Réessayez en cochant à nouveau la case de vérification.",
+		"en": "The anti-robot check failed. Try again by ticking the verification box once more."
+	},
+	"AND": {
+		"fr": "et",
+		"en": "and"
+	},
+	"APNEA": {
+		"fr": "syndrome d'apnées du sommeil",
+		"en": "sleep apnea"
+	},
+	"APPOINTMENT": {
+		"fr": "Rendez-vous",
+		"en": "Appointment"
+	},
+	"ARCHIVED": {
+		"fr": "Archivé",
+		"en": "Archived"
+	},
+	"ASSOCIATION_TITLE": {
+		"fr": "Association",
+		"en": "Association"
+	},
+	"AVATAR_ACCESS_ADMIN": {
+		"fr": "Cette photo est visible uniquement par les administrateurs de l'organisation authentifiés.",
+		"en": "This picture is visible only to authenticated administrators of the organization."
+	},
+	"AVATAR_ACCESS_LABEL": {
+		"fr": "Qui peut voir cette photo ?",
+		"en": "Who can see this picture?"
+	},
+	"AVATAR_ACCESS_PUBLIC": {
+		"fr": "Cette photo est visible par tous les visiteurs du site.",
+		"en": "This picture is visible to all site visitors."
+	},
+	"AVATAR_ACCESS_SAVED": {
+		"fr": "Visibilité mise à jour",
+		"en": "Visibility updated"
+	},
+	"AVATAR_ACCESS_TEAM": {
+		"fr": "Cette photo est visible uniquement par les membres de l'organisation authentifiés.",
+		"en": "This picture is visible only to authenticated members of the organization."
+	},
+	"AVATAR_BROWSE": {
+		"fr": "Parcourir",
+		"en": "Browse"
+	},
+	"AVATAR_CHANGE": {
+		"fr": "Modifier la photo",
+		"en": "Change photo"
+	},
+	"AVATAR_CROP_ADJUST": {
+		"fr": "Modifier le recadrage",
+		"en": "Adjust crop"
+	},
+	"AVATAR_CROP_BTN": {
+		"fr": "Valider le recadrage",
+		"en": "Apply crop"
+	},
+	"AVATAR_CROP_TITLE": {
+		"fr": "Photo de profil",
+		"en": "Profile picture"
+	},
+	"AVATAR_DELETE": {
+		"fr": "Supprimer la photo",
+		"en": "Delete photo"
+	},
+	"AVATAR_DELETE_SUCCESS": {
+		"fr": "Photo supprimée",
+		"en": "Photo deleted"
+	},
+	"AVATAR_NO_FILE": {
+		"fr": "Aucun fichier sélectionné",
+		"en": "No file selected"
+	},
+	"AVATAR_PREVIEW_ALT": {
+		"fr": "Aperçu de la photo recadrée",
+		"en": "Preview of the cropped picture"
+	},
+	"AVATAR_PREVIEW_HINT": {
+		"fr": "Vérifiez le résultat avant de l'envoyer.",
+		"en": "Check the result before uploading it."
+	},
+	"AVATAR_SELECT_FILE": {
+		"fr": "Sélectionner une image",
+		"en": "Select an image"
+	},
+	"AVATAR_UPLOAD": {
+		"fr": "Ajouter une photo",
+		"en": "Add photo"
+	},
+	"AVATAR_UPLOADING": {
+		"fr": "Envoi en cours...",
+		"en": "Uploading..."
+	},
+	"AVATAR_UPLOAD_BTN": {
+		"fr": "Envoyer",
+		"en": "Upload"
+	},
+	"AVATAR_UPLOAD_SUCCESS": {
+		"fr": "Photo mise à jour",
+		"en": "Photo updated"
+	},
+	"BACKEND_OFFLINE": {
+		"fr": "Le serveur de données de «name» ne répond pas («status») : il est probablement hors ligne.",
+		"en": "The data server of «name» is not answering («status»): it is probably offline."
+	},
+	"BACKEND_OFFLINE_NO_ANSWER": {
+		"fr": "Le serveur de données de «name» ne répond pas : il est probablement hors ligne.",
+		"en": "The data server of «name» is not answering: it is probably offline."
+	},
+	"BATCH_INVITEE_BACK": {
+		"fr": "Retour aux invitations",
+		"en": "Back to invitations"
+	},
+	"BATCH_INVITEE_BUTTON": {
+		"fr": "Invitations en masse (Excel)",
+		"en": "Batch invitations (Excel)"
+	},
+	"BATCH_INVITEE_BUTTON_TITLE": {
+		"fr": "Créer des invitations en masse via un fichier Excel",
+		"en": "Batch create invitations from a file"
+	},
+	"BATCH_INVITEE_CANCEL": {
+		"fr": "Annuler",
+		"en": "Cancel"
+	},
+	"BATCH_INVITEE_CANCELLED": {
+		"fr": "Création en masse annulée",
+		"en": "Batch creation cancelled"
+	},
+	"BATCH_INVITEE_CANCEL_JOB": {
+		"fr": "Annuler le traitement",
+		"en": "Cancel processing"
+	},
+	"BATCH_INVITEE_CHANGE_FILE": {
+		"fr": "Changer de fichier",
+		"en": "Change file"
+	},
+	"BATCH_INVITEE_CHECK_CARD": {
+		"fr": "Adresses à vérifier",
+		"en": "Addresses to check"
+	},
+	"BATCH_INVITEE_CHECK_INTRO": {
+		"fr": "Ces adresses semblent incorrectes. Corrigez le fichier, ou lancez quand même la création : elles seront signalées dans le rapport.",
+		"en": "These addresses look wrong. Correct the file, or start the creation anyway: they will be flagged in the report."
+	},
+	"BATCH_INVITEE_CHECK_INVALID": {
+		"fr": "Adresse invalide",
+		"en": "Invalid address"
+	},
+	"BATCH_INVITEE_CHECK_ONLY": {
+		"fr": "Seulement les adresses à vérifier",
+		"en": "Only the addresses to check"
+	},
+	"BATCH_INVITEE_CHECK_SUGGEST": {
+		"fr": "Vouliez-vous dire «email» ?",
+		"en": "Did you mean «email»?"
+	},
+	"BATCH_INVITEE_CHECK_TITLE": {
+		"fr": "Adresses à vérifier avant l’envoi",
+		"en": "Addresses to check before sending"
+	},
+	"BATCH_INVITEE_COLUMN_MAPPING": {
+		"fr": "Association des colonnes",
+		"en": "Column mapping"
+	},
+	"BATCH_INVITEE_COMPLETED": {
+		"fr": "Création en masse terminée",
+		"en": "Batch creation completed"
+	},
+	"BATCH_INVITEE_CONFIRM": {
+		"fr": "Lancer la création en masse",
+		"en": "Start batch creation"
+	},
+	"BATCH_INVITEE_CREATED": {
+		"fr": "Créées",
+		"en": "Created"
+	},
+	"BATCH_INVITEE_EMAIL_COLUMN": {
+		"fr": "Colonne email",
+		"en": "Email column"
+	},
+	"BATCH_INVITEE_EMAIL_COLUMN_HEADER": {
+		"fr": "Envoi",
+		"en": "Email"
+	},
+	"BATCH_INVITEE_EMAIL_ERRORS": {
+		"fr": "Erreurs d'envoi d'email",
+		"en": "Email sending errors"
+	},
+	"BATCH_INVITEE_EMAIL_FAILURE_KINDS": {
+		"fr": "Causes des échecs",
+		"en": "Why emails failed"
+	},
+	"BATCH_INVITEE_EMAIL_STATUSES": {
+		"fr": "E-mails",
+		"en": "Emails"
+	},
+	"BATCH_INVITEE_FAILED": {
+		"fr": "Échouées",
+		"en": "Failed"
+	},
+	"BATCH_INVITEE_FIRST_NAME_COLUMN": {
+		"fr": "Colonne prénom",
+		"en": "First name column"
+	},
+	"BATCH_INVITEE_KIND_RESEND": {
+		"fr": "Relance",
+		"en": "Reminder"
+	},
+	"BATCH_INVITEE_LAST_NAME_COLUMN": {
+		"fr": "Colonne nom de famille",
+		"en": "Last name column"
+	},
+	"BATCH_INVITEE_LOGS": {
+		"fr": "Historique des créations en masse",
+		"en": "Mass creation logs"
+	},
+	"BATCH_INVITEE_NAME_COLUMN": {
+		"fr": "Colonne nom",
+		"en": "Name column"
+	},
+	"BATCH_INVITEE_NAME_SPLIT": {
+		"fr": "Le prénom et le nom sont-ils dans des colonnes séparées ?",
+		"en": "Are first name and last name in separate columns?"
+	},
+	"BATCH_INVITEE_NO_COLUMN": {
+		"fr": "-- Aucune --",
+		"en": "-- None --"
+	},
+	"BATCH_INVITEE_PHASE_CREATING": {
+		"fr": "Création des invitations",
+		"en": "Creating the invitations"
+	},
+	"BATCH_INVITEE_PHASE_SENDING": {
+		"fr": "Envoi des e-mails",
+		"en": "Sending the emails"
+	},
+	"BATCH_INVITEE_PREVIEW": {
+		"fr": "Aperçu (2 premières lignes)",
+		"en": "Preview (first 2 rows)"
+	},
+	"BATCH_INVITEE_PROCESSING": {
+		"fr": "Traitement en cours...",
+		"en": "Processing..."
+	},
+	"BATCH_INVITEE_RESEND_SENT": {
+		"fr": "Envoyés",
+		"en": "Sent"
+	},
+	"BATCH_INVITEE_RESEND_SKIPPED": {
+		"fr": "Ignorés",
+		"en": "Skipped"
+	},
+	"BATCH_INVITEE_ROLE": {
+		"fr": "Rôle pour tous les invités",
+		"en": "Role for all invitees"
+	},
+	"BATCH_INVITEE_ROW": {
+		"fr": "Ligne",
+		"en": "Row"
+	},
+	"BATCH_INVITEE_ROW_COUNT": {
+		"fr": {
+			"0": "0 lignes · maximum «max» par fichier",
+			"1": "1 lignes · maximum «max» par fichier",
+			"2": "2 lignes · maximum «max» par fichier"
+		},
+		"en": {
+			"0": "0 rows · at most «max» per file",
+			"1": "1 rows · at most «max» per file",
+			"2": "2 rows · at most «max» per file"
+		}
+	},
+	"BATCH_INVITEE_ROW_MISSING": {
+		"fr": "Introuvable",
+		"en": "Not found"
+	},
+	"BATCH_INVITEE_ROW_RESENT": {
+		"fr": "Relancée",
+		"en": "Reminded"
+	},
+	"BATCH_INVITEE_SELECT_COLUMN": {
+		"fr": "Sélectionner une colonne",
+		"en": "Select a column"
+	},
+	"BATCH_INVITEE_SELECT_FILE": {
+		"fr": "Sélectionner un fichier",
+		"en": "Select a file"
+	},
+	"BATCH_INVITEE_SEND_EMAILS": {
+		"fr": "Envoyer les emails d'invitation",
+		"en": "Send invitation emails"
+	},
+	"BATCH_INVITEE_SKIPPED_ACTIVE": {
+		"fr": "Ignorées (déjà utilisateur du site)",
+		"en": "Skipped (already a user of this site)"
+	},
+	"BATCH_INVITEE_SKIPPED_DUPLICATE": {
+		"fr": "Ignorées (email en double)",
+		"en": "Skipped (duplicate email)"
+	},
+	"BATCH_INVITEE_STATUS": {
+		"fr": "Statut",
+		"en": "Status"
+	},
+	"BATCH_INVITEE_SUBTITLE": {
+		"fr": "Importez un fichier pour créer plusieurs invitations à la fois.",
+		"en": "Upload a file to create multiple invitations at once."
+	},
+	"BATCH_INVITEE_SUMMARY": {
+		"fr": "Résumé",
+		"en": "Summary"
+	},
+	"BATCH_INVITEE_SUPPORTED_FORMATS": {
+		"fr": "Formats supportés : .xlsx (Excel), .csv, .ods (LibreOffice)",
+		"en": "Supported formats: .xlsx (Excel), .csv, .ods (LibreOffice)"
+	},
+	"BATCH_INVITEE_TITLE": {
+		"fr": "Création d'invitations en masse",
+		"en": "Batch invitation creation"
+	},
+	"BATCH_INVITEE_TOO_MANY_ROWS": {
+		"fr": {
+			"0": "Ce fichier contient 0 lignes, au-delà du maximum de «max» par fichier. Découpez-le en plusieurs fichiers.",
+			"1": "Ce fichier contient 1 lignes, au-delà du maximum de «max» par fichier. Découpez-le en plusieurs fichiers.",
+			"2": "Ce fichier contient 2 lignes, au-delà du maximum de «max» par fichier. Découpez-le en plusieurs fichiers."
+		},
+		"en": {
+			"0": "This file has 0 rows, more than the «max» allowed per file. Split it into several files.",
+			"1": "This file has 1 rows, more than the «max» allowed per file. Split it into several files.",
+			"2": "This file has 2 rows, more than the «max» allowed per file. Split it into several files."
+		}
+	},
+	"BATCH_INVITEE_VIEW_EXISTING": {
+		"fr": "Voir l'invitation existante",
+		"en": "View existing invitation"
+	},
+	"BATCH_INVITEE_VIEW_INVITEES": {
+		"fr": "Voir les invitations créées",
+		"en": "View created invitations"
+	},
+	"BATCH_INVITEE_WARNING_NAME": {
+		"fr": "Attention : correspondance de nom avec une invitation existante",
+		"en": "Warning: name match with existing invitation"
+	},
+	"BATCH_JOB_FAILED": {
+		"fr": "Échec",
+		"en": "Failed"
+	},
+	"BATCH_JOB_PENDING": {
+		"fr": "En attente",
+		"en": "Waiting"
+	},
+	"BOARD_MEMBER": {
+		"fr": "Membre du conseil d'administration",
+		"en": "Board member"
+	},
+	"BOARD_MEMBERS": {
+		"fr": "Membres du conseil d'administration",
+		"en": "Board members"
+	},
+	"BOARD_MEMBERS_SHORT": {
+		"fr": "CA",
+		"en": "BoD"
+	},
+	"BOARD_MEMBER_CREATE": {
+		"fr": "Ajouter un membre du CA",
+		"en": "Add board member"
+	},
+	"BOARD_MEMBER_DELETE": {
+		"fr": "Supprimer le membre du CA",
+		"en": "Remove board member"
+	},
+	"BOARD_MEMBER_DELETE_CONFIRM": {
+		"fr": "Définir une date de fin pour ce membre du bureau ?",
+		"en": "Set an end date for this board member?"
+	},
+	"BOARD_MEMBER_UPDATE": {
+		"fr": "Modifier le membre du CA",
+		"en": "Edit board member"
+	},
+	"BURNOUT": {
+		"fr": "syndrôme d'épuisement professionnel",
+		"en": "occupational burnout"
+	},
+	"CALENDAR": {
+		"fr": "Calendrier",
+		"en": "Calendar"
+	},
+	"CALENDAR_ADD_GOOGLE": {
+		"fr": "Google Agenda",
+		"en": "Google Calendar"
+	},
+	"CALENDAR_ADD_WEBCAL": {
+		"fr": "iPhone, Mac, Outlook",
+		"en": "iPhone, Mac, Outlook"
+	},
+	"CALENDAR_COPY_ICAL": {
+		"fr": "Copier le lien iCal",
+		"en": "Copy the iCal link"
+	},
+	"CALENDAR_LIST": {
+		"fr": "Liste",
+		"en": "List"
+	},
+	"CALENDAR_MONTH": {
+		"fr": "Mois",
+		"en": "Month"
+	},
+	"CALENDAR_SUBSCRIBE": {
+		"fr": "Ajouter à votre agenda :",
+		"en": "Add to your calendar:"
+	},
+	"CALENDAR_TODAY": {
+		"fr": "Aujourd'hui",
+		"en": "Today"
+	},
+	"CANCEL": {
+		"fr": "Annuler",
+		"en": "Cancel"
+	},
+	"CANCER": {
+		"fr": "cancer",
+		"en": "cancer"
+	},
+	"CATEGORIES": {
+		"fr": "Catégories",
+		"en": "Categories"
+	},
+	"CHANGE_PASSWORD": {
+		"fr": "Changer le mot de passe",
+		"en": "Change password"
+	},
+	"CHANGE_PASSWORD_SUCCESS": {
+		"fr": "Mot de passe changé avec succès!",
+		"en": "Password successfully changed!"
+	},
+	"CHARACTER_PLURAL": {
+		"fr": "caractères",
+		"en": "characters"
+	},
+	"CHARACTER_SINGULAR": {
+		"fr": "caractère",
+		"en": "character"
+	},
+	"CHILDHOOD_OBESITY": {
+		"fr": "obésité infantile",
+		"en": "childhood obesity"
+	},
+	"CLONE_DIRECTORY_SETTINGS": {
+		"fr": "Réglages de l'annuaire",
+		"en": "Directory settings"
+	},
+	"CLONE_DIRECTORY_SETTINGS_APPLIED": {
+		"fr": "Réglages appliqués.",
+		"en": "Settings applied."
+	},
+	"CLONE_DIRECTORY_SETTINGS_APPLY": {
+		"fr": "Appliquer les réglages cochés",
+		"en": "Apply the ticked settings"
+	},
+	"CLONE_DIRECTORY_SETTINGS_FAILED": {
+		"fr": "Les réglages n'ont pas pu être lus ou appliqués («status»).",
+		"en": "The settings could not be read or applied («status»)."
+	},
+	"CLONE_DIRECTORY_SETTINGS_HINT": {
+		"fr": "Ce qui décide des fiches que l'annuaire affiche. Les réglages cochés prennent la valeur de la source.",
+		"en": "What decides which entries the directory shows. Ticked settings take the source's value."
+	},
+	"CLONE_DIRECTORY_SETTINGS_SAME": {
+		"fr": "Identiques sur les deux instances.",
+		"en": "The same on both instances."
+	},
+	"CLONE_PEER_CHECKING": {
+		"fr": "Vérification…",
+		"en": "Checking…"
+	},
+	"CLONE_PEER_GROUP_DEVELOPMENT": {
+		"fr": "Développement",
+		"en": "Development"
+	},
+	"CLONE_PEER_GROUP_OTHER": {
+		"fr": "Autres",
+		"en": "Other"
+	},
+	"CLONE_PEER_GROUP_PRODUCTION": {
+		"fr": "Production",
+		"en": "Production"
+	},
+	"CLONE_PEER_GROUP_STAGING": {
+		"fr": "Staging",
+		"en": "Staging"
+	},
+	"CLONE_PEER_OFFLINE": {
+		"fr": "Hors ligne",
+		"en": "Offline"
+	},
+	"CLONE_PEER_OFFLINE_HINT": {
+		"fr": "Cette instance ne répond pas : elle ne peut pas être choisie tant que son serveur est hors ligne.",
+		"en": "This instance is not answering: it cannot be chosen while its server is offline."
+	},
+	"CLONE_PEER_ONLINE": {
+		"fr": "En ligne",
+		"en": "Online"
+	},
+	"CLONE_PEER_RECHECK": {
+		"fr": "Vérifier à nouveau",
+		"en": "Check again"
+	},
+	"CLONE_SETTING_EMPTY": {
+		"fr": "aucun",
+		"en": "none"
+	},
+	"CLONE_SETTING_FACET_SELECTORS": {
+		"fr": "Critères proposés dans la liste",
+		"en": "Criteria offered in the list"
+	},
+	"CLONE_SETTING_HERE": {
+		"fr": "Ici",
+		"en": "Here"
+	},
+	"CLONE_SETTING_LISTS_NEEDS": {
+		"fr": "Besoins listés",
+		"en": "Listed needs"
+	},
+	"CLONE_SETTING_LIST_OWNER_ENTRY": {
+		"fr": "Afficher la fiche de l'organisation",
+		"en": "List the organization's entry"
+	},
+	"CLONE_SETTING_MINIMUM_ROLE": {
+		"fr": "Rôle minimum pour consulter",
+		"en": "Minimum role to read"
+	},
+	"CLONE_SETTING_MISSING_HERE": {
+		"fr": "Absent ici, ignoré : «names»",
+		"en": "Not here, skipped: «names»"
+	},
+	"CLONE_SETTING_OFFERED_TYPES": {
+		"fr": "Catégories proposées",
+		"en": "Offered categories"
+	},
+	"CLONE_SETTING_QUALITY_BOX": {
+		"fr": "Cadre « À corriger sur cette fiche »",
+		"en": "« To fix on this entry » box"
+	},
+	"CLONE_SETTING_SOURCE": {
+		"fr": "Source",
+		"en": "Source"
+	},
+	"CLOSE": {
+		"fr": "Fermer",
+		"en": "Close"
+	},
+	"COL_ACTIONS": {
+		"fr": "Actions",
+		"en": "Actions"
+	},
+	"COL_CATEGORY": {
+		"fr": "Collège",
+		"en": "Category"
+	},
+	"COL_EFFECTOR": {
+		"fr": "Effecteur",
+		"en": "Effector"
+	},
+	"COL_LABEL": {
+		"fr": "Libellé",
+		"en": "Label"
+	},
+	"COL_ROLE": {
+		"fr": "Rôle",
+		"en": "Role"
+	},
+	"COL_START": {
+		"fr": "Début",
+		"en": "Start"
+	},
+	"COL_STOP": {
+		"fr": "Fin",
+		"en": "End"
+	},
+	"CONFIRM": {
+		"fr": "Valider",
+		"en": "Confirm"
+	},
+	"CONFIRM_PASSWORD": {
+		"fr": "Confirmer le mot de passe",
+		"en": "Confirm password"
+	},
+	"CONTACT_CALL_US": {
+		"fr": "Appelez-nous",
+		"en": "Call us"
+	},
+	"CONTACT_TITLE": {
+		"fr": "Contact",
+		"en": "Contact"
+	},
+	"COPIED": {
+		"fr": "Copié",
+		"en": "Copied"
+	},
+	"COVERAGE_KIND_COMMUNE": {
+		"fr": "Commune",
+		"en": "Municipality"
+	},
+	"COVERAGE_KIND_COUNTRY": {
+		"fr": "Pays",
+		"en": "Country"
+	},
+	"COVERAGE_KIND_DEPARTMENT": {
+		"fr": "Département",
+		"en": "Department"
+	},
+	"COVERAGE_KIND_REGION": {
+		"fr": "Région",
+		"en": "Region"
+	},
+	"CREATE": {
+		"fr": "Créer",
+		"en": "Create"
+	},
+	"CREATEACCOUNT": {
+		"fr": "Créer un compte",
+		"en": "Create an account"
+	},
+	"DASHBOARD_ACCOUNT_TITLE": {
+		"fr": "Votre compte",
+		"en": "Your account"
+	},
+	"DASHBOARD_ENTRY_PHOTO_BUTTON": {
+		"fr": "Utiliser pour «name»",
+		"en": "Use for «name»"
+	},
+	"DASHBOARD_ENTRY_PHOTO_DONE": {
+		"fr": "Photo de la fiche mise à jour.",
+		"en": "Entry photo updated."
+	},
+	"DASHBOARD_ENTRY_PHOTO_ERROR": {
+		"fr": "La photo de la fiche n'a pas pu être changée.",
+		"en": "The entry photo could not be changed."
+	},
+	"DASHBOARD_ENTRY_PHOTO_TITLE": {
+		"fr": "Utiliser cette photo pour votre fiche",
+		"en": "Use this photo for your entry"
+	},
+	"DASHBOARD_NAME": {
+		"fr": "Nom affiché",
+		"en": "Display name"
+	},
+	"DASHBOARD_NAME_ERROR": {
+		"fr": "Le nom n'a pas pu être enregistré.",
+		"en": "The name could not be saved."
+	},
+	"DASHBOARD_NAME_HELP": {
+		"fr": "C'est le nom qui signe vos messages.",
+		"en": "This is the name your messages are signed with."
+	},
+	"DASHBOARD_NAME_SAVE": {
+		"fr": "Enregistrer le nom",
+		"en": "Save the name"
+	},
+	"DASHBOARD_NAME_SAVED": {
+		"fr": "Nom enregistré.",
+		"en": "Name saved."
+	},
+	"DASHBOARD_NAME_USE_PROVIDER": {
+		"fr": "Reprendre le nom «provider»",
+		"en": "Use the «provider» name"
+	},
+	"DASHBOARD_NO_ROLE": {
+		"fr": "Aucun rôle pour l'instant",
+		"en": "No role yet"
+	},
+	"DASHBOARD_PHOTO_NONE": {
+		"fr": "Vous n'avez pas encore de photo sur ce site. Ajoutez-en une : elle apparaît dans la liste des membres et dans la messagerie.",
+		"en": "You have no photo on this site yet. Add one: it appears in the member list and in the messaging."
+	},
+	"DASHBOARD_PHOTO_PROVIDER": {
+		"fr": "En attendant, la photo de votre compte «provider» est utilisée.",
+		"en": "Until then, the photo of your «provider» account is used."
+	},
+	"DASHBOARD_PHOTO_TITLE": {
+		"fr": "Votre photo sur ce site",
+		"en": "Your photo on this site"
+	},
+	"DASHBOARD_PROVIDER_EMAIL": {
+		"fr": "Adresse e-mail",
+		"en": "Email address"
+	},
+	"DASHBOARD_PROVIDER_HINT": {
+		"fr": "Ces informations viennent de votre compte «provider» et se modifient là-bas.",
+		"en": "This information comes from your «provider» account and is changed there."
+	},
+	"DASHBOARD_PROVIDER_MANAGE": {
+		"fr": "Gérer mon compte Google",
+		"en": "Manage my Google account"
+	},
+	"DASHBOARD_PROVIDER_NAME": {
+		"fr": "Nom",
+		"en": "Name"
+	},
+	"DASHBOARD_PROVIDER_PHOTO": {
+		"fr": "Photo",
+		"en": "Photo"
+	},
+	"DASHBOARD_PROVIDER_TITLE": {
+		"fr": "Compte «provider»",
+		"en": "«provider» account"
+	},
+	"DASHBOARD_ROLE": {
+		"fr": "Rôle sur ce site",
+		"en": "Role on this site"
+	},
+	"DASHBOARD_SITE_HINT": {
+		"fr": "Ces informations sont propres à ce site : les changer ne modifie pas votre compte Google.",
+		"en": "This information belongs to this site: changing it does not change your Google account."
+	},
+	"DASHBOARD_SITE_TITLE": {
+		"fr": "Sur ce site",
+		"en": "On this site"
+	},
+	"DASHBOARD_TECH_TITLE": {
+		"fr": "Détails techniques",
+		"en": "Technical details"
+	},
+	"DELETE": {
+		"fr": "Supprimer",
+		"en": "Delete"
+	},
+	"DELETE_CONFIRM": {
+		"fr": "Êtes-vous sûr de vouloir supprimer cet élément?",
+		"en": "Are you sure you want to delete this item?"
+	},
+	"DIABETES": {
+		"fr": "diabète",
+		"en": "diabetes"
+	},
+	"DIRECTION": {
+		"fr": "itinéraire",
+		"en": "direction"
+	},
+	"DIRECTORIES_BACK": {
+		"fr": "Tous les annuaires",
+		"en": "All directories"
+	},
+	"DIRECTORIES_CARD_ADDRESS": {
+		"fr": "Lieu sur les fiches de la liste",
+		"en": "Place on the cards of the list"
+	},
+	"DIRECTORIES_CARD_ADDRESS_FULL": {
+		"fr": "Adresse complète",
+		"en": "Full address"
+	},
+	"DIRECTORIES_CARD_ADDRESS_HINT": {
+		"fr": "Ce que chaque fiche de la liste montre du lieu d'exercice.",
+		"en": "What each card in the list shows of the place of practice."
+	},
+	"DIRECTORIES_CARD_ADDRESS_LINK": {
+		"fr": "Lien vers le lieu",
+		"en": "Link to the place"
+	},
+	"DIRECTORIES_CARD_NAME_AND_LABEL": {
+		"fr": "Afficher le nom complet sous le label",
+		"en": "Show the full name under the label"
+	},
+	"DIRECTORIES_CARD_NAME_AND_LABEL_HINT": {
+		"fr": "Activé : le label est le titre de la fiche, et le nom complet s'affiche en plus petit dessous s'il est différent. Désactivé : le nom est le titre, remplacé par le label s'il dépasse 30 caractères.",
+		"en": "On: the label is the title of the entry, with the full name smaller underneath when it differs. Off: the name is the title, replaced by the label when it is over 30 characters."
+	},
+	"DIRECTORIES_EMPTY": {
+		"fr": "Aucun annuaire pour ce site.",
+		"en": "No directory for this site."
+	},
+	"DIRECTORIES_FACET_SELECTORS": {
+		"fr": "Critères proposés dans la liste",
+		"en": "Criteria offered in the list"
+	},
+	"DIRECTORIES_FACET_SELECTORS_HINT": {
+		"fr": "Les critères que la liste de cet annuaire propose aux visiteurs. Aucun par défaut : à activer pour un annuaire dont les fiches renseignent ces informations. Chaque fiche peut toujours les renseigner.",
+		"en": "The criteria this directory's list offers visitors. None by default: turn them on for a directory whose entries record this information. Every entry page can still record them."
+	},
+	"DIRECTORIES_INTRO": {
+		"fr": "Réglages des annuaires de ce site.",
+		"en": "Settings of this site's directories."
+	},
+	"DIRECTORIES_LIST_NAVIGATION": {
+		"fr": "Afficher les boutons de carte (Google Maps, OpenStreetMap)",
+		"en": "Show the map buttons (Google Maps, OpenStreetMap)"
+	},
+	"DIRECTORIES_LIST_OWNER_ENTRY": {
+		"fr": "Afficher la fiche de l'organisation dans la liste",
+		"en": "Show the organization's entry in the list"
+	},
+	"DIRECTORIES_LOAD_FAILED": {
+		"fr": "Impossible de charger les annuaires.",
+		"en": "Directories could not be loaded."
+	},
+	"DIRECTORIES_MAIN_BADGE": {
+		"fr": "Annuaire du site",
+		"en": "Site directory"
+	},
+	"DIRECTORIES_MAIN_PUBLIC": {
+		"fr": "Annuaire principal du site : toujours public.",
+		"en": "This site's main directory: always public."
+	},
+	"DIRECTORIES_MINIMUM_ROLE": {
+		"fr": "Visible par",
+		"en": "Visible to"
+	},
+	"DIRECTORIES_MINIMUM_ROLE_EVERYONE": {
+		"fr": "Tout le monde",
+		"en": "Everyone"
+	},
+	"DIRECTORIES_MINIMUM_ROLE_HINT": {
+		"fr": "Les personnes en dessous de ce rôle ne voient pas cet annuaire, ni sur le site ni par l'API.",
+		"en": "People below this role cannot see this directory, on the site or through the API."
+	},
+	"DIRECTORIES_NAV": {
+		"fr": "Annuaires",
+		"en": "Directories"
+	},
+	"DIRECTORIES_NOT_FOUND": {
+		"fr": "Cet annuaire n'existe pas pour ce site.",
+		"en": "This directory does not exist for this site."
+	},
+	"DIRECTORIES_NO_OWNER": {
+		"fr": "Aucune organisation n'est rattachée à cet annuaire : ce réglage est sans effet.",
+		"en": "No organization is attached to this directory: this setting has no effect."
+	},
+	"DIRECTORIES_OWNER": {
+		"fr": "Organisation : «label»",
+		"en": "Organization: «label»"
+	},
+	"DIRECTORIES_QUALITY_BOX": {
+		"fr": "Afficher « À corriger sur cette fiche » en mode édition",
+		"en": "Show « To fix on this entry » in edit mode"
+	},
+	"DIRECTORIES_QUALITY_BOX_ADMINISTRATOR": {
+		"fr": "Administrateurs et plus",
+		"en": "Administrators and up"
+	},
+	"DIRECTORIES_QUALITY_BOX_HINT": {
+		"fr": "Cochez la case pour choisir qui voit ce que la fiche a de manquant.",
+		"en": "Tick the box to choose who sees what the entry is missing."
+	},
+	"DIRECTORIES_QUALITY_BOX_OWNER": {
+		"fr": "Propriétaire ou créateur de la fiche, et plus",
+		"en": "The entry's owner or creator, and up"
+	},
+	"DIRECTORIES_QUALITY_BOX_SUPERUSER": {
+		"fr": "Superutilisateurs seulement",
+		"en": "Superusers only"
+	},
+	"DIRECTORIES_QUALITY_BOX_WHO": {
+		"fr": "Visible dans la fiche par",
+		"en": "Shown on the entry to"
+	},
+	"DIRECTORIES_SAVE_FAILED": {
+		"fr": "L'enregistrement a échoué. Réessayez plus tard.",
+		"en": "Saving failed. Try again later."
+	},
+	"DIRECTORIES_TITLE": {
+		"fr": "Annuaires",
+		"en": "Directories"
+	},
+	"DIRECTORIES_TITLE_FIELD": {
+		"fr": "Titre de la page",
+		"en": "Page title"
+	},
+	"DIRECTORIES_TITLE_HINT": {
+		"fr": "Le titre et l'intitulé de la page de cet annuaire. Vide : le nom de l'annuaire est utilisé.",
+		"en": "The title and heading of this directory's page. Empty: the directory's name is used."
+	},
+	"DIRECTORIES_TITLE_SAVE": {
+		"fr": "Enregistrer",
+		"en": "Save"
+	},
+	"DIRECTORY_ACCESS_ANYONE": {
+		"fr": "Accès direct",
+		"en": "Direct access"
+	},
+	"DIRECTORY_ACCESS_PROFESSIONALS": {
+		"fr": "Réservé aux professionnels",
+		"en": "Professionals only"
+	},
+	"DIRECTORY_ACCESS_REFERRAL": {
+		"fr": "Sur adressage médical",
+		"en": "With a medical referral"
+	},
+	"DIRECTORY_AGE_FROM": {
+		"fr": "À partir de «min» ans",
+		"en": "From «min» years old"
+	},
+	"DIRECTORY_AGE_RANGE": {
+		"fr": "De «min» à «max» ans",
+		"en": "From «min» to «max» years old"
+	},
+	"DIRECTORY_AGE_UP_TO": {
+		"fr": "Jusqu'à «max» ans",
+		"en": "Up to «max» years old"
+	},
+	"DIRECTORY_AUDIENCE_CAREGIVERS": {
+		"fr": "Aidants",
+		"en": "Caregivers"
+	},
+	"DIRECTORY_AUDIENCE_LGBTQIA": {
+		"fr": "LGBTQIA+",
+		"en": "LGBTQIA+"
+	},
+	"DIRECTORY_AUDIENCE_MEN": {
+		"fr": "Hommes",
+		"en": "Men"
+	},
+	"DIRECTORY_AUDIENCE_OLDER_ADULTS": {
+		"fr": "Personnes âgées",
+		"en": "Older adults"
+	},
+	"DIRECTORY_AUDIENCE_PARENTS": {
+		"fr": "Parents",
+		"en": "Parents"
+	},
+	"DIRECTORY_AUDIENCE_STUDENTS": {
+		"fr": "Étudiants",
+		"en": "Students"
+	},
+	"DIRECTORY_AUDIENCE_WOMEN": {
+		"fr": "Femmes",
+		"en": "Women"
+	},
+	"DIRECTORY_CARE_EMERGENCY": {
+		"fr": "Urgence",
+		"en": "Emergency"
+	},
+	"DIRECTORY_CARE_PREVENTION": {
+		"fr": "Prévention",
+		"en": "Prevention"
+	},
+	"DIRECTORY_CARE_PRIMARY": {
+		"fr": "Premier recours",
+		"en": "Primary care"
+	},
+	"DIRECTORY_CARE_SECONDARY": {
+		"fr": "Deuxième recours",
+		"en": "Secondary care"
+	},
+	"DIRECTORY_CARE_STEP_EMERGENCY": {
+		"fr": "Urgences",
+		"en": "Emergency"
+	},
+	"DIRECTORY_CARE_STEP_PREVENTION": {
+		"fr": "Prévention",
+		"en": "Prevention"
+	},
+	"DIRECTORY_CARE_STEP_PRIMARY": {
+		"fr": "1er recours",
+		"en": "Primary"
+	},
+	"DIRECTORY_CARE_STEP_SECONDARY": {
+		"fr": "2e recours",
+		"en": "Secondary"
+	},
+	"DIRECTORY_CARE_STEP_TERTIARY": {
+		"fr": "3e recours",
+		"en": "Tertiary"
+	},
+	"DIRECTORY_CARE_TERTIARY": {
+		"fr": "Troisième recours",
+		"en": "Tertiary care"
+	},
+	"DIRECTORY_CONCERN_PLACEHOLDER": {
+		"fr": "Situation ou pathologie du patient...",
+		"en": "The patient's situation or condition..."
+	},
+	"DIRECTORY_CONCERN_SEE_ALSO": {
+		"fr": "Voir aussi",
+		"en": "See also"
+	},
+	"DIRECTORY_ENTRY_ACCESS": {
+		"fr": "Accès",
+		"en": "Access"
+	},
+	"DIRECTORY_ENTRY_CARE_PATH": {
+		"fr": "Parcours de soins",
+		"en": "Care pathway"
+	},
+	"DIRECTORY_ENTRY_COVERAGE": {
+		"fr": "Zone couverte",
+		"en": "Area covered"
+	},
+	"DIRECTORY_ENTRY_MANAGES": {
+		"fr": "Prend en charge",
+		"en": "Deals with"
+	},
+	"DIRECTORY_ENTRY_OFFERS": {
+		"fr": "Propose",
+		"en": "Offers"
+	},
+	"DIRECTORY_ENTRY_PORTEUR": {
+		"fr": "Établissement porteur",
+		"en": "Run by"
+	},
+	"DIRECTORY_ENTRY_PUBLIC": {
+		"fr": "Public",
+		"en": "Who it is for"
+	},
+	"DIRECTORY_ENTRY_SERVICES": {
+		"fr": "Services",
+		"en": "Services"
+	},
+	"DIRECTORY_FACET_ACCESS": {
+		"fr": "Qui peut les contacter",
+		"en": "Who can contact them"
+	},
+	"DIRECTORY_FACET_AGE": {
+		"fr": "Âge",
+		"en": "Age"
+	},
+	"DIRECTORY_FACET_AGE_ALL": {
+		"fr": "Tous âges",
+		"en": "Any age"
+	},
+	"DIRECTORY_FACET_AGE_BAND": {
+		"fr": "«min»–«max» ans",
+		"en": "«min»–«max» years"
+	},
+	"DIRECTORY_FACET_AGE_CLEAR": {
+		"fr": "Effacer l'âge",
+		"en": "Clear the age"
+	},
+	"DIRECTORY_FACET_AGE_EXACT": {
+		"fr": "«age» ans",
+		"en": "«age» years old"
+	},
+	"DIRECTORY_FACET_AGE_FROM": {
+		"fr": "«min» ans et +",
+		"en": "«min»+ years"
+	},
+	"DIRECTORY_FACET_AGE_UNIT": {
+		"fr": "ans",
+		"en": "years"
+	},
+	"DIRECTORY_FACET_ANONYMOUS": {
+		"fr": "Anonyme",
+		"en": "Anonymous"
+	},
+	"DIRECTORY_FACET_AUDIENCES": {
+		"fr": "Public",
+		"en": "Audience"
+	},
+	"DIRECTORY_FACET_CARE_LEVELS": {
+		"fr": "Niveau de recours",
+		"en": "Level of care"
+	},
+	"DIRECTORY_FACET_FREE": {
+		"fr": "Gratuit",
+		"en": "Free"
+	},
+	"DIRECTORY_FACET_MODES": {
+		"fr": "Comment les joindre",
+		"en": "How to reach them"
+	},
+	"DIRECTORY_MODE_ADMISSION": {
+		"fr": "Sur admission",
+		"en": "On admission"
+	},
+	"DIRECTORY_MODE_APPOINTMENT": {
+		"fr": "Sur rendez-vous",
+		"en": "By appointment"
+	},
+	"DIRECTORY_MODE_HOME_VISIT": {
+		"fr": "À domicile",
+		"en": "Home visits"
+	},
+	"DIRECTORY_MODE_ONLINE": {
+		"fr": "En ligne",
+		"en": "Online"
+	},
+	"DIRECTORY_MODE_PHONE": {
+		"fr": "Téléphone",
+		"en": "Phone"
+	},
+	"DIRECTORY_MODE_TELEEXPERTISE": {
+		"fr": "Téléexpertise",
+		"en": "Teleexpertise"
+	},
+	"DIRECTORY_MODE_WALK_IN": {
+		"fr": "Sans rendez-vous",
+		"en": "Walk-in"
+	},
+	"DIRECTORY_OFFER_ACCOMPANIMENT": {
+		"fr": "Accompagnement",
+		"en": "Support"
+	},
+	"DIRECTORY_OFFER_ADVOCACY": {
+		"fr": "Défense des droits",
+		"en": "Advocacy"
+	},
+	"DIRECTORY_OFFER_ASSESSMENT": {
+		"fr": "Évaluation",
+		"en": "Assessment"
+	},
+	"DIRECTORY_OFFER_CONSULTATION": {
+		"fr": "Consultation",
+		"en": "Consultation"
+	},
+	"DIRECTORY_OFFER_COORDINATION": {
+		"fr": "Coordination",
+		"en": "Coordination"
+	},
+	"DIRECTORY_OFFER_DAY_HOSPITALISATION": {
+		"fr": "Hospitalisation de jour",
+		"en": "Day hospitalisation"
+	},
+	"DIRECTORY_OFFER_FULL_TIME_HOSPITALISATION": {
+		"fr": "Hospitalisation complète",
+		"en": "Full-time hospitalisation"
+	},
+	"DIRECTORY_OFFER_HARM_REDUCTION": {
+		"fr": "Réduction des risques",
+		"en": "Harm reduction"
+	},
+	"DIRECTORY_OFFER_INFORMATION": {
+		"fr": "Information",
+		"en": "Information"
+	},
+	"DIRECTORY_OFFER_LISTENING": {
+		"fr": "Écoute",
+		"en": "Listening"
+	},
+	"DIRECTORY_OFFER_ORIENTATION": {
+		"fr": "Orientation",
+		"en": "Guidance"
+	},
+	"DIRECTORY_OFFER_PEER_SUPPORT": {
+		"fr": "Entraide",
+		"en": "Peer support"
+	},
+	"DIRECTORY_OFFER_PSYCHOTHERAPY": {
+		"fr": "Psychothérapie",
+		"en": "Psychotherapy"
+	},
+	"DIRECTORY_OFFER_SCREENING": {
+		"fr": "Dépistage",
+		"en": "Screening"
+	},
+	"DIRECTORY_OFFER_SUPPORT_GROUP": {
+		"fr": "Groupe de parole",
+		"en": "Support group"
+	},
+	"DIRECTORY_OFFER_THERAPEUTIC_EDUCATION": {
+		"fr": "Éducation thérapeutique",
+		"en": "Patient education"
+	},
+	"DIRECTORY_OFFER_TRAINING": {
+		"fr": "Formation",
+		"en": "Training"
+	},
+	"DIRECTORY_TYPES_ADD": {
+		"fr": "Ajouter",
+		"en": "Add"
+	},
+	"DIRECTORY_TYPES_ALL": {
+		"fr": "Toutes les catégories sont proposées.",
+		"en": "Every category is offered."
+	},
+	"DIRECTORY_TYPES_EDIT": {
+		"fr": "Modifier les catégories",
+		"en": "Edit categories"
+	},
+	"DIRECTORY_TYPES_HELP": {
+		"fr": "À la création d'une fiche, seules ces catégories sont proposées.",
+		"en": "When an entry is created, only these categories are offered."
+	},
+	"DIRECTORY_TYPES_REMOVE": {
+		"fr": "Retirer «label»",
+		"en": "Remove «label»"
+	},
+	"DIRECTORY_TYPES_REMOVE_ALL": {
+		"fr": "Retirer toutes les catégories",
+		"en": "Remove all categories"
+	},
+	"DIRECTORY_TYPES_REMOVE_ALL_CONFIRM": {
+		"fr": "Retirer toutes les catégories ? Toutes seront de nouveau proposées à la création d'une fiche.",
+		"en": "Remove all categories? Every one will be offered again when an entry is created."
+	},
+	"DIRECTORY_TYPES_TITLE": {
+		"fr": "Catégories proposées",
+		"en": "Offered categories"
+	},
+	"EATING": {
+		"fr": "Alimentation",
+		"en": "Eating"
+	},
+	"EDIT": {
+		"fr": "Modifier",
+		"en": "Edit"
+	},
+	"EDIT_MODE_DISABLE": {
+		"fr": "Quitter le mode édition",
+		"en": "Leave edit mode"
+	},
+	"EDIT_MODE_ENABLE": {
+		"fr": "Activer le mode édition",
+		"en": "Enable edit mode"
+	},
+	"EDIT_MODE_TOGGLE": {
+		"fr": "Mode édition",
+		"en": "Edit mode"
+	},
+	"EFFECTOR_EDIT_PERSON": {
+		"fr": "Modifier la personne",
+		"en": "Edit the person"
+	},
+	"EFFECTOR_GENDER_F": {
+		"fr": "Féminin",
+		"en": "Feminine"
+	},
+	"EFFECTOR_GENDER_LABEL": {
+		"fr": "Genre grammatical",
+		"en": "Grammatical gender"
+	},
+	"EFFECTOR_GENDER_M": {
+		"fr": "Masculin",
+		"en": "Masculine"
+	},
+	"EFFECTOR_GENDER_SHOWN": {
+		"fr": "Sur la fiche : «label»",
+		"en": "On the entry page: «label»"
+	},
+	"EFFECTOR_GENDER_WHY": {
+		"fr": "Pour écrire correctement la profession sur la fiche : «feminine» ou «masculine».",
+		"en": "To write the profession correctly on the entry page: «feminine» or «masculine»."
+	},
+	"EFFECTOR_GENDER_WHY_GENERIC": {
+		"fr": "Pour écrire correctement la profession sur la fiche.",
+		"en": "To write the profession correctly on the entry page."
+	},
+	"EFFECTOR_GENDER_WHY_SAME": {
+		"fr": "Pour accorder ce qui désigne cette personne : une «word» ou un «word».",
+		"en": "For the words that refer to this person: une «word» or un «word»."
+	},
+	"EFFECTOR_TYPE_COL_ACTIONS": {
+		"fr": "Actions",
+		"en": "Actions"
+	},
+	"EFFECTOR_TYPE_COL_LABEL": {
+		"fr": "Libellé",
+		"en": "Label"
+	},
+	"EFFECTOR_TYPE_COL_LABELS": {
+		"fr": "Labels",
+		"en": "Labels"
+	},
+	"EFFECTOR_TYPE_COL_NAME": {
+		"fr": "Nom",
+		"en": "Name"
+	},
+	"EFFECTOR_TYPE_COL_PARENT": {
+		"fr": "Parent",
+		"en": "Parent"
+	},
+	"EFFECTOR_TYPE_COL_SYNONYMS": {
+		"fr": "Synonymes",
+		"en": "Synonyms"
+	},
+	"EFFECTOR_TYPE_CONCEPT": {
+		"fr": "Concept",
+		"en": "Concept"
+	},
+	"EFFECTOR_TYPE_CREATE": {
+		"fr": "Créer un type d'effecteur",
+		"en": "Create effector type"
+	},
+	"EFFECTOR_TYPE_DEFINITION": {
+		"fr": "Définition",
+		"en": "Definition"
+	},
+	"EFFECTOR_TYPE_DELETE": {
+		"fr": "Supprimer le type d'effecteur",
+		"en": "Delete effector type"
+	},
+	"EFFECTOR_TYPE_DELETE_CONFIRM": {
+		"fr": "Êtes-vous sûr de vouloir supprimer le type d'effecteur",
+		"en": "Are you sure you want to delete the effector type"
+	},
+	"EFFECTOR_TYPE_EDIT": {
+		"fr": "Modifier le type d'effecteur",
+		"en": "Edit effector type"
+	},
+	"EFFECTOR_TYPE_MESH_UNIQUE_ID": {
+		"fr": "Identifiant unique MeSH",
+		"en": "MeSH unique ID"
+	},
+	"EFFECTOR_TYPE_NO_PARENT": {
+		"fr": "Aucun parent",
+		"en": "No parent"
+	},
+	"EFFECTOR_TYPE_PARENT_PLACEHOLDER": {
+		"fr": "Sélectionner un parent...",
+		"en": "Select a parent..."
+	},
+	"EFFECTOR_TYPE_SLUG": {
+		"fr": "Permalien",
+		"en": "Slug"
+	},
+	"EFFECTOR_TYPE_TITLE": {
+		"fr": "Types d'effecteur",
+		"en": "Effector types"
+	},
+	"EMAILADDRESS": {
+		"fr": "Adresse e-mail",
+		"en": "Email address"
+	},
+	"EMAIL_ERROR_INVALID_REQUEST": {
+		"fr": "Le service d’envoi a refusé ce message, le plus souvent à cause de l’adresse : corrigez-la avant de renvoyer.",
+		"en": "The mail service refused this message, most often because of the address: correct it before sending again."
+	},
+	"EMAIL_ERROR_INVALID_REQUEST_SHORT": {
+		"fr": "Adresse refusée",
+		"en": "Address refused"
+	},
+	"EMAIL_ERROR_MISCONFIGURED": {
+		"fr": "Problème de configuration de l’envoi de notre côté : tous les envois échouent tant qu’il n’est pas corrigé. Prévenez un super-administrateur.",
+		"en": "A problem with our mail configuration: every email will fail until it is fixed. Tell a superuser."
+	},
+	"EMAIL_ERROR_MISCONFIGURED_SHORT": {
+		"fr": "Configuration",
+		"en": "Configuration"
+	},
+	"EMAIL_ERROR_OUTCOME_UNKNOWN": {
+		"fr": "Pas de réponse du service d’envoi : l’e-mail est peut-être parti. Vérifiez auprès du destinataire avant de renvoyer.",
+		"en": "No answer from the mail service: the email may have left. Check with the recipient before sending again."
+	},
+	"EMAIL_ERROR_OUTCOME_UNKNOWN_SHORT": {
+		"fr": "Issue inconnue",
+		"en": "Outcome unknown"
+	},
+	"EMAIL_ERROR_PROVIDER_UNAVAILABLE": {
+		"fr": "Le service d’envoi était indisponible : renvoyez plus tard.",
+		"en": "The mail service was unavailable: send it again later."
+	},
+	"EMAIL_ERROR_PROVIDER_UNAVAILABLE_SHORT": {
+		"fr": "Service indisponible",
+		"en": "Service unavailable"
+	},
+	"EMAIL_ERROR_RATE_LIMITED": {
+		"fr": "Trop d’envois en même temps : renvoyez plus tard.",
+		"en": "Too many emails at once: send it again later."
+	},
+	"EMAIL_ERROR_RATE_LIMITED_SHORT": {
+		"fr": "Trop d’envois",
+		"en": "Too many emails"
+	},
+	"EMAIL_ERROR_UNREACHABLE": {
+		"fr": "Le service d’envoi n’a pas pu être joint, rien n'est parti : renvoyez plus tard.",
+		"en": "The mail service could not be reached, nothing left: send it again later."
+	},
+	"EMAIL_ERROR_UNREACHABLE_SHORT": {
+		"fr": "Service injoignable",
+		"en": "Service unreachable"
+	},
+	"EMAIL_IMAGE_ADD": {
+		"fr": "Ajouter une image",
+		"en": "Add an image"
+	},
+	"EMAIL_IMAGE_ALT": {
+		"fr": "Description (texte alternatif)",
+		"en": "Description (alt text)"
+	},
+	"EMAIL_IMAGE_ALT_HINT": {
+		"fr": "Lue aux personnes malvoyantes, et affichée quand la messagerie bloque les images.",
+		"en": "Read out to visually impaired people, and shown when the mail client blocks images."
+	},
+	"EMAIL_IMAGE_COPY_HTML": {
+		"fr": "Copier <img>",
+		"en": "Copy <img>"
+	},
+	"EMAIL_IMAGE_COPY_MJML": {
+		"fr": "Copier <mj-image>",
+		"en": "Copy <mj-image>"
+	},
+	"EMAIL_IMAGE_COPY_URL": {
+		"fr": "Copier l'adresse",
+		"en": "Copy the address"
+	},
+	"EMAIL_IMAGE_DELETE_CONFIRM_TEXT": {
+		"fr": "Les e-mails déjà envoyés qui utilisent cette image ne l'afficheront plus. Cette action est irréversible.",
+		"en": "Emails already sent that use this image will no longer show it. This cannot be undone."
+	},
+	"EMAIL_IMAGE_DELETE_CONFIRM_TITLE": {
+		"fr": "Supprimer cette image ?",
+		"en": "Delete this image?"
+	},
+	"EMAIL_IMAGE_DIMENSIONS": {
+		"fr": "«width» × «height» px · «size»",
+		"en": "«width» × «height» px · «size»"
+	},
+	"EMAIL_IMAGE_EDIT": {
+		"fr": "Renommer ou décrire",
+		"en": "Rename or describe"
+	},
+	"EMAIL_IMAGE_EMPTY": {
+		"fr": "Aucune image pour l'instant.",
+		"en": "No images yet."
+	},
+	"EMAIL_IMAGE_ERROR_NAME_REQUIRED": {
+		"fr": "Le nom est obligatoire.",
+		"en": "A name is required."
+	},
+	"EMAIL_IMAGE_ERROR_NAME_TAKEN": {
+		"fr": "Une autre image porte déjà ce nom.",
+		"en": "Another image already has this name."
+	},
+	"EMAIL_IMAGE_ERROR_NOT_AN_IMAGE": {
+		"fr": "Ce fichier n'est pas une image valide.",
+		"en": "This file is not a valid image."
+	},
+	"EMAIL_IMAGE_ERROR_TOO_LARGE": {
+		"fr": "Fichier trop volumineux (5 Mo maximum).",
+		"en": "File too large (5 MB at most)."
+	},
+	"EMAIL_IMAGE_ERROR_UNKNOWN": {
+		"fr": "L'opération a échoué. Réessayez plus tard.",
+		"en": "The operation failed. Try again later."
+	},
+	"EMAIL_IMAGE_ERROR_UNSUPPORTED_TYPE": {
+		"fr": "Format non pris en charge : utilisez JPEG, PNG ou GIF. Le WebP ne s'affiche pas dans Outlook.",
+		"en": "Unsupported format: use JPEG, PNG or GIF. WebP does not show in Outlook."
+	},
+	"EMAIL_IMAGE_FORMATS": {
+		"fr": "JPEG, PNG ou GIF, 5 Mo maximum.",
+		"en": "JPEG, PNG or GIF, 5 MB at most."
+	},
+	"EMAIL_IMAGE_INTRO": {
+		"fr": "Les images de vos e-mails sont hébergées sur votre site. Copiez leur adresse dans votre modèle avant de le compiler.",
+		"en": "Your emails' images are hosted on your site. Copy their address into your template before compiling it."
+	},
+	"EMAIL_IMAGE_NAME": {
+		"fr": "Nom",
+		"en": "Name"
+	},
+	"EMAIL_IMAGE_SAVE": {
+		"fr": "Enregistrer",
+		"en": "Save"
+	},
+	"EMAIL_IMAGE_TITLE": {
+		"fr": "Images",
+		"en": "Images"
+	},
+	"EMAIL_IMAGE_UPLOADED": {
+		"fr": "Image ajoutée",
+		"en": "Image added"
+	},
+	"EMAIL_IMAGE_UPLOADING": {
+		"fr": "Envoi en cours…",
+		"en": "Uploading…"
+	},
+	"EMAIL_TEMPLATE_BODY": {
+		"fr": "Contenu",
+		"en": "Content"
+	},
+	"EMAIL_TEMPLATE_BODY_HTML_HINT": {
+		"fr": "Collez le HTML compilé (par exemple la sortie de MJML), pas le code source MJML.",
+		"en": "Paste the compiled HTML (for example MJML's output), not the MJML source."
+	},
+	"EMAIL_TEMPLATE_BODY_TEXT": {
+		"fr": "Version texte (facultatif)",
+		"en": "Text version (optional)"
+	},
+	"EMAIL_TEMPLATE_BODY_TEXT_HINT": {
+		"fr": "Envoyée avec le HTML, pour les messageries qui ne l'affichent pas. Laissée vide, elle est générée à partir du HTML.",
+		"en": "Sent with the HTML, for mail clients that do not show it. Left empty, it is generated from the HTML."
+	},
+	"EMAIL_TEMPLATE_FAILED": {
+		"fr": "L'opération a échoué. Réessayez plus tard.",
+		"en": "The operation failed. Try again later."
+	},
+	"EMAIL_TEMPLATE_FORMAT": {
+		"fr": "Format",
+		"en": "Format"
+	},
+	"EMAIL_TEMPLATE_FORMAT_HTML": {
+		"fr": "HTML",
+		"en": "HTML"
+	},
+	"EMAIL_TEMPLATE_FORMAT_TEXT": {
+		"fr": "Texte brut",
+		"en": "Plain text"
+	},
+	"EMAIL_TEMPLATE_IMPORT_FAILED": {
+		"fr": "Le fichier n'a pas pu être lu.",
+		"en": "The file could not be read."
+	},
+	"EMAIL_TEMPLATE_IMPORT_FILE": {
+		"fr": "Importer un fichier HTML",
+		"en": "Import an HTML file"
+	},
+	"EMAIL_TEMPLATE_INTRO": {
+		"fr": "Le message envoyé aux personnes que vous invitez à rejoindre le site. Les champs sont remplacés au moment de l'envoi.",
+		"en": "The message sent to the people you invite to join the site. Fields are replaced when it is sent."
+	},
+	"EMAIL_TEMPLATE_LOAD_FAILED": {
+		"fr": "Le modèle n'a pas pu être chargé.",
+		"en": "The template could not be loaded."
+	},
+	"EMAIL_TEMPLATE_NAV": {
+		"fr": "Modèle d'invitation",
+		"en": "Invitation template"
+	},
+	"EMAIL_TEMPLATE_PLACEHOLDERS": {
+		"fr": "Champs disponibles",
+		"en": "Available fields"
+	},
+	"EMAIL_TEMPLATE_PLACEHOLDERS_HINT": {
+		"fr": "Cliquez sur un champ pour le copier.",
+		"en": "Click a field to copy it."
+	},
+	"EMAIL_TEMPLATE_PLACEHOLDER_contact_url": {
+		"fr": "Lien vers la page de contact",
+		"en": "Link to the contact page"
+	},
+	"EMAIL_TEMPLATE_PLACEHOLDER_invitee_email": {
+		"fr": "Adresse e-mail de la personne invitée",
+		"en": "Invitee's email address"
+	},
+	"EMAIL_TEMPLATE_PLACEHOLDER_invitee_name": {
+		"fr": "Nom de la personne invitée (peut être vide)",
+		"en": "Invitee's name (may be empty)"
+	},
+	"EMAIL_TEMPLATE_PLACEHOLDER_organization_name": {
+		"fr": "Nom de votre organisation",
+		"en": "Your organization's name"
+	},
+	"EMAIL_TEMPLATE_PLACEHOLDER_organization_short_name": {
+		"fr": "Nom court de votre organisation (le nom complet s'il n'y en a pas)",
+		"en": "Your organization's short name (the full name if it has none)"
+	},
+	"EMAIL_TEMPLATE_PLACEHOLDER_signin_url": {
+		"fr": "Lien vers la page de connexion",
+		"en": "Link to the sign-in page"
+	},
+	"EMAIL_TEMPLATE_PLACEHOLDER_site_name": {
+		"fr": "Nom du site, sans https://",
+		"en": "Site name, without https://"
+	},
+	"EMAIL_TEMPLATE_PLACEHOLDER_site_url": {
+		"fr": "Adresse du site",
+		"en": "Site address"
+	},
+	"EMAIL_TEMPLATE_PREVIEW": {
+		"fr": "Aperçu",
+		"en": "Preview"
+	},
+	"EMAIL_TEMPLATE_PREVIEW_EMAIL": {
+		"fr": "Adresse e-mail de la personne invitée",
+		"en": "Invitee's email address"
+	},
+	"EMAIL_TEMPLATE_PREVIEW_FAILED": {
+		"fr": "L'aperçu n'a pas pu être généré.",
+		"en": "The preview could not be generated."
+	},
+	"EMAIL_TEMPLATE_PREVIEW_FRAME_TITLE": {
+		"fr": "Aperçu de l'e-mail",
+		"en": "Email preview"
+	},
+	"EMAIL_TEMPLATE_PREVIEW_HINT": {
+		"fr": "Le contenu ci-dessus, enregistré ou non, tel que le recevrait une personne fictive. Les liens pointent vers votre site.",
+		"en": "The content above, saved or not, as a made-up person would receive it. Links point to your site."
+	},
+	"EMAIL_TEMPLATE_PREVIEW_HTML_TAB": {
+		"fr": "HTML",
+		"en": "HTML"
+	},
+	"EMAIL_TEMPLATE_PREVIEW_NAME": {
+		"fr": "Nom de la personne invitée",
+		"en": "Invitee's name"
+	},
+	"EMAIL_TEMPLATE_PREVIEW_REFRESH": {
+		"fr": "Actualiser l'aperçu",
+		"en": "Refresh the preview"
+	},
+	"EMAIL_TEMPLATE_PREVIEW_SUBJECT": {
+		"fr": "Objet :",
+		"en": "Subject:"
+	},
+	"EMAIL_TEMPLATE_PREVIEW_TEXT_TAB": {
+		"fr": "Texte",
+		"en": "Text"
+	},
+	"EMAIL_TEMPLATE_PROBLEM_MISSING_SIGNIN_URL": {
+		"fr": "L'invitation doit contenir le lien de connexion «placeholder».",
+		"en": "The invitation must contain the sign-in link «placeholder»."
+	},
+	"EMAIL_TEMPLATE_PROBLEM_MJML": {
+		"fr": "Ceci est du code source MJML : collez le HTML compilé.",
+		"en": "This is MJML source: paste the compiled HTML."
+	},
+	"EMAIL_TEMPLATE_PROBLEM_REQUIRED": {
+		"fr": "Ce champ est obligatoire.",
+		"en": "This field is required."
+	},
+	"EMAIL_TEMPLATE_PROBLEM_SYNTAX": {
+		"fr": "Syntaxe invalide : «detail»",
+		"en": "Invalid syntax: «detail»"
+	},
+	"EMAIL_TEMPLATE_PROBLEM_UNKNOWN": {
+		"fr": "Modèle refusé : «detail»",
+		"en": "Template refused: «detail»"
+	},
+	"EMAIL_TEMPLATE_PROBLEM_UNKNOWN_PLACEHOLDER": {
+		"fr": "Champ(s) inconnu(s) : «names»",
+		"en": "Unknown field(s): «names»"
+	},
+	"EMAIL_TEMPLATE_READ_ONLY": {
+		"fr": "Seuls les super-administrateurs peuvent modifier ce modèle et ses images. Vous pouvez les consulter, copier leurs adresses et prévisualiser l'e-mail.",
+		"en": "Only super administrators may change this template and its images. You can view them, copy their addresses and preview the email."
+	},
+	"EMAIL_TEMPLATE_REQUIRED": {
+		"fr": "obligatoire",
+		"en": "required"
+	},
+	"EMAIL_TEMPLATE_RESET": {
+		"fr": "Revenir au modèle par défaut",
+		"en": "Go back to the default template"
+	},
+	"EMAIL_TEMPLATE_RESET_CONFIRM_TEXT": {
+		"fr": "Votre modèle personnalisé sera supprimé et les invitations seront de nouveau envoyées avec le modèle par défaut.",
+		"en": "Your custom template will be deleted and invitations will be sent with the default template again."
+	},
+	"EMAIL_TEMPLATE_RESET_DONE": {
+		"fr": "Modèle par défaut rétabli",
+		"en": "Default template restored"
+	},
+	"EMAIL_TEMPLATE_SAVE": {
+		"fr": "Enregistrer",
+		"en": "Save"
+	},
+	"EMAIL_TEMPLATE_SAVED": {
+		"fr": "Modèle enregistré",
+		"en": "Template saved"
+	},
+	"EMAIL_TEMPLATE_SOURCE_BUILTIN": {
+		"fr": "Modèle intégré",
+		"en": "Built-in template"
+	},
+	"EMAIL_TEMPLATE_SOURCE_DEFAULT": {
+		"fr": "Modèle par défaut",
+		"en": "Default template"
+	},
+	"EMAIL_TEMPLATE_SOURCE_ORGANIZATION": {
+		"fr": "Modèle personnalisé",
+		"en": "Custom template"
+	},
+	"EMAIL_TEMPLATE_SOURCE_SHARED_HINT": {
+		"fr": "Vous utilisez le modèle commun à toutes les organisations. En enregistrant, vous créez votre propre modèle : le modèle commun n'est pas modifié.",
+		"en": "You are using the template shared by every organization. Saving creates your own template; the shared one is not changed."
+	},
+	"EMAIL_TEMPLATE_SUBJECT": {
+		"fr": "Objet",
+		"en": "Subject"
+	},
+	"EMAIL_TEMPLATE_TITLE": {
+		"fr": "Modèle d'e-mail d'invitation",
+		"en": "Invitation email template"
+	},
+	"EMAIL_TEMPLATE_UNSAVED": {
+		"fr": "Modifications non enregistrées",
+		"en": "Unsaved changes"
+	},
+	"EMAIL_TEMPLATE_VALUE_EXAMPLE": {
+		"fr": "ex.",
+		"en": "e.g."
+	},
+	"EMAIL_TEMPLATE_VALUE_ON_SITE": {
+		"fr": "sur votre site :",
+		"en": "on your site:"
+	},
+	"ENTER_PASSWORD": {
+		"fr": "Entrer le mot de passe",
+		"en": "Enter password"
+	},
+	"ENTRIES": {
+		"fr": {
+			"0": "entrée",
+			"1": "entrée",
+			"2": "entrées"
+		},
+		"en": {
+			"0": "entries",
+			"1": "entry",
+			"2": "entries"
+		}
+	},
+	"ENTRY_ACCESS_EDIT": {
+		"fr": "Modifier la gratuité et l'anonymat",
+		"en": "Edit cost and anonymity"
+	},
+	"ENTRY_ACCESS_NO": {
+		"fr": "Non",
+		"en": "No"
+	},
+	"ENTRY_ACCESS_SAVE": {
+		"fr": "Enregistrer",
+		"en": "Save"
+	},
+	"ENTRY_ACCESS_SAVED": {
+		"fr": "Enregistré",
+		"en": "Saved"
+	},
+	"ENTRY_ACCESS_TITLE": {
+		"fr": "Gratuité et anonymat",
+		"en": "Free and anonymous"
+	},
+	"ENTRY_ACCESS_UNKNOWN": {
+		"fr": "Non précisé",
+		"en": "Not stated"
+	},
+	"ENTRY_ACCESS_YES": {
+		"fr": "Oui",
+		"en": "Yes"
+	},
+	"ENTRY_COVERAGE_EDIT": {
+		"fr": "Modifier la zone couverte",
+		"en": "Edit the area covered"
+	},
+	"ENTRY_COVERAGE_EMPTY": {
+		"fr": "Aucune zone : la fiche ne dit pas où elle répond.",
+		"en": "No area: the entry does not say where it answers."
+	},
+	"ENTRY_COVERAGE_NONE_FOUND": {
+		"fr": "Aucun lieu ne correspond.",
+		"en": "No place matches."
+	},
+	"ENTRY_COVERAGE_REMOVE": {
+		"fr": "Retirer «name»",
+		"en": "Remove «name»"
+	},
+	"ENTRY_COVERAGE_SAVE": {
+		"fr": "Enregistrer",
+		"en": "Save"
+	},
+	"ENTRY_COVERAGE_SAVED": {
+		"fr": "Enregistré",
+		"en": "Saved"
+	},
+	"ENTRY_COVERAGE_SEARCH": {
+		"fr": "Ajouter une commune, un département, une région ou la France",
+		"en": "Add a municipality, a department, a region or France"
+	},
+	"ENTRY_DELETE": {
+		"fr": "Supprimer l'entrée",
+		"en": "Delete entry"
+	},
+	"ENTRY_DELETE_CONFIRM": {
+		"fr": "Supprimer cette entrée de l'annuaire?",
+		"en": "Delete this entry from the directory?"
+	},
+	"ENTRY_DELETE_DESCRIPTION": {
+		"fr": "La fiche n'apparaîtra plus dans l'annuaire. Sa suppression n'entraîne pas la suppression de la personne ou de l'établissement. Les coordonnées sont également conservées. Vous pourrez recréer rapidement l'entrée en sélectionnant la même personne, la même catégorie et le même établissement dans l'interface de création.",
+		"en": "The entry will no longer appear in the directory. Deleting it does not delete the person or the facility. Contact details are also preserved. You can quickly recreate the entry by selecting the same person, category, and facility in the creation interface."
+	},
+	"ENTRY_DELETE_TITLE": {
+		"fr": "Suppression",
+		"en": "Deletion"
+	},
+	"ENTRY_DESCRIPTION_DIALOG_TITLE": {
+		"fr": "Présentation de la fiche",
+		"en": "Description of the entry"
+	},
+	"ENTRY_DESCRIPTION_EDIT": {
+		"fr": "Modifier la présentation",
+		"en": "Edit the description"
+	},
+	"ENTRY_DESCRIPTION_ERROR_FAILED": {
+		"fr": "L'enregistrement a échoué. Réessayez plus tard.",
+		"en": "Saving failed. Try again later."
+	},
+	"ENTRY_DESCRIPTION_ERROR_NOT_ALLOWED": {
+		"fr": "Vous ne pouvez pas modifier cette fiche.",
+		"en": "You may not edit this entry."
+	},
+	"ENTRY_DESCRIPTION_LABEL": {
+		"fr": "Ce que propose ce service, pour qui, à quelles conditions",
+		"en": "What this service offers, for whom, on what terms"
+	},
+	"ENTRY_DESCRIPTION_SAVE": {
+		"fr": "Enregistrer",
+		"en": "Save"
+	},
+	"ENTRY_DESCRIPTION_SAVED": {
+		"fr": "Présentation enregistrée",
+		"en": "Description saved"
+	},
+	"ENTRY_DESCRIPTION_TITLE": {
+		"fr": "Présentation",
+		"en": "About"
+	},
+	"ENTRY_DIRECTORIES": {
+		"fr": "Annuaires",
+		"en": "Directories"
+	},
+	"ENTRY_DIRECTORIES_NONE": {
+		"fr": "Aucun annuaire",
+		"en": "No directories"
+	},
+	"ENTRY_DIRECTORIES_REQUIRED": {
+		"fr": "Une entrée doit être rattachée à au moins un annuaire.",
+		"en": "An entry must be linked to at least one directory."
+	},
+	"ENTRY_INACTIVE": {
+		"fr": "Cette entrée est inactive",
+		"en": "This entry is inactive"
+	},
+	"ENTRY_IS_OWNER": {
+		"fr": "Propriétaire de l'entrée",
+		"en": "Owner of the entry"
+	},
+	"ENTRY_OFFERS_EDIT": {
+		"fr": "Modifier ce que propose la fiche",
+		"en": "Edit what the entry offers"
+	},
+	"ENTRY_OFFERS_SAVE": {
+		"fr": "Enregistrer",
+		"en": "Save"
+	},
+	"ENTRY_OFFERS_SAVED": {
+		"fr": "Enregistré",
+		"en": "Saved"
+	},
+	"ENTRY_OFFERS_TITLE": {
+		"fr": "Ce que propose la fiche",
+		"en": "What the entry offers"
+	},
+	"ENTRY_REACTIVATE": {
+		"fr": "Réactiver l'entrée",
+		"en": "Reactivate entry"
+	},
+	"ENTRY_REACTIVATE_CONFIRM": {
+		"fr": "Réactiver cette entrée dans l'annuaire?",
+		"en": "Reactivate this entry in the directory?"
+	},
+	"ENTRY_REACTIVATE_DESCRIPTION": {
+		"fr": "L'entrée apparaîtra de nouveau dans l'annuaire.",
+		"en": "The entry will appear again in the directory."
+	},
+	"ENTRY_REACTIVATE_TITLE": {
+		"fr": "Réactivation",
+		"en": "Reactivation"
+	},
+	"ENTRY_SLUG_CURRENT": {
+		"fr": "Adresse actuelle :",
+		"en": "Current address:"
+	},
+	"ENTRY_SLUG_EDIT": {
+		"fr": "Modifier l'adresse de la fiche",
+		"en": "Edit the entry's address"
+	},
+	"ENTRY_SLUG_ERROR_FAILED": {
+		"fr": "La modification a échoué. Réessayez plus tard.",
+		"en": "The change failed. Try again later."
+	},
+	"ENTRY_SLUG_ERROR_NOT_ALLOWED": {
+		"fr": "Vous ne pouvez pas modifier l'adresse de cette fiche.",
+		"en": "You may not change this entry's address."
+	},
+	"ENTRY_SLUG_LABEL": {
+		"fr": "Adresse web",
+		"en": "Web address"
+	},
+	"ENTRY_SLUG_REDIRECT": {
+		"fr": "L'ancienne adresse redirigera vers la nouvelle : les liens déjà partagés continueront de fonctionner.",
+		"en": "The old address will redirect to the new one: links already shared keep working."
+	},
+	"ENTRY_SLUG_SAVE": {
+		"fr": "Enregistrer",
+		"en": "Save"
+	},
+	"ENTRY_SLUG_SAVED": {
+		"fr": "Adresse modifiée",
+		"en": "Address changed"
+	},
+	"ENTRY_SLUG_TAKEN": {
+		"fr": "Cette adresse est déjà utilisée par une autre fiche.",
+		"en": "This address is already used by another entry."
+	},
+	"ENTRY_SLUG_TITLE": {
+		"fr": "Adresse de la fiche",
+		"en": "Entry address"
+	},
+	"ENTRY_TYPES_SHOW_ALL": {
+		"fr": "Afficher toutes les catégories",
+		"en": "Show every category"
+	},
+	"ENTRY_TYPE_EDIT": {
+		"fr": "Modifier la catégorie",
+		"en": "Change the category"
+	},
+	"ENTRY_TYPE_EDIT_ALTERNATIVE": {
+		"fr": "Pour la classer dans une autre catégorie, créez une nouvelle entrée avec le même établissement et la même personne, puis désactivez celle-ci.",
+		"en": "To list it under another category, create a new entry with the same facility and the same person, then deactivate this one."
+	},
+	"ENTRY_TYPE_EDIT_CURRENT": {
+		"fr": "Catégorie actuelle :",
+		"en": "Current category:"
+	},
+	"ENTRY_TYPE_EDIT_DEACTIVATE": {
+		"fr": "Puis désactivez cette entrée :",
+		"en": "Then deactivate this entry:"
+	},
+	"ENTRY_TYPE_EDIT_ERROR_DUPLICATE": {
+		"fr": "Une entrée existe déjà pour cette personne, dans cet établissement, avec cette catégorie.",
+		"en": "An entry already exists for this person, at this facility, with this category."
+	},
+	"ENTRY_TYPE_EDIT_ERROR_FAILED": {
+		"fr": "La modification a échoué. Réessayez plus tard.",
+		"en": "The change failed. Try again later."
+	},
+	"ENTRY_TYPE_EDIT_ERROR_MALFORMED": {
+		"fr": "Cette entrée est incohérente et ne peut pas être modifiée ici. Contactez un super-administrateur.",
+		"en": "This entry is inconsistent and cannot be changed here. Contact a super administrator."
+	},
+	"ENTRY_TYPE_EDIT_ERROR_SAME_TYPE": {
+		"fr": "C'est déjà la catégorie de cette entrée.",
+		"en": "This already is the entry's category."
+	},
+	"ENTRY_TYPE_EDIT_ERROR_UNKNOWN_TYPE": {
+		"fr": "Cette catégorie n'existe pas.",
+		"en": "This category does not exist."
+	},
+	"ENTRY_TYPE_EDIT_EXPIRED": {
+		"fr": "Cette entrée a été créée il y a plus de «days» jours : sa catégorie ne peut plus être modifiée.",
+		"en": "This entry was created more than «days» days ago: its category can no longer be changed."
+	},
+	"ENTRY_TYPE_EDIT_LOCKED": {
+		"fr": "La catégorie ne peut plus être modifiée",
+		"en": "The category can no longer be changed"
+	},
+	"ENTRY_TYPE_EDIT_NEW": {
+		"fr": "Nouvelle catégorie",
+		"en": "New category"
+	},
+	"ENTRY_TYPE_EDIT_NO_DATE": {
+		"fr": "La date de création de cette entrée n'est pas connue : seul un super-administrateur peut modifier sa catégorie.",
+		"en": "This entry's creation date is unknown: only a super administrator may change its category."
+	},
+	"ENTRY_TYPE_EDIT_RECREATE": {
+		"fr": "Créer une nouvelle entrée",
+		"en": "Create a new entry"
+	},
+	"ENTRY_TYPE_EDIT_SAVE": {
+		"fr": "Enregistrer",
+		"en": "Save"
+	},
+	"ENTRY_TYPE_EDIT_SAVED": {
+		"fr": "Catégorie modifiée",
+		"en": "Category changed"
+	},
+	"ENTRY_TYPE_EDIT_SEE_DUPLICATE": {
+		"fr": "Voir cette entrée",
+		"en": "See that entry"
+	},
+	"ENTRY_TYPE_EDIT_SLUG_NOTE": {
+		"fr": "L'adresse de la page va changer ; l'ancienne adresse redirigera vers la nouvelle.",
+		"en": "The page's address will change; the old address will redirect to the new one."
+	},
+	"ENTRY_TYPE_EDIT_TAGS_REMOVED": {
+		"fr": "Ces étiquettes ne correspondent pas à la nouvelle catégorie et seront retirées :",
+		"en": "These tags do not fit the new category and will be removed:"
+	},
+	"ENTRY_TYPE_NOT_OFFERED": {
+		"fr": "Cette catégorie n'est pas proposée dans cet annuaire.",
+		"en": "This category is not offered in this directory."
+	},
+	"ERROR": {
+		"fr": "Erreur",
+		"en": "Error"
+	},
+	"ERROR404_BACK": {
+		"fr": "Revenir en arrière",
+		"en": "Go back"
+	},
+	"ERROR404_DOESNOTEXIST": {
+		"fr": "La page que vous cherchez n'existe pas.",
+		"en": "The page you're looking for doesn't exist."
+	},
+	"ERROR404_HOME": {
+		"fr": "Retourner à l'accueil",
+		"en": "Go Home"
+	},
+	"ERROR404_OOPS": {
+		"fr": "Oups!",
+		"en": "Oops!"
+	},
+	"ERROR404_PAGENOTFOUND": {
+		"fr": "Page non trouvée.",
+		"en": "Page not found."
+	},
+	"ERROR_LOADING_USERS": {
+		"fr": "Impossible de charger les utilisateurs associés.",
+		"en": "Could not load the associated users."
+	},
+	"EXIT_FULLSCREEN": {
+		"fr": "Quitter le plein écran",
+		"en": "Exit fullscreen"
+	},
+	"FACILITIES_ALL": {
+		"fr": "Tous les établissements",
+		"en": "All facilities"
+	},
+	"FACILITIES_ALL_SITES": {
+		"fr": "Établissements de tous les sites",
+		"en": "Facilities from every site"
+	},
+	"FACILITY": {
+		"fr": {
+			"0": "établissement",
+			"1": "établissement",
+			"2": "établissements"
+		},
+		"en": {
+			"0": "facilities",
+			"1": "facility",
+			"2": "facilities"
+		}
+	},
+	"FACILITY_GEOCODER_NOTICE": {
+		"fr": "Cet outil sert à corriger une erreur de saisie sur le même établissement, pas à créer un nouvel établissement. Si une entrée a changé d'établissement, veuillez contacter un administrateur.",
+		"en": "This tool corrects an entry error on the same facility; it does not create a new facility. If an entry has moved to another facility, please contact an administrator."
+	},
+	"FACILITY_GPS_DIALOG_SAVE_ANYWAY": {
+		"fr": "Enregistrer sans position",
+		"en": "Save without a position"
+	},
+	"FACILITY_GPS_DIALOG_TEXT": {
+		"fr": "Sans coordonnées GPS, l'établissement n'apparaîtra sur aucune carte. Le géocodeur les remplit pour vous : saisissez le numéro et la voie, puis choisissez l'adresse proposée. À défaut, cliquez sur la carte pour placer l'établissement.",
+		"en": "Without GPS coordinates, the facility won't appear on any map. The geocoder fills them in for you: type the street number and name, then pick the suggested address. Otherwise, click the map to place the facility."
+	},
+	"FACILITY_GPS_DIALOG_TITLE": {
+		"fr": "Établissement sans position",
+		"en": "Facility without a position"
+	},
+	"FACILITY_GPS_DIALOG_USE_GEOCODER": {
+		"fr": "Utiliser le géocodeur",
+		"en": "Use the geocoder"
+	},
+	"FACILITY_GPS_FAR_FROM_COMMUNE": {
+		"fr": "Ce point est à «distance» km de «commune». Vérifiez la position : latitude et longitude ne sont-elles pas inversées ?",
+		"en": "This point is «distance» km from «commune». Check the position: are latitude and longitude swapped?"
+	},
+	"FACILITY_GPS_MISSING": {
+		"fr": "Position GPS manquante",
+		"en": "GPS position missing"
+	},
+	"FACILITY_GPS_MOVE_HINT": {
+		"fr": "Cliquez pour déplacer le repère",
+		"en": "Click to move the marker"
+	},
+	"FACILITY_GPS_PLACE_HINT": {
+		"fr": "Cliquez sur la carte pour placer l'établissement",
+		"en": "Click the map to place the facility"
+	},
+	"FACILITY_MAP_HINT_HOVER": {
+		"fr": "Survolez pour situer, cliquez pour ouvrir.",
+		"en": "Hover to locate, click to open."
+	},
+	"FACILITY_MAP_HINT_TOUCH": {
+		"fr": "Touchez pour situer, à nouveau pour ouvrir.",
+		"en": "Tap to locate, again to open."
+	},
+	"FACILITY_NAME_HINT_CLOSE": {
+		"fr": "Fermer l'aide",
+		"en": "Close the help"
+	},
+	"FACILITY_NAME_HINT_EXAMPLES_INTRO": {
+		"fr": "Même un cabinet sans nom officiel peut en recevoir un, par exemple :",
+		"en": "Even an office with no official name can be given one, for example:"
+	},
+	"FACILITY_NAME_HINT_EXAMPLE_1": {
+		"fr": "Cabinet médical des Lilas",
+		"en": "Cabinet médical des Lilas"
+	},
+	"FACILITY_NAME_HINT_EXAMPLE_2": {
+		"fr": "Centre de kinésithérapie du Parc",
+		"en": "Centre de kinésithérapie du Parc"
+	},
+	"FACILITY_NAME_HINT_EXAMPLE_3": {
+		"fr": "Cabinet du Dr Martin",
+		"en": "Cabinet du Dr Martin"
+	},
+	"FACILITY_NAME_HINT_NO_NAME": {
+		"fr": "Sans nom, l'adresse est composée de la catégorie et de la rue.",
+		"en": "Without a name, the address is made of the category and the street."
+	},
+	"FACILITY_NAME_HINT_TITLE": {
+		"fr": "Pourquoi donner un nom ?",
+		"en": "Why give it a name?"
+	},
+	"FACILITY_NAME_HINT_WHY": {
+		"fr": "Un nom aide à retrouver le lieu, et il sert d'adresse web à la page de l'établissement.",
+		"en": "A name helps people find the place, and it is the web address of the facility's page."
+	},
+	"FACILITY_NAME_PLACEHOLDER": {
+		"fr": "ex. Cabinet médical des Lilas",
+		"en": "e.g. Cabinet médical des Lilas"
+	},
+	"FACILITY_SLUG_STEP_HELP": {
+		"fr": "Elle est proposée à partir du nom, de la catégorie et de la personne : vous pouvez la modifier.",
+		"en": "It is proposed from the name, the category and the person: you can change it."
+	},
+	"FACILITY_SLUG_STEP_LABEL": {
+		"fr": "Adresse web de l'établissement",
+		"en": "Facility web address"
+	},
+	"FIELD_UPDATE_SUCCESS": {
+		"fr": "«fieldName» a été modifié avec succès.",
+		"en": "«fieldName» has been updated successfully."
+	},
+	"FILTER_ALL": {
+		"fr": "Tous",
+		"en": "All"
+	},
+	"FULLSCREEN": {
+		"fr": "Plein écran",
+		"en": "Fullscreen"
+	},
+	"GO_BACK": {
+		"fr": "Retour",
+		"en": "Back"
+	},
+	"HEALTHCARE_ACCESS": {
+		"fr": "accès aux soins",
+		"en": "healthcare access"
+	},
+	"HEALTH_EDUCATION": {
+		"fr": "éducation pour la santé",
+		"en": "health education"
+	},
+	"HEALTH_RECORD": {
+		"fr": "dossier patient",
+		"en": "health record"
+	},
+	"HEALTH_SERVICES": {
+		"fr": "offre de soins",
+		"en": "health services"
+	},
+	"HOME_COMMUNITY_TEXT": {
+		"fr": "Notre communauté professionnelle s'engage pour votre santé.",
+		"en": "Our professional community is committed to your health."
+	},
+	"HOME_COMMUNITY_TITLE": {
+		"fr": "Communauté",
+		"en": "Community"
+	},
+	"HOME_FOOTER_WIP": {
+		"fr": "Site en construction. Contacter le développeur:",
+		"en": "Website under construction. Contact the developer:"
+	},
+	"HOME_TEAM_TEXT": {
+		"fr": "Notre équipe pluriprofessionnelle s'engage pour votre santé et celle de vos proches.",
+		"en": "Our multidisciplinary team is committed to your health."
+	},
+	"HOME_TEAM_TITLE": {
+		"fr": "Équipe",
+		"en": "Team"
+	},
+	"HOME_TITLE": {
+		"fr": "Accueil",
+		"en": "Home"
+	},
+	"HOME_WELCOME": {
+		"fr": "Bienvenue dans",
+		"en": "Welcome to"
+	},
+	"IMAGE_ZOOM": {
+		"fr": "Agrandir l'image",
+		"en": "Enlarge the image"
+	},
+	"INACTIVE": {
+		"fr": "Inactive",
+		"en": "Inactive"
+	},
+	"INVITATION_SETTINGS_FAILED": {
+		"fr": "L’enregistrement a échoué.",
+		"en": "Saving failed."
+	},
+	"INVITATION_SETTINGS_RESEND_AFTER": {
+		"fr": "Délai avant relance, en jours",
+		"en": "Days before a reminder"
+	},
+	"INVITATION_SETTINGS_RESEND_AFTER_HINT": {
+		"fr": "Lors d’une relance, une invitation en attente n’est cochée d’office que si son dernier e-mail date d’au moins ce nombre de jours : on évite ainsi d’écrire de nouveau à quelqu’un qu’on vient de joindre.",
+		"en": "When sending reminders, a pending invitation is ticked by default only if its last email is at least this many days old, so someone just reached is not written to again."
+	},
+	"INVITATION_SETTINGS_SAVE": {
+		"fr": "Enregistrer",
+		"en": "Save"
+	},
+	"INVITATION_SETTINGS_SAVED": {
+		"fr": "Réglages enregistrés.",
+		"en": "Settings saved."
+	},
+	"INVITATION_SETTINGS_TITLE": {
+		"fr": "Réglages des invitations",
+		"en": "Invitation settings"
+	},
+	"INVITEES_FORBIDDEN_CONTACT": {
+		"fr": "Si vous pensez devoir y accéder, contactez un administrateur de l'organisation.",
+		"en": "If you believe you should have access, contact an administrator of the organization."
+	},
+	"INVITEES_FORBIDDEN_TEXT": {
+		"fr": "La gestion des invitations est réservée aux administrateurs de l'organisation. Votre compte ne dispose pas de ce niveau d'accès.",
+		"en": "Managing invitations is reserved for administrators of the organization. Your account does not have this level of access."
+	},
+	"INVITEES_FORBIDDEN_TITLE": {
+		"fr": "Page réservée aux administrateurs",
+		"en": "Page reserved for administrators"
+	},
+	"INVITEE_BACK_TO_LIST": {
+		"fr": "Retour aux invitations",
+		"en": "Back to invitations"
+	},
+	"INVITEE_CHECK_BANNER": {
+		"fr": {
+			"0": "0 adresse à vérifier",
+			"1": "1 adresse à vérifier",
+			"2": "2 adresses à vérifier"
+		},
+		"en": {
+			"0": "0 addresses to check",
+			"1": "1 address to check",
+			"2": "2 addresses to check"
+		}
+	},
+	"INVITEE_CHECK_BANNER_HINT": {
+		"fr": "Une adresse rejetée n’est plus réessayée automatiquement. Vérifiez-la auprès de la personne et corrigez-la depuis l’invitation.",
+		"en": "A rejected address is no longer retried automatically. Check it with the person and correct it from the invitation."
+	},
+	"INVITEE_CHECK_BANNER_SHOW": {
+		"fr": "Voir",
+		"en": "Show"
+	},
+	"INVITEE_COL_ACTIONS": {
+		"fr": "Actions",
+		"en": "Actions"
+	},
+	"INVITEE_COL_CREATED": {
+		"fr": "Création",
+		"en": "Created"
+	},
+	"INVITEE_COL_EMAIL": {
+		"fr": "Email",
+		"en": "Email"
+	},
+	"INVITEE_COL_EMAIL_DELIVERY": {
+		"fr": "Envoi",
+		"en": "Sending"
+	},
+	"INVITEE_COL_NAME": {
+		"fr": "Nom",
+		"en": "Name"
+	},
+	"INVITEE_COL_REDEEMED": {
+		"fr": "Utilisation",
+		"en": "Redeemed"
+	},
+	"INVITEE_COL_ROLE": {
+		"fr": "Rôle",
+		"en": "Role"
+	},
+	"INVITEE_COL_STATUS": {
+		"fr": "Statut",
+		"en": "Status"
+	},
+	"INVITEE_CREATE_BUTTON": {
+		"fr": "Créer une invitation",
+		"en": "Create an invitation"
+	},
+	"INVITEE_EMAIL_BOUNCED": {
+		"fr": "Adresse rejetée",
+		"en": "Address rejected"
+	},
+	"INVITEE_EMAIL_BOUNCED_HINT": {
+		"fr": "Le serveur du destinataire a refusé l’e-mail : l’adresse n’existe pas ou ne reçoit plus de courrier. Vérifiez-la avant de renvoyer.",
+		"en": "The recipient's server refused the email: the address does not exist or no longer receives mail. Check it before sending again."
+	},
+	"INVITEE_EMAIL_BOUNCED_SHORT": {
+		"fr": "Rejeté",
+		"en": "Bounced"
+	},
+	"INVITEE_EMAIL_COMPLAINED": {
+		"fr": "Signalé comme indésirable",
+		"en": "Reported as spam"
+	},
+	"INVITEE_EMAIL_COMPLAINED_HINT": {
+		"fr": "Le destinataire a classé l’e-mail en indésirable : il ne lui sera plus rien envoyé de la part de cette organisation.",
+		"en": "The recipient marked the email as spam: nothing more will be sent to them on behalf of this organization."
+	},
+	"INVITEE_EMAIL_COMPLAINED_SHORT": {
+		"fr": "Signalé",
+		"en": "Reported"
+	},
+	"INVITEE_EMAIL_DEFERRED": {
+		"fr": "Distribution retardée",
+		"en": "Delivery delayed"
+	},
+	"INVITEE_EMAIL_DEFERRED_HINT": {
+		"fr": "Le serveur du destinataire a différé la réception ; le service d’envoi réessaie.",
+		"en": "The recipient's server deferred it; the mail service is retrying."
+	},
+	"INVITEE_EMAIL_DEFERRED_SHORT": {
+		"fr": "Retardé",
+		"en": "Delayed"
+	},
+	"INVITEE_EMAIL_DELIVERED": {
+		"fr": "E-mail distribué",
+		"en": "Email delivered"
+	},
+	"INVITEE_EMAIL_DELIVERED_HINT": {
+		"fr": "Reçu par le serveur de messagerie du destinataire.",
+		"en": "Received by the recipient's mail server."
+	},
+	"INVITEE_EMAIL_DELIVERED_SHORT": {
+		"fr": "Distribué",
+		"en": "Delivered"
+	},
+	"INVITEE_EMAIL_DELIVERY": {
+		"fr": "E-mail d'invitation",
+		"en": "Invitation email"
+	},
+	"INVITEE_EMAIL_FAILED": {
+		"fr": "Échec de l'envoi",
+		"en": "Sending failed"
+	},
+	"INVITEE_EMAIL_FAILED_SHORT": {
+		"fr": "Échec",
+		"en": "Failed"
+	},
+	"INVITEE_EMAIL_QUEUED": {
+		"fr": "Envoi en cours",
+		"en": "Sending"
+	},
+	"INVITEE_EMAIL_QUEUED_SHORT": {
+		"fr": "En cours",
+		"en": "Sending"
+	},
+	"INVITEE_EMAIL_SEE_DETAIL": {
+		"fr": "voir le détail de l'invitation",
+		"en": "see the invitation's details"
+	},
+	"INVITEE_EMAIL_SENT": {
+		"fr": "E-mail envoyé",
+		"en": "Email sent"
+	},
+	"INVITEE_EMAIL_SENT_HINT": {
+		"fr": "Accepté par le service d'envoi ; sa réception dans la boîte du destinataire n'est pas vérifiée.",
+		"en": "Accepted by the mail service; arrival in the recipient's inbox is not checked."
+	},
+	"INVITEE_EMAIL_SENT_SHORT": {
+		"fr": "Envoyé",
+		"en": "Sent"
+	},
+	"INVITEE_EMAIL_SUPPRESSED": {
+		"fr": "Non envoyé (liste d’exclusion)",
+		"en": "Not sent (do-not-send list)"
+	},
+	"INVITEE_EMAIL_SUPPRESSED_HINT": {
+		"fr": "Cette adresse est sur la liste des adresses à ne plus contacter : aucun e-mail n’est parti.",
+		"en": "This address is on the list of addresses not to contact: no email was sent."
+	},
+	"INVITEE_EMAIL_SUPPRESSED_SHORT": {
+		"fr": "Non envoyé",
+		"en": "Not sent"
+	},
+	"INVITEE_EMAIL_TIMED_OUT": {
+		"fr": "Aucune confirmation d’envoi après 15 minutes : l’e-mail n’est probablement pas parti.",
+		"en": "No confirmation of sending after 15 minutes: the email most likely never left."
+	},
+	"INVITEE_EMAIL_UNKNOWN": {
+		"fr": "Aucun envoi enregistré",
+		"en": "No sending recorded"
+	},
+	"INVITEE_EMAIL_UNKNOWN_HINT": {
+		"fr": "Invitation créée avant le suivi des envois.",
+		"en": "Invitation created before sendings were tracked."
+	},
+	"INVITEE_EXPORT_SELECTION": {
+		"fr": {
+			"0": "Exporter 0 invitation",
+			"1": "Exporter 1 invitation",
+			"2": "Exporter 2 invitations"
+		},
+		"en": {
+			"0": "Export 0 invitations",
+			"1": "Export 1 invitation",
+			"2": "Export 2 invitations"
+		}
+	},
+	"INVITEE_FILTER_ACTIVE": {
+		"fr": "Actives",
+		"en": "Active"
+	},
+	"INVITEE_FILTER_ALL": {
+		"fr": "Toutes",
+		"en": "All"
+	},
+	"INVITEE_FILTER_CHECK": {
+		"fr": "À vérifier",
+		"en": "To check"
+	},
+	"INVITEE_FILTER_DISABLED": {
+		"fr": "Désactivées",
+		"en": "Disabled"
+	},
+	"INVITEE_FILTER_LABEL": {
+		"fr": "Filtrer par statut",
+		"en": "Filter by status"
+	},
+	"INVITEE_FILTER_USED": {
+		"fr": "Utilisées",
+		"en": "Used"
+	},
+	"INVITEE_PAGE_TITLE": {
+		"fr": "Invitations",
+		"en": "Invitations"
+	},
+	"INVITEE_REDEEMED_ON": {
+		"fr": "utilisée le",
+		"en": "redeemed on"
+	},
+	"INVITEE_RESEND": {
+		"fr": "Renvoyer l'invitation",
+		"en": "Send the invitation again"
+	},
+	"INVITEE_RESEND_ALREADY_QUEUED": {
+		"fr": "Un envoi est déjà en cours pour cette invitation.",
+		"en": "An email is already on its way for this invitation."
+	},
+	"INVITEE_RESEND_ANYWAY": {
+		"fr": "Renvoyer quand même",
+		"en": "Send anyway"
+	},
+	"INVITEE_RESEND_BATCH_RUNNING": {
+		"fr": "Un envoi groupé est déjà en cours : attendez qu’il se termine.",
+		"en": "A batch is already running: wait for it to finish."
+	},
+	"INVITEE_RESEND_CONFIRM_BUTTON": {
+		"fr": "Relancer",
+		"en": "Send reminders"
+	},
+	"INVITEE_RESEND_CONFIRM_COUNT": {
+		"fr": {
+			"0": "0 e-mail va partir.",
+			"1": "1 e-mail va partir.",
+			"2": "2 e-mails vont partir."
+		},
+		"en": {
+			"0": "0 emails will be sent.",
+			"1": "1 email will be sent.",
+			"2": "2 emails will be sent."
+		}
+	},
+	"INVITEE_RESEND_CONFIRM_EXCLUDED": {
+		"fr": {
+			"0": "0 invitation active ne recevra rien.",
+			"1": "1 invitation active ne recevra rien.",
+			"2": "2 invitations actives ne recevront rien."
+		},
+		"en": {
+			"0": "0 active invitations will receive nothing.",
+			"1": "1 active invitation will receive nothing.",
+			"2": "2 active invitations will receive nothing."
+		}
+	},
+	"INVITEE_RESEND_CONFIRM_PACE": {
+		"fr": "Les e-mails partent un par un : comptez quelques minutes. Vous pouvez quitter la page, la progression vous attendra dans la liste.",
+		"en": "The emails go one after another: allow a few minutes. You may leave the page; the progress will wait for you in the list."
+	},
+	"INVITEE_RESEND_CONFIRM_TITLE": {
+		"fr": "Relancer les invitations",
+		"en": "Send reminders"
+	},
+	"INVITEE_RESEND_DISABLED": {
+		"fr": "Cette invitation est désactivée : réactivez-la avant de la renvoyer.",
+		"en": "This invitation is deactivated: reactivate it before sending it again."
+	},
+	"INVITEE_RESEND_DONE": {
+		"fr": "Invitation renvoyée",
+		"en": "Invitation sent again"
+	},
+	"INVITEE_RESEND_FAILED": {
+		"fr": "Le renvoi a échoué. Réessayez plus tard.",
+		"en": "Sending again failed. Try again later."
+	},
+	"INVITEE_RESEND_MODE_BUTTON": {
+		"fr": "Relancer",
+		"en": "Send reminders"
+	},
+	"INVITEE_RESEND_MODE_HINT": {
+		"fr": "Les invitations relancées il y a moins de «days» jours restent décochées. Celles en cours d’envoi ou dont l’adresse est à vérifier ne peuvent pas être relancées d’ici.",
+		"en": "Invitations emailed less than «days» days ago stay unticked. Those with an email on its way or an address to check cannot be reminded from here."
+	},
+	"INVITEE_RESEND_MODE_TITLE": {
+		"fr": "Relancer les invitations en attente",
+		"en": "Remind pending invitations"
+	},
+	"INVITEE_RESEND_ONLY_EXCLUDED": {
+		"fr": "Voir seulement les non cochées",
+		"en": "Show only the unticked"
+	},
+	"INVITEE_RESEND_OPTED_OUT": {
+		"fr": "La personne a refusé les e-mails de cette organisation : l’invitation ne peut pas lui être renvoyée.",
+		"en": "The person refused this organization's emails: the invitation cannot be sent to them again."
+	},
+	"INVITEE_RESEND_REASON_ADDRESS": {
+		"fr": "Adresse à vérifier",
+		"en": "Address to check"
+	},
+	"INVITEE_RESEND_REASON_QUEUED": {
+		"fr": "Envoi en cours",
+		"en": "Email on its way"
+	},
+	"INVITEE_RESEND_REASON_RECENT": {
+		"fr": "Déjà envoyée",
+		"en": "Already sent"
+	},
+	"INVITEE_RESEND_REJECTED_CONFIRM": {
+		"fr": "Cette adresse a été rejetée le «date». Renvoyer quand même ?",
+		"en": "This address was rejected on «date». Send again anyway?"
+	},
+	"INVITEE_RESEND_REPORT": {
+		"fr": "Voir le rapport",
+		"en": "See the report"
+	},
+	"INVITEE_RESEND_RUNNING": {
+		"fr": "Relance en cours",
+		"en": "Reminder in progress"
+	},
+	"INVITEE_RESEND_SELECT": {
+		"fr": "Relancer «email»",
+		"en": "Remind «email»"
+	},
+	"INVITEE_RESEND_SEND": {
+		"fr": {
+			"0": "Renvoyer (0)",
+			"1": "Renvoyer (1)",
+			"2": "Renvoyer (2)"
+		},
+		"en": {
+			"0": "Send (0)",
+			"1": "Send (1)",
+			"2": "Send (2)"
+		}
+	},
+	"INVITEE_RESEND_START_FAILED": {
+		"fr": "La relance n’a pas pu démarrer. Réessayez plus tard.",
+		"en": "The reminder could not start. Try again later."
+	},
+	"INVITEE_RESEND_STOP": {
+		"fr": "Arrêter l’envoi",
+		"en": "Stop sending"
+	},
+	"INVITEE_RESEND_STOPPED": {
+		"fr": "Relance du «date» arrêtée après «processed» e-mails sur «total».",
+		"en": "Reminder of «date» stopped after «processed» emails of «total»."
+	},
+	"INVITEE_RESEND_SUMMARY": {
+		"fr": "Relance du «date» — envoyés : «sent» · ignorés : «skipped» · en échec : «failed»",
+		"en": "Reminder of «date» — sent: «sent» · skipped: «skipped» · failed: «failed»"
+	},
+	"INVITEE_RESEND_USED": {
+		"fr": "Cette invitation a déjà été utilisée.",
+		"en": "This invitation has already been used."
+	},
+	"INVITEE_SORT_CREATED_NEWEST": {
+		"fr": "Création — plus récentes d'abord",
+		"en": "Created — newest first"
+	},
+	"INVITEE_SORT_CREATED_OLDEST": {
+		"fr": "Création — plus anciennes d'abord",
+		"en": "Created — oldest first"
+	},
+	"INVITEE_SORT_REDEEMED_NEWEST": {
+		"fr": "Utilisation — plus récentes d'abord",
+		"en": "Redeemed — newest first"
+	},
+	"INVITEE_SORT_REDEEMED_OLDEST": {
+		"fr": "Utilisation — plus anciennes d'abord",
+		"en": "Redeemed — oldest first"
+	},
+	"INVITEE_STATUS_ACTIVE": {
+		"fr": "Active",
+		"en": "Active"
+	},
+	"INVITEE_STATUS_DISABLED": {
+		"fr": "Désactivée",
+		"en": "Disabled"
+	},
+	"INVITEE_STATUS_USED": {
+		"fr": "Utilisée",
+		"en": "Used"
+	},
+	"INVITEE_VIEW": {
+		"fr": "Voir l'invitation",
+		"en": "View invitation"
+	},
+	"JOIN": {
+		"fr": "Adhérer",
+		"en": "Join"
+	},
+	"LEARN_MORE": {
+		"fr": "En savoir plus",
+		"en": "Learn more"
+	},
+	"LEGAL": {
+		"fr": "légal",
+		"en": "legal"
+	},
+	"LEGAL_NOTICES": {
+		"fr": "mentions légales",
+		"en": "legal notices"
+	},
+	"LEXICON": {
+		"fr": "lexique",
+		"en": "lexicon"
+	},
+	"LOADING": {
+		"fr": "Chargement...",
+		"en": "Loading..."
+	},
+	"LOGIN": {
+		"fr": "Connexion",
+		"en": "Login"
+	},
+	"LOGIN_SUCCESSFUL": {
+		"fr": "Connexion réussie...",
+		"en": "Login successful..."
+	},
+	"LOGOUT_SUCCESSFUL": {
+		"fr": "Déconnexion réussie...",
+		"en": "You have successfully logged out..."
+	},
+	"MAP_GESTURE_MAC": {
+		"fr": "Utilisez ⌘ + défilement pour zoomer sur la carte",
+		"en": "Use ⌘ + scroll to zoom the map"
+	},
+	"MAP_GESTURE_TOUCH": {
+		"fr": "Utilisez deux doigts pour déplacer la carte",
+		"en": "Use two fingers to move the map"
+	},
+	"MAP_GESTURE_WINDOWS": {
+		"fr": "Utilisez Ctrl + défilement pour zoomer sur la carte",
+		"en": "Use Ctrl + scroll to zoom the map"
+	},
+	"MEMBERSHIP": {
+		"fr": {
+			"0": "affiliation",
+			"1": "affiliation",
+			"2": "affiliations"
+		},
+		"en": {
+			"0": "memberships",
+			"1": "membership",
+			"2": "memberships"
+		}
+	},
+	"MEMBERSHIP_CATEGORY": {
+		"fr": {
+			"0": "collège",
+			"1": "collège",
+			"2": "collèges"
+		},
+		"en": {
+			"0": "membership categories",
+			"1": "membership category",
+			"2": "membership categories"
+		}
+	},
+	"MEMBERSHIP_CATEGORY_CREATE": {
+		"fr": "Ajouter un collège",
+		"en": "Add membership category"
+	},
+	"MEMBERSHIP_CATEGORY_DELETE": {
+		"fr": "Supprimer le collège",
+		"en": "Remove membership category"
+	},
+	"MEMBERSHIP_CATEGORY_DELETE_CONFIRM": {
+		"fr": "Êtes-vous sûr de vouloir supprimer ce collège ?",
+		"en": "Are you sure you want to delete this membership category?"
+	},
+	"MEMBERSHIP_CATEGORY_DELETE_CONFLICT": {
+		"fr": "Ce collège ne peut pas être supprimé car il est lié à des membres du conseil.",
+		"en": "This category cannot be deleted because it is linked to board members."
+	},
+	"MEMBERSHIP_CATEGORY_UPDATE": {
+		"fr": "Modifier le collège",
+		"en": "Edit membership category"
+	},
+	"MESSAGING_ACTION_ARCHIVE": {
+		"fr": "Archiver",
+		"en": "Archive"
+	},
+	"MESSAGING_ACTION_CALL": {
+		"fr": "Appeler",
+		"en": "Call"
+	},
+	"MESSAGING_ACTION_CALL_NUMBER": {
+		"fr": "Appeler le «phone»",
+		"en": "Call «phone»"
+	},
+	"MESSAGING_ACTION_DELETE": {
+		"fr": "Supprimer",
+		"en": "Delete"
+	},
+	"MESSAGING_ACTION_EMAIL": {
+		"fr": "Répondre par e-mail",
+		"en": "Answer by email"
+	},
+	"MESSAGING_ACTION_EMAIL_REPLY_TO": {
+		"fr": "Répondre à «email»",
+		"en": "Answer «email»"
+	},
+	"MESSAGING_ACTION_MARK_ANSWERED": {
+		"fr": "Marquer comme répondu",
+		"en": "Mark as answered"
+	},
+	"MESSAGING_ACTION_MARK_READ": {
+		"fr": "Marquer comme lu",
+		"en": "Mark as read"
+	},
+	"MESSAGING_ACTION_SPAM": {
+		"fr": "Signaler comme indésirable",
+		"en": "Report as unwanted"
+	},
+	"MESSAGING_AUDIENCE_PUBLIC": {
+		"fr": "Tout le monde",
+		"en": "Everyone"
+	},
+	"MESSAGING_AUDIENCE_STAFF": {
+		"fr": "Les équipiers connectés",
+		"en": "Signed-in staff"
+	},
+	"MESSAGING_BACK_TO_LIST": {
+		"fr": "Retour à la liste",
+		"en": "Back to the list"
+	},
+	"MESSAGING_BACK_TO_MESSAGES": {
+		"fr": "Messages",
+		"en": "Messages"
+	},
+	"MESSAGING_COMPOSE_OPEN": {
+		"fr": "Écrire un message",
+		"en": "Write a message"
+	},
+	"MESSAGING_COMPOSE_PICK_FIRST": {
+		"fr": "Choisissez d'abord un destinataire.",
+		"en": "Choose a recipient first."
+	},
+	"MESSAGING_COMPOSE_REMOVE": {
+		"fr": "Retirer «name»",
+		"en": "Remove «name»"
+	},
+	"MESSAGING_COMPOSE_SEARCH": {
+		"fr": "Tapez un nom",
+		"en": "Type a name"
+	},
+	"MESSAGING_COMPOSE_TO": {
+		"fr": "À",
+		"en": "To"
+	},
+	"MESSAGING_DELETE_CONFIRM": {
+		"fr": "Supprimer ce message ? Cette action est définitive.",
+		"en": "Delete this message? This cannot be undone."
+	},
+	"MESSAGING_DETAIL_ORIGIN": {
+		"fr": "Origine : «origin»",
+		"en": "From: «origin»"
+	},
+	"MESSAGING_DETAIL_RECEIVED": {
+		"fr": "Reçu le «date»",
+		"en": "Received on «date»"
+	},
+	"MESSAGING_DIRECT_ENABLED": {
+		"fr": "Recevoir et envoyer des messages directs",
+		"en": "Receive and send direct messages"
+	},
+	"MESSAGING_DIRECT_NOT_OFFERED": {
+		"fr": "Ce site ne propose pas de messages directs.",
+		"en": "This site does not offer direct messages."
+	},
+	"MESSAGING_DIRECT_OFF_HELP": {
+		"fr": "Désactivés, vous ne recevez ni n'envoyez de messages directs. Les formulaires de contact de vos fiches et la page Contact ne changent pas.",
+		"en": "Turned off, you neither receive nor send direct messages. Your entries’ contact forms and the contact page stay as they are."
+	},
+	"MESSAGING_DIRECT_OFF_NOTE": {
+		"fr": "Messages directs désactivés : vous ne pouvez ni en recevoir ni en envoyer de nouveaux.",
+		"en": "Direct messages are turned off: you can neither receive nor send new ones."
+	},
+	"MESSAGING_DIRECT_TITLE": {
+		"fr": "Messages directs",
+		"en": "Direct messages"
+	},
+	"MESSAGING_DIRECT_WRITE": {
+		"fr": "Envoyer un message",
+		"en": "Send a message"
+	},
+	"MESSAGING_ENTRY_AUDIENCE_HINT": {
+		"fr": "Cochez la case pour choisir qui peut écrire.",
+		"en": "Tick the box to choose who may write."
+	},
+	"MESSAGING_ENTRY_NOT_OFFERED": {
+		"fr": "Ce site ne propose pas encore de formulaire de contact sur les fiches.",
+		"en": "This site does not offer contact forms on entries yet."
+	},
+	"MESSAGING_ENTRY_SETTINGS_ENABLED": {
+		"fr": "Recevoir des messages depuis cette fiche",
+		"en": "Receive messages through this entry"
+	},
+	"MESSAGING_ENTRY_SETTINGS_PRIVATE": {
+		"fr": "Seuls les propriétaires de la fiche lisent ces messages, dans « Messages reçus ».",
+		"en": "Only the entry's owners read these messages, in « Received messages »."
+	},
+	"MESSAGING_ENTRY_SETTINGS_TITLE": {
+		"fr": "Formulaire de contact de la fiche",
+		"en": "The entry's contact form"
+	},
+	"MESSAGING_ENTRY_WRITE": {
+		"fr": "Écrire un message",
+		"en": "Write a message"
+	},
+	"MESSAGING_FOLDERS": {
+		"fr": "Dossiers",
+		"en": "Folders"
+	},
+	"MESSAGING_FOLDERS_OPEN": {
+		"fr": "Ouvrir les dossiers",
+		"en": "Open the folders"
+	},
+	"MESSAGING_FOLDER_ALL": {
+		"fr": "Tous les messages",
+		"en": "All messages"
+	},
+	"MESSAGING_FOLDER_CONTACT": {
+		"fr": "Page contact",
+		"en": "Contact page"
+	},
+	"MESSAGING_FOLDER_DIRECTS": {
+		"fr": "Messages directs",
+		"en": "Direct messages"
+	},
+	"MESSAGING_FOLDER_FICHES": {
+		"fr": "Fiches",
+		"en": "Entries"
+	},
+	"MESSAGING_FOLDER_UNWANTED": {
+		"fr": "Indésirables",
+		"en": "Unwanted"
+	},
+	"MESSAGING_FORM_ADD_CONTACT": {
+		"fr": "Ajouter un e-mail ou un téléphone",
+		"en": "Add an email or a phone number"
+	},
+	"MESSAGING_FORM_BODY": {
+		"fr": "Votre message",
+		"en": "Your message"
+	},
+	"MESSAGING_FORM_CONSENT": {
+		"fr": "Ces informations servent uniquement à vous répondre. Elles sont supprimées automatiquement après un délai limité.",
+		"en": "This information is used only to answer you. It is deleted automatically after a limited time."
+	},
+	"MESSAGING_FORM_CONSENT_MONTHS": {
+		"fr": "Ces informations servent uniquement à vous répondre. Elles sont supprimées automatiquement après «months» mois.",
+		"en": "This information is used only to answer you. It is deleted automatically after «months» month(s)."
+	},
+	"MESSAGING_FORM_CONTACT_HINT": {
+		"fr": "Indiquez au moins un e-mail ou un téléphone, pour qu'on puisse vous répondre.",
+		"en": "Give at least an email or a phone number, so we can answer you."
+	},
+	"MESSAGING_FORM_CONTACT_OPTIONAL": {
+		"fr": "Vous pouvez aussi laisser un e-mail ou un téléphone. Sans cela, la réponse arrivera dans votre messagerie.",
+		"en": "You may also leave an email or a phone number. Without one, the answer will reach you in your messages."
+	},
+	"MESSAGING_FORM_EMAIL": {
+		"fr": "Votre e-mail",
+		"en": "Your email"
+	},
+	"MESSAGING_FORM_ERROR_ALTCHA": {
+		"fr": "La vérification anti-robot a échoué. Réessayez.",
+		"en": "The anti-robot check failed. Try again."
+	},
+	"MESSAGING_FORM_ERROR_AUDIENCE": {
+		"fr": "Vous n'avez pas le droit d'écrire ici.",
+		"en": "You are not allowed to write here."
+	},
+	"MESSAGING_FORM_ERROR_BODY": {
+		"fr": "Écrivez un message (5 000 caractères au plus).",
+		"en": "Write a message (5,000 characters at most)."
+	},
+	"MESSAGING_FORM_ERROR_CLOSED": {
+		"fr": "Ce formulaire est fermé.",
+		"en": "This form is closed."
+	},
+	"MESSAGING_FORM_ERROR_CONTACT_MISSING": {
+		"fr": "Indiquez un e-mail ou un téléphone.",
+		"en": "Give an email or a phone number."
+	},
+	"MESSAGING_FORM_ERROR_DIRECT_OFF": {
+		"fr": "Vous avez désactivé les messages directs : réactivez-les dans les réglages de la messagerie pour écrire à un membre.",
+		"en": "You turned direct messages off: turn them back on in the messaging settings to write to a member."
+	},
+	"MESSAGING_FORM_ERROR_EMAIL_DID_YOU_MEAN": {
+		"fr": "Vouliez-vous écrire «suggestion» ?",
+		"en": "Did you mean «suggestion»?"
+	},
+	"MESSAGING_FORM_ERROR_EMAIL_INVALID": {
+		"fr": "Cette adresse e-mail n'est pas valide.",
+		"en": "This email address is not valid."
+	},
+	"MESSAGING_FORM_ERROR_EMAIL_NO_MAIL_DOMAIN": {
+		"fr": "Cette adresse ne peut pas recevoir de courrier.",
+		"en": "This address cannot receive mail."
+	},
+	"MESSAGING_FORM_ERROR_GENERIC": {
+		"fr": "Le message n'a pas pu être envoyé. Réessayez.",
+		"en": "The message could not be sent. Try again."
+	},
+	"MESSAGING_FORM_ERROR_NAME_MISSING": {
+		"fr": "Indiquez votre nom.",
+		"en": "Give your name."
+	},
+	"MESSAGING_FORM_ERROR_NAME_TOO_LONG": {
+		"fr": "Votre nom est trop long (100 caractères au plus).",
+		"en": "Your name is too long (100 characters at most)."
+	},
+	"MESSAGING_FORM_ERROR_PHONE_INVALID": {
+		"fr": "Ce numéro de téléphone n'est pas valide.",
+		"en": "This phone number is not valid."
+	},
+	"MESSAGING_FORM_ERROR_RATE_LIMITED": {
+		"fr": "Trop de messages envoyés. Réessayez plus tard.",
+		"en": "Too many messages sent. Try again later."
+	},
+	"MESSAGING_FORM_KEEP_ADDRESS": {
+		"fr": "Garder mon adresse",
+		"en": "Keep my address"
+	},
+	"MESSAGING_FORM_NAME": {
+		"fr": "Votre nom",
+		"en": "Your name"
+	},
+	"MESSAGING_FORM_PHONE": {
+		"fr": "Votre téléphone",
+		"en": "Your phone"
+	},
+	"MESSAGING_FORM_SEND": {
+		"fr": "Envoyer",
+		"en": "Send"
+	},
+	"MESSAGING_FORM_SENDING": {
+		"fr": "Envoi…",
+		"en": "Sending…"
+	},
+	"MESSAGING_FORM_SEND_ANOTHER": {
+		"fr": "Écrire un autre message",
+		"en": "Write another message"
+	},
+	"MESSAGING_FORM_SENT": {
+		"fr": "Merci. Votre message a bien été transmis.",
+		"en": "Thank you. Your message has been passed on."
+	},
+	"MESSAGING_FORM_SENT_TITLE": {
+		"fr": "Message envoyé",
+		"en": "Message sent"
+	},
+	"MESSAGING_FORM_TITLE": {
+		"fr": "Écrivez-nous",
+		"en": "Write to us"
+	},
+	"MESSAGING_FORM_USE_SUGGESTION": {
+		"fr": "Corriger",
+		"en": "Correct it"
+	},
+	"MESSAGING_INBOX_CHOOSE": {
+		"fr": "Boîte",
+		"en": "Inbox"
+	},
+	"MESSAGING_INBOX_EMPTY": {
+		"fr": "Aucun message.",
+		"en": "No messages."
+	},
+	"MESSAGING_INBOX_KIND_ENTRY": {
+		"fr": "Fiche annuaire",
+		"en": "Directory entry"
+	},
+	"MESSAGING_INBOX_KIND_SITE": {
+		"fr": "Page Contact",
+		"en": "Contact page"
+	},
+	"MESSAGING_INBOX_KIND_USER": {
+		"fr": "Messages directs",
+		"en": "Direct messages"
+	},
+	"MESSAGING_INBOX_NONE": {
+		"fr": "Vous ne lisez aucune boîte de réception.",
+		"en": "You read no inbox."
+	},
+	"MESSAGING_INBOX_SELECT": {
+		"fr": "Choisissez un message.",
+		"en": "Choose a message."
+	},
+	"MESSAGING_INBOX_TAB_QUARANTINE": {
+		"fr": "Indésirables",
+		"en": "Unwanted"
+	},
+	"MESSAGING_INBOX_TITLE": {
+		"fr": "Messages reçus",
+		"en": "Received messages"
+	},
+	"MESSAGING_INBOX_UNREAD": {
+		"fr": {
+			"0": "0 non lu(s)",
+			"1": "1 non lu(s)",
+			"2": "2 non lu(s)"
+		},
+		"en": {
+			"0": "0 unread",
+			"1": "1 unread",
+			"2": "2 unread"
+		}
+	},
+	"MESSAGING_LINKS_WARNING": {
+		"fr": "Ce message contient des liens. Ils ne sont pas cliquables ici : ne les ouvrez qu'avec la plus grande prudence.",
+		"en": "This message contains links. They are not clickable here: open them only with great care."
+	},
+	"MESSAGING_LINK_FLAGGED": {
+		"fr": "Lien signalé comme dangereux (hameçonnage ou logiciel malveillant). Ne l'ouvrez pas.",
+		"en": "Link reported as dangerous (phishing or malware). Do not open it."
+	},
+	"MESSAGING_LINK_INTERNATIONAL": {
+		"fr": "Adresse internationale, vrai nom de domaine : «host»",
+		"en": "International address, real domain name: «host»"
+	},
+	"MESSAGING_MENU_MESSAGES": {
+		"fr": "Messagerie",
+		"en": "Messaging"
+	},
+	"MESSAGING_METADATA_COL_DATE": {
+		"fr": "Date",
+		"en": "Date"
+	},
+	"MESSAGING_METADATA_COL_LINKS": {
+		"fr": "Liens",
+		"en": "Links"
+	},
+	"MESSAGING_METADATA_COL_ORIGIN": {
+		"fr": "Origine",
+		"en": "Origin"
+	},
+	"MESSAGING_METADATA_COL_SENDER": {
+		"fr": "Expéditeur",
+		"en": "Sender"
+	},
+	"MESSAGING_METADATA_COL_STATUS": {
+		"fr": "État",
+		"en": "State"
+	},
+	"MESSAGING_METADATA_EMPTY": {
+		"fr": "Aucun message.",
+		"en": "No messages."
+	},
+	"MESSAGING_METADATA_SIGNED_IN": {
+		"fr": "Connecté",
+		"en": "Signed in"
+	},
+	"MESSAGING_METADATA_SIGNED_OUT": {
+		"fr": "Non connecté",
+		"en": "Not signed in"
+	},
+	"MESSAGING_METADATA_TITLE": {
+		"fr": "Activité de la messagerie",
+		"en": "Messaging activity"
+	},
+	"MESSAGING_NEW_CANCEL_CONFIRM": {
+		"fr": "Abandonner ce message ? Ce que vous avez écrit sera perdu.",
+		"en": "Abandon this message? What you wrote will be lost."
+	},
+	"MESSAGING_NEW_CHOOSE": {
+		"fr": "Écrire à «name»",
+		"en": "Write to «name»"
+	},
+	"MESSAGING_NEW_INTRO": {
+		"fr": "Écrivez à un membre du site qui accepte les messages directs. Un seul destinataire à la fois.",
+		"en": "Write to a member of the site who accepts direct messages. One recipient at a time."
+	},
+	"MESSAGING_NEW_NONE": {
+		"fr": "Aucun membre n'accepte les messages directs pour le moment.",
+		"en": "No member accepts direct messages at the moment."
+	},
+	"MESSAGING_NEW_NO_MATCH": {
+		"fr": "Aucun destinataire ne correspond.",
+		"en": "No recipient matches."
+	},
+	"MESSAGING_NEW_SEARCH": {
+		"fr": "Chercher un destinataire par son nom",
+		"en": "Search a recipient by name"
+	},
+	"MESSAGING_NEW_SENT": {
+		"fr": "Message envoyé à «name».",
+		"en": "Message sent to «name»."
+	},
+	"MESSAGING_NEW_TITLE": {
+		"fr": "Nouveau message",
+		"en": "New message"
+	},
+	"MESSAGING_NEW_TO": {
+		"fr": "À : «name»",
+		"en": "To: «name»"
+	},
+	"MESSAGING_NOTIFY_WITH_BODY": {
+		"fr": "Inclure le message dans cet e-mail",
+		"en": "Include the message in that email"
+	},
+	"MESSAGING_NO_SELECTION": {
+		"fr": "Choisissez un message dans la liste.",
+		"en": "Choose a message in the list."
+	},
+	"MESSAGING_ORIGIN_ENTRY": {
+		"fr": "Fiche annuaire : «parts»",
+		"en": "Directory entry: «parts»"
+	},
+	"MESSAGING_ORIGIN_SITE": {
+		"fr": "Page Contact de «site»",
+		"en": "Contact page of «site»"
+	},
+	"MESSAGING_ORIGIN_SITE_SHORT": {
+		"fr": "Page contact",
+		"en": "Contact page"
+	},
+	"MESSAGING_ORIGIN_USER": {
+		"fr": "Message direct",
+		"en": "Direct message"
+	},
+	"MESSAGING_PAGE_TITLE": {
+		"fr": "Messagerie",
+		"en": "Messaging"
+	},
+	"MESSAGING_QUARANTINE_DISPOSABLE_EMAIL": {
+		"fr": "Adresse e-mail jetable",
+		"en": "Disposable email address"
+	},
+	"MESSAGING_QUARANTINE_FLAGGED_LINK": {
+		"fr": "Contient un lien signalé comme dangereux",
+		"en": "Contains a link reported as dangerous"
+	},
+	"MESSAGING_QUARANTINE_HINT": {
+		"fr": "Messages retenus automatiquement : liens signalés, adresses jetables, trop de liens.",
+		"en": "Messages held back automatically: reported links, disposable addresses, too many links."
+	},
+	"MESSAGING_QUARANTINE_MANY_LINKS": {
+		"fr": "Beaucoup de liens",
+		"en": "Many links"
+	},
+	"MESSAGING_RECEIPT_DELIVERED": {
+		"fr": "Distribué",
+		"en": "Delivered"
+	},
+	"MESSAGING_RECEIPT_DELIVERED_ON": {
+		"fr": "Distribué le «date»",
+		"en": "Delivered on «date»"
+	},
+	"MESSAGING_RECEIPT_READ": {
+		"fr": "Lu",
+		"en": "Read"
+	},
+	"MESSAGING_RECEIPT_READ_ON": {
+		"fr": "Lu le «date»",
+		"en": "Read on «date»"
+	},
+	"MESSAGING_RECEIPT_SENT": {
+		"fr": "Envoyé",
+		"en": "Sent"
+	},
+	"MESSAGING_RECEIPT_SENT_ON": {
+		"fr": "Envoyé le «date»",
+		"en": "Sent on «date»"
+	},
+	"MESSAGING_REPLY_BODY": {
+		"fr": "Votre réponse",
+		"en": "Your answer"
+	},
+	"MESSAGING_REPLY_ERROR": {
+		"fr": "La réponse n'a pas pu être envoyée.",
+		"en": "The answer could not be sent."
+	},
+	"MESSAGING_REPLY_OPEN": {
+		"fr": "Répondre",
+		"en": "Reply"
+	},
+	"MESSAGING_REPLY_REFUSED": {
+		"fr": "Cette personne ne reçoit plus de messages directs : répondez-lui par e-mail ou par téléphone si vous les avez.",
+		"en": "This person no longer receives direct messages: answer them by email or phone if you have them."
+	},
+	"MESSAGING_REPLY_SEND": {
+		"fr": "Envoyer la réponse",
+		"en": "Send the answer"
+	},
+	"MESSAGING_REPLY_SENT": {
+		"fr": "Réponse envoyée : elle arrive dans la messagerie de l'expéditeur.",
+		"en": "Answer sent: it reaches the sender's messages."
+	},
+	"MESSAGING_REPLY_TITLE": {
+		"fr": "Répondre dans la messagerie",
+		"en": "Answer in the messages"
+	},
+	"MESSAGING_REPLY_TO": {
+		"fr": "Répondre à «name»",
+		"en": "Reply to «name»"
+	},
+	"MESSAGING_SEEN_BY": {
+		"fr": "Vu par «names»",
+		"en": "Seen by «names»"
+	},
+	"MESSAGING_SEEN_BY_NONE": {
+		"fr": "Pas encore vu",
+		"en": "Not seen yet"
+	},
+	"MESSAGING_SEEN_BY_ONE": {
+		"fr": "«name», «date»",
+		"en": "«name», «date»"
+	},
+	"MESSAGING_SENDER_NO_NAME": {
+		"fr": "Sans nom",
+		"en": "No name"
+	},
+	"MESSAGING_SENDER_UNVERIFIED": {
+		"fr": "identité non vérifiée",
+		"en": "identity not verified"
+	},
+	"MESSAGING_SENDER_UNVERIFIED_SHORT": {
+		"fr": "non vérifiée",
+		"en": "not verified"
+	},
+	"MESSAGING_SENDER_VERIFIED": {
+		"fr": "compte vérifié",
+		"en": "verified account"
+	},
+	"MESSAGING_SENT_DELETE_CONFIRM": {
+		"fr": "Supprimer ce message de vos envoyés ? Son destinataire le garde.",
+		"en": "Delete this message from your sent box? Its recipient keeps it."
+	},
+	"MESSAGING_SENT_EMPTY": {
+		"fr": "Vous n'avez envoyé aucun message.",
+		"en": "You have sent no messages."
+	},
+	"MESSAGING_SENT_TO": {
+		"fr": "À : «name»",
+		"en": "To: «name»"
+	},
+	"MESSAGING_SETTINGS_ADD_READER": {
+		"fr": "Ajouter «name»",
+		"en": "Add «name»"
+	},
+	"MESSAGING_SETTINGS_ADMIN_NOTE": {
+		"fr": "Les administrateurs ne lisent pas les messages : seuls les lecteurs désignés ci-dessous les lisent. Vous voyez plus bas leur nombre et leur état, jamais leur contenu.",
+		"en": "Administrators do not read the messages: only the readers named below do. Further down you see their number and state, never their content."
+	},
+	"MESSAGING_SETTINGS_CONTACT_AUDIENCE": {
+		"fr": "Qui peut écrire",
+		"en": "Who may write"
+	},
+	"MESSAGING_SETTINGS_CONTACT_ENABLED": {
+		"fr": "Activer le formulaire de contact du site",
+		"en": "Enable the website's contact form"
+	},
+	"MESSAGING_SETTINGS_EMAIL": {
+		"fr": "Me prévenir par e-mail d'un nouveau message",
+		"en": "Email me when a new message arrives"
+	},
+	"MESSAGING_SETTINGS_ENTRIES_TITLE": {
+		"fr": "Formulaires de contact de mes fiches",
+		"en": "Contact forms of my entries"
+	},
+	"MESSAGING_SETTINGS_ENTRY_FORMS": {
+		"fr": "Permettre aux propriétaires d'une fiche d'y ouvrir un formulaire de contact",
+		"en": "Let an entry's owners open a contact form on it"
+	},
+	"MESSAGING_SETTINGS_ERROR": {
+		"fr": "Les réglages n'ont pas pu être enregistrés.",
+		"en": "The settings could not be saved."
+	},
+	"MESSAGING_SETTINGS_NOTHING": {
+		"fr": "Aucun réglage ne vous concerne pour l'instant.",
+		"en": "No setting applies to you yet."
+	},
+	"MESSAGING_SETTINGS_NOTIFY_HELP": {
+		"fr": "Pour chaque origine de vos messages, choisissez si un e-mail vous prévient d'un nouveau message, et s'il le contient ou dit seulement qu'il y en a un.",
+		"en": "For each place your messages come from, choose whether an email tells you of a new one, and whether it carries the message or only says there is one."
+	},
+	"MESSAGING_SETTINGS_NOTIFY_TITLE": {
+		"fr": "Notifications par e-mail",
+		"en": "Email notifications"
+	},
+	"MESSAGING_SETTINGS_NO_READERS": {
+		"fr": "Personne ne lit encore ces messages : ils attendent qu'un lecteur soit désigné, qui les lira tous, anciens compris.",
+		"en": "No one reads these messages yet: they wait for a reader to be named, who will read them all, earlier ones included."
+	},
+	"MESSAGING_SETTINGS_READERS": {
+		"fr": "Qui lit les messages du formulaire de contact",
+		"en": "Who reads the contact form's messages"
+	},
+	"MESSAGING_SETTINGS_REMOVE_READER": {
+		"fr": "Retirer «name»",
+		"en": "Remove «name»"
+	},
+	"MESSAGING_SETTINGS_RETENTION": {
+		"fr": "Durée de conservation des messages des formulaires de contact (en mois). Les messages directs sont gardés jusqu'à ce que leur destinataire les supprime.",
+		"en": "How long contact form messages are kept (in months). Direct messages are kept until their recipient deletes them."
+	},
+	"MESSAGING_SETTINGS_SAVE": {
+		"fr": "Enregistrer",
+		"en": "Save"
+	},
+	"MESSAGING_SETTINGS_SAVED": {
+		"fr": "Réglages enregistrés.",
+		"en": "Settings saved."
+	},
+	"MESSAGING_SETTINGS_SEARCH": {
+		"fr": "Chercher un membre du site",
+		"en": "Search a member of the site"
+	},
+	"MESSAGING_SETTINGS_TITLE": {
+		"fr": "Réglages de la messagerie",
+		"en": "Messaging settings"
+	},
+	"MESSAGING_SETTINGS_USER_INBOX": {
+		"fr": "Activer les messages directs entre membres (chacun peut les refuser)",
+		"en": "Enable direct messages between members (each may refuse them)"
+	},
+	"MESSAGING_SPAM_CONFIRM": {
+		"fr": "Signaler ce message ? Son expéditeur sera bloqué et le message supprimé.",
+		"en": "Report this message? Its sender will be blocked and the message deleted."
+	},
+	"MESSAGING_STATUS_ANSWERED": {
+		"fr": "Répondu",
+		"en": "Answered"
+	},
+	"MESSAGING_STATUS_ARCHIVED": {
+		"fr": "Archivé",
+		"en": "Archived"
+	},
+	"MESSAGING_STATUS_NEW": {
+		"fr": "Nouveau",
+		"en": "New"
+	},
+	"MESSAGING_STATUS_READ": {
+		"fr": "Lu",
+		"en": "Read"
+	},
+	"MESSAGING_SUMMARY_DIRECT_OFF": {
+		"fr": "Messages directs désactivés",
+		"en": "Direct messages turned off"
+	},
+	"MESSAGING_SUMMARY_EMAIL_OFF": {
+		"fr": "Notifications par e-mail désactivées",
+		"en": "Email notifications turned off"
+	},
+	"MESSAGING_SUMMARY_SETTINGS_LINK": {
+		"fr": "Réglages de la messagerie",
+		"en": "Messaging settings"
+	},
+	"MESSAGING_TAB_SENT": {
+		"fr": "Envoyés",
+		"en": "Sent"
+	},
+	"MESSAGING_TAB_SETTINGS": {
+		"fr": "Réglages",
+		"en": "Settings"
+	},
+	"MESSAGING_TITLE": {
+		"fr": "Messagerie",
+		"en": "Messages"
+	},
+	"MESSAGING_UNREAD_NONE": {
+		"fr": "Aucun message non lu.",
+		"en": "No unread messages."
+	},
+	"MESSAGING_UNREAD_SOME": {
+		"fr": {
+			"0": "0 message(s) non lu(s).",
+			"1": "1 message(s) non lu(s).",
+			"2": "2 message(s) non lu(s)."
+		},
+		"en": {
+			"0": "0 unread message(s).",
+			"1": "1 unread message(s).",
+			"2": "2 unread message(s)."
+		}
+	},
+	"MESSAGING_UNVERIFIED_WARNING": {
+		"fr": "Expéditeur non connecté : son nom, son e-mail et son téléphone ne sont pas vérifiés.",
+		"en": "Sender not signed in: their name, email and phone are not verified."
+	},
+	"MISSIONS": {
+		"fr": "missions",
+		"en": "missions"
+	},
+	"MULTI_PROFESSIONAL_PATHWAYS": {
+		"fr": "parcours pluriprofessionnels",
+		"en": "multi-professional pathways"
+	},
+	"NAVBAR_ABOUT": {
+		"fr": "À propos",
+		"en": "About us"
+	},
+	"NAVBAR_ADDRESSBOOK": {
+		"fr": "Annuaire",
+		"en": "Addressbook"
+	},
+	"NAVBAR_GO_DIRECTORY_HOME": {
+		"fr": "Accueil de l'annuaire",
+		"en": "Directory home"
+	},
+	"NAVBAR_GO_HOME": {
+		"fr": "Aller à l'accueil",
+		"en": "Go to homepage"
+	},
+	"NAVBAR_GO_PARENT_SITE": {
+		"fr": "Aller au site «site»",
+		"en": "Go to the «site» website"
+	},
+	"NAVBAR_HEALTH_PROJECT": {
+		"fr": "Projet de santé",
+		"en": "Health project"
+	},
+	"NAVBAR_HI": {
+		"fr": "Salut",
+		"en": "Hi,"
+	},
+	"NAVBAR_LANGUAGE": {
+		"fr": "Langue",
+		"en": "Language"
+	},
+	"NAVBAR_LOGIN": {
+		"fr": "Se connecter",
+		"en": "Login"
+	},
+	"NAVBAR_LOGOUT": {
+		"fr": "Se déconnecter",
+		"en": "Logout"
+	},
+	"NAVBAR_MENU_CLOSE": {
+		"fr": "Fermer le menu",
+		"en": "Close the menu"
+	},
+	"NAVBAR_MENU_OPEN": {
+		"fr": "Ouvrir le menu",
+		"en": "Open the menu"
+	},
+	"NAVBAR_NAVIGATE": {
+		"fr": "Naviguer",
+		"en": "Navigate"
+	},
+	"NAVBAR_REGISTER": {
+		"fr": "S'enregistrer",
+		"en": "Register"
+	},
+	"NAVBAR_THEME": {
+		"fr": "Thème",
+		"en": "Theme"
+	},
+	"NAVBAR_TIMELINE": {
+		"fr": "Chronologie",
+		"en": "Timeline"
+	},
+	"NO": {
+		"fr": "non",
+		"en": "no"
+	},
+	"NOACCOUNT": {
+		"fr": "Pas encore de compte?",
+		"en": "No account yet?"
+	},
+	"NO_BOARD_MEMBER": {
+		"fr": "Aucun membre du conseil d'administration.",
+		"en": "No board members."
+	},
+	"NO_OFFICER": {
+		"fr": "Aucun membre du bureau.",
+		"en": "No officers."
+	},
+	"NO_OPTIONS": {
+		"fr": "Aucune option",
+		"en": "No options"
+	},
+	"OFFICER": {
+		"fr": "Membre du bureau",
+		"en": "Officer"
+	},
+	"OFFICERS": {
+		"fr": "Membres du bureau",
+		"en": "Officers"
+	},
+	"OFFICERS_SHORT": {
+		"fr": "Bureau",
+		"en": "Bureau"
+	},
+	"OFFICER_CREATE": {
+		"fr": "Ajouter un membre du bureau",
+		"en": "Add officer"
+	},
+	"OFFICER_DELETE": {
+		"fr": "Supprimer le membre du bureau",
+		"en": "Remove officer"
+	},
+	"OFFICER_UPDATE": {
+		"fr": "Modifier le membre du bureau",
+		"en": "Edit officer"
+	},
+	"ORGANIZATION_ROLE": {
+		"fr": "Rôle de l'organisation",
+		"en": "Organization role"
+	},
+	"ORGANIZATION_ROLES": {
+		"fr": "Rôles de l'organisation",
+		"en": "Organization roles"
+	},
+	"ORG_ROLE_CREATE": {
+		"fr": "Créer un rôle",
+		"en": "Create role"
+	},
+	"ORG_ROLE_DELETE": {
+		"fr": "Supprimer le rôle",
+		"en": "Delete role"
+	},
+	"ORG_ROLE_DELETE_CONFIRM": {
+		"fr": "Êtes-vous sûr de vouloir supprimer ce rôle ?",
+		"en": "Are you sure you want to delete this role?"
+	},
+	"ORG_ROLE_DELETE_CONFLICT": {
+		"fr": "Ce rôle ne peut pas être supprimé car il est lié à des responsables.",
+		"en": "This role cannot be deleted because it is linked to officers."
+	},
+	"ORG_ROLE_UPDATE": {
+		"fr": "Modifier le rôle",
+		"en": "Edit role"
+	},
+	"OUR_FACILITIES": {
+		"fr": {
+			"0": "Notre établissement",
+			"1": "Notre établissement",
+			"2": "Nos 2 établissements"
+		},
+		"en": {
+			"0": "Our 0 facilities",
+			"1": "Our facility",
+			"2": "Our 2 facilities"
+		}
+	},
+	"OUTPATIENT_CLINIC": {
+		"fr": "Maison de santé",
+		"en": "Outpatient clinic"
+	},
+	"OUTPATIENT_CLINIC_MDT_MEETING": {
+		"fr": "réunion de concertation pluriprofessionnelle",
+		"en": "multi-disciplinary team meeting"
+	},
+	"OUTPATIENT_CLINIC_OUR_OTHER_PROGRAM": {
+		"fr": "notre autre programme",
+		"en": "our other program"
+	},
+	"OUTPATIENT_CLINIC_OUR_OTHER_PROGRAMS": {
+		"fr": "nos autres programmes",
+		"en": "our other programs"
+	},
+	"OUTPATIENT_CLINIC_OUR_PROGRAM": {
+		"fr": "notre programme",
+		"en": "our program"
+	},
+	"OUTPATIENT_CLINIC_OUR_PROGRAMS": {
+		"fr": "nos programmes",
+		"en": "our programs"
+	},
+	"OUTPATIENT_CLINIC_PROGRAMS": {
+		"fr": "programmes",
+		"en": "programs"
+	},
+	"OUTPATIENT_CLINIC_TPE": {
+		"fr": "éducation thérapeutique du patient",
+		"en": "therapeutic patient education"
+	},
+	"PAGINATION_NEXT": {
+		"fr": "Suivant",
+		"en": "Next"
+	},
+	"PAGINATION_PAGE": {
+		"fr": "Page «page» / «pages»",
+		"en": "Page «page» / «pages»"
+	},
+	"PAGINATION_PER_PAGE": {
+		"fr": "Par page",
+		"en": "Per page"
+	},
+	"PAGINATION_PREVIOUS": {
+		"fr": "Précédent",
+		"en": "Previous"
+	},
+	"PASSWORD": {
+		"fr": "Password",
+		"en": "Password"
+	},
+	"PASSWORD_FORGOTTEN": {
+		"fr": "Avez-vous oublié votre mot de passe?",
+		"en": "Forgot your password?"
+	},
+	"PHONE": {
+		"fr": "téléphone",
+		"en": "phone"
+	},
+	"PHONE_NUMBER": {
+		"fr": "numéro de téléphone",
+		"en": "phone number"
+	},
+	"PHONE_TYPE.AS": {
+		"fr": "Secrétariat à distance",
+		"en": "Answering service"
+	},
+	"PHONE_TYPE.F": {
+		"fr": "Fax",
+		"en": "Fax"
+	},
+	"PHONE_TYPE.M": {
+		"fr": "Mobile personnel",
+		"en": "Personal mobile phone"
+	},
+	"PHONE_TYPE.MW": {
+		"fr": "Mobile professionnel",
+		"en": "Work mobile phone"
+	},
+	"PHONE_TYPE.W": {
+		"fr": "Téléphone fixe",
+		"en": "Work landline"
+	},
+	"PLACE_IMAGE_ADD": {
+		"fr": "Ajouter une photo du lieu",
+		"en": "Add a photo of the place"
+	},
+	"PLACE_IMAGE_ALT_HELP": {
+		"fr": "Décrit la photo aux personnes qui ne peuvent pas la voir.",
+		"en": "Describes the picture to people who cannot see it."
+	},
+	"PLACE_IMAGE_ALT_LABEL": {
+		"fr": "Description de l'image",
+		"en": "Image description"
+	},
+	"PLACE_IMAGE_CHANGE": {
+		"fr": "Modifier la photo du lieu",
+		"en": "Change the photo of the place"
+	},
+	"PLACE_IMAGE_DELETE": {
+		"fr": "Supprimer la photo du lieu",
+		"en": "Delete the photo of the place"
+	},
+	"PLACE_IMAGE_DELETED": {
+		"fr": "Photo du lieu supprimée",
+		"en": "Photo of the place deleted"
+	},
+	"PLACE_IMAGE_GUIDANCE": {
+		"fr": "Photographiez le bâtiment ou l'entrée du cabinet, de face et en plein jour, de façon que les patients le reconnaissent en arrivant. Le cadrage est panoramique (16:9).",
+		"en": "Photograph the building or the entrance of the practice, head-on and in daylight, so that patients recognise it on arrival. The framing is widescreen (16:9)."
+	},
+	"PLACE_IMAGE_TITLE": {
+		"fr": "Photo du lieu",
+		"en": "Photo of the place"
+	},
+	"PLACE_IMAGE_UPLOAD_SUCCESS": {
+		"fr": "Photo du lieu mise à jour",
+		"en": "Photo of the place updated"
+	},
+	"PREVENTION": {
+		"fr": "prévention",
+		"en": "prevention"
+	},
+	"PREVENTIVE_HEALTHCARE": {
+		"fr": "prévention en santé",
+		"en": "preventive healthcare"
+	},
+	"PRIVACY_POLICY": {
+		"fr": "politique de confidentialité",
+		"en": "privacy policy"
+	},
+	"QUALITY_ACRONYM_WITHOUT_FULL_NAME": {
+		"fr": "Le nom est un sigle sans nom complet : ajoutez le nom complet.",
+		"en": "The name is an acronym with no full name: add the full name."
+	},
+	"QUALITY_CAARUD_WITHOUT_HARM_REDUCTION": {
+		"fr": "CAARUD qui ne propose pas la réduction des risques.",
+		"en": "CAARUD that does not offer harm reduction."
+	},
+	"QUALITY_CLINIC_WITHOUT_HOSPITALISATION": {
+		"fr": "Clinique qui ne propose ni hospitalisation complète ni hospitalisation de jour.",
+		"en": "Clinic that offers neither full-time nor day hospitalisation."
+	},
+	"QUALITY_DAY_HOSPITAL_WITHOUT_DAY_HOSPITALISATION": {
+		"fr": "Hôpital de jour qui ne propose pas l'hospitalisation de jour.",
+		"en": "Day hospital that does not offer day hospitalisation."
+	},
+	"QUALITY_EMERGENCY_NOT_EMERGENCY": {
+		"fr": "Service d'urgences dont le niveau de recours n'est pas « Urgences ».",
+		"en": "Emergency department whose level of care is not « Emergency »."
+	},
+	"QUALITY_ETP_WITHOUT_EDUCATION": {
+		"fr": "Programme d'ETP qui ne propose pas l'éducation thérapeutique.",
+		"en": "Patient education programme that does not offer patient education."
+	},
+	"QUALITY_HOURS_IN_DESCRIPTION": {
+		"fr": "Des horaires sont écrits dans la présentation : placez-les dans « Horaires ».",
+		"en": "Opening hours are written in the description: put them in « Hours »."
+	},
+	"QUALITY_INCOMPLETE": {
+		"fr": "À compléter",
+		"en": "To complete"
+	},
+	"QUALITY_LINE_ACCESS_NOT_PHONE": {
+		"fr": "Ligne d'écoute dont l'accès n'indique pas le téléphone.",
+		"en": "Helpline whose access does not say phone."
+	},
+	"QUALITY_LINE_WITHOUT_PHONE": {
+		"fr": "Ligne d'écoute sans numéro de téléphone : ajoutez-le dans Téléphone.",
+		"en": "Helpline with no phone number: add it under Phone."
+	},
+	"QUALITY_MISSING": {
+		"fr": "Manque",
+		"en": "Missing"
+	},
+	"QUALITY_NAV": {
+		"fr": "Qualité des fiches",
+		"en": "Entry quality"
+	},
+	"QUALITY_NO_ACCESS": {
+		"fr": "L'accès n'est pas précisé : qui peut contacter ce service ?",
+		"en": "Access is not stated: who may contact this service?"
+	},
+	"QUALITY_NO_CONTACT": {
+		"fr": "Aucun moyen de contact : ajoutez un téléphone, un courriel ou un site web.",
+		"en": "No way to get in touch: add a phone, an email or a website."
+	},
+	"QUALITY_NO_COVERAGE": {
+		"fr": "Pas de territoire couvert : indiquez où ce service répond.",
+		"en": "No area covered: say where this service answers."
+	},
+	"QUALITY_NO_DESCRIPTION": {
+		"fr": "Pas de présentation : décrivez ce que propose le service.",
+		"en": "No description: say what the service offers."
+	},
+	"QUALITY_NO_LOCATION": {
+		"fr": "Pas d'adresse sur la carte : corrigez le lieu d'exercice.",
+		"en": "No address on the map: fix the place of practice."
+	},
+	"QUALITY_NO_OFFERS": {
+		"fr": "« Propose » est vide : cochez ce que propose la fiche.",
+		"en": "« Offers » is empty: tick what the entry offers."
+	},
+	"QUALITY_NO_ON_SITE_HOURS": {
+		"fr": "Permanence sans horaires sur place : ajoutez-les dans Horaires, canal « Sur place ».",
+		"en": "Drop-in service with no on-site hours: add them under Hours, channel « On site »."
+	},
+	"QUALITY_NO_PORTEUR": {
+		"fr": "Pas d'établissement porteur : indiquez qui gère ce service.",
+		"en": "No running organisation: say who runs this service."
+	},
+	"QUALITY_OFFER_NEEDS_A_PLACE": {
+		"fr": "Hospitalisation ou dépistage proposés par une fiche sans lieu : choisissez un type avec adresse.",
+		"en": "Hospitalisation or screening offered by an entry with no place: choose a type with an address."
+	},
+	"QUALITY_PHONE_FORMAT": {
+		"fr": "Un numéro de téléphone est mal écrit : 10 chiffres commençant par 0, ou un numéro court.",
+		"en": "A phone number is badly written: 10 digits starting with 0, or a short number."
+	},
+	"QUALITY_PORTEUR_LISTED": {
+		"fr": "Organisme gestionnaire listé comme un service : il ne devrait pas l'être.",
+		"en": "Running organisation listed as a service: it should not be."
+	},
+	"QUALITY_PORTEUR_WITHOUT_SIREN": {
+		"fr": "Organisme gestionnaire sans SIREN.",
+		"en": "Running organisation with no SIREN."
+	},
+	"QUALITY_REPORT_CLEAN": {
+		"fr": "Aucune fiche à corriger.",
+		"en": "No entry to fix."
+	},
+	"QUALITY_REPORT_COUNT": {
+		"fr": {
+			"0": "0 fiche(s)",
+			"1": "1 fiche(s)",
+			"2": "2 fiche(s)"
+		},
+		"en": {
+			"0": "0 entry(ies)",
+			"1": "1 entry(ies)",
+			"2": "2 entry(ies)"
+		}
+	},
+	"QUALITY_REPORT_INTRO": {
+		"fr": "Ce que les fiches de l'annuaire ne disent pas encore, règle par règle. Rien ici ne bloque une modification : ce sont des fiches à compléter.",
+		"en": "What the directory's entries do not say yet, rule by rule. Nothing here blocks an edit: these are entries to complete."
+	},
+	"QUALITY_REPORT_LOAD_FAILED": {
+		"fr": "Le rapport n'a pas pu être chargé.",
+		"en": "The report could not be loaded."
+	},
+	"QUALITY_REPORT_TITLE": {
+		"fr": "Qualité de l'annuaire",
+		"en": "Directory quality"
+	},
+	"QUALITY_SEXUAL_HEALTH_WITHOUT_SCREENING": {
+		"fr": "Centre de santé sexuelle qui ne propose pas le dépistage.",
+		"en": "Sexual health centre that does not offer screening."
+	},
+	"QUALITY_TITLE": {
+		"fr": "À corriger sur cette fiche",
+		"en": "To fix on this entry"
+	},
+	"QUALITY_TRAINING_WITHOUT_WEBSITE": {
+		"fr": "Formation proposée sans site où trouver les sessions.",
+		"en": "Training offered with no website to find the sessions."
+	},
+	"READMORE": {
+		"fr": "Lire la suite",
+		"en": "Read more"
+	},
+	"REDEEM_EMAIL": {
+		"fr": "Email de réclamation",
+		"en": "Redeem email"
+	},
+	"REGISTRATION_SUCCESSFUL": {
+		"fr": "Inscription réussie. Connexion en cours...",
+		"en": "Registration successful. Login now..."
+	},
+	"REMINDER_CANCELLED": {
+		"fr": "Relance arrêtée",
+		"en": "Reminder stopped"
+	},
+	"REMINDER_COMPLETED": {
+		"fr": "Relance terminée",
+		"en": "Reminder finished"
+	},
+	"REMINDER_LOGS_EMPTY": {
+		"fr": "Aucune relance pour l’instant.",
+		"en": "No reminders yet."
+	},
+	"REMINDER_LOGS_TITLE": {
+		"fr": "Historique des relances",
+		"en": "Reminder history"
+	},
+	"RESET": {
+		"fr": "Réinitialiser",
+		"en": "Reset"
+	},
+	"RESET_PASSWORD": {
+		"fr": "Réinitialiser votre mot de passe",
+		"en": "Reset your password"
+	},
+	"RESET_SUCCESSFUL": {
+		"fr": "L'e-mail de réinitialisation du mot de passe a été envoyé.",
+		"en": "Password reset e-mail has been sent."
+	},
+	"RESOURCES": {
+		"fr": "ressources",
+		"en": "resources"
+	},
+	"ROLE.ADMINISTRATOR": {
+		"fr": "Administrateur",
+		"en": "Administrator"
+	},
+	"ROLE.ADMINISTRATOR_SHORT": {
+		"fr": "Admin",
+		"en": "Admin"
+	},
+	"ROLE.ANONYMOUS": {
+		"fr": "Anonyme",
+		"en": "Anonymous"
+	},
+	"ROLE.ANONYMOUS_SHORT": {
+		"fr": "Anon",
+		"en": "Anon"
+	},
+	"ROLE.REGISTERED": {
+		"fr": "Utilisateur enregistré",
+		"en": "Registered User"
+	},
+	"ROLE.REGISTERED_SHORT": {
+		"fr": "Inscrit",
+		"en": "User"
+	},
+	"ROLE.STAFF": {
+		"fr": "Équipier",
+		"en": "Staff"
+	},
+	"ROLE.STAFF_SHORT": {
+		"fr": "Équipier",
+		"en": "Staff"
+	},
+	"ROLE.SUPERUSER": {
+		"fr": "Super-utilisateur",
+		"en": "Superuser"
+	},
+	"ROLE.SUPERUSER_SHORT": {
+		"fr": "Super",
+		"en": "Super"
+	},
+	"ROLE_CHANGE_CHOOSE": {
+		"fr": "Choisir un rôle",
+		"en": "Choose a role"
+	},
+	"ROLE_CHANGE_CONFLICT": {
+		"fr": "Ce changement est impossible.",
+		"en": "This change cannot be made."
+	},
+	"ROLE_CHANGE_FAILED": {
+		"fr": "Le changement de rôle a échoué.",
+		"en": "The role change failed."
+	},
+	"ROLE_CHANGE_FORBIDDEN": {
+		"fr": "Vous n'avez pas les droits nécessaires pour ce changement.",
+		"en": "You do not have the rights to make this change."
+	},
+	"ROLE_CHANGE_HISTORY": {
+		"fr": "Historique des rôles",
+		"en": "Role history"
+	},
+	"ROLE_CHANGE_HISTORY_BY": {
+		"fr": "Attribué par",
+		"en": "Granted by"
+	},
+	"ROLE_CHANGE_HISTORY_CURRENT": {
+		"fr": "Rôle actuel",
+		"en": "Current role"
+	},
+	"ROLE_CHANGE_HISTORY_EMPTY": {
+		"fr": "Aucun changement de rôle enregistré.",
+		"en": "No role change recorded."
+	},
+	"ROLE_CHANGE_HISTORY_ERROR": {
+		"fr": "L'historique des rôles n'a pas pu être chargé. Il n'est pas vide, il est indisponible ; rechargez la page pour réessayer.",
+		"en": "The role history could not be loaded. It is not empty — it is unavailable; reload to try again."
+	},
+	"ROLE_CHANGE_HISTORY_ON": {
+		"fr": "Attribué le",
+		"en": "Granted on"
+	},
+	"ROLE_CHANGE_NEW_ROLE": {
+		"fr": "Nouveau rôle",
+		"en": "New role"
+	},
+	"ROLE_CHANGE_SUBMIT": {
+		"fr": "Changer le rôle",
+		"en": "Change role"
+	},
+	"ROLE_CHANGE_SUSPENDED_BLOCKED": {
+		"fr": "Le rôle d'un accès suspendu ne peut pas être modifié. Rétablissez l'accès d'abord.",
+		"en": "The role of a suspended access cannot be changed. Restore the access first."
+	},
+	"ROLE_CHANGE_TITLE": {
+		"fr": "Rôle et accès",
+		"en": "Role and access"
+	},
+	"ROLE_LABEL": {
+		"fr": "Libellé du rôle",
+		"en": "Role label"
+	},
+	"SCHEDULE_HOLIDAYS_INCLUDED": {
+		"fr": "Jours fériés compris",
+		"en": "Public holidays included"
+	},
+	"SCHEDULE_ROUND_THE_CLOCK": {
+		"fr": "24 h/24 · 7 j/7",
+		"en": "24 h a day · 7 days a week"
+	},
+	"SCREENING_CERVICAL_CANCER": {
+		"fr": "cancer du col de l'utérus",
+		"en": "cervical cancer"
+	},
+	"SCREENING_COLORECTAL_CANCER": {
+		"fr": "cancer colorectal",
+		"en": "colorectal cancer"
+	},
+	"SCREENING_HYPERTENSION": {
+		"fr": "dépistage de l'hypertension artérielle'",
+		"en": "hypertension screening"
+	},
+	"SEARCH": {
+		"fr": "Recherche",
+		"en": "Search"
+	},
+	"SELECT_ARIA_FOCUSED": {
+		"fr": "Liste déroulante active, saisissez pour filtrer, flèche bas pour ouvrir le menu.",
+		"en": "Select is focused, type to refine list, press down to open the menu."
+	},
+	"SELECT_ARIA_LIST_OPEN": {
+		"fr": {
+			"0": "Vous êtes sur l'option «label». 0 résultats disponibles.",
+			"1": "Vous êtes sur l'option «label». 1 résultats disponibles.",
+			"2": "Vous êtes sur l'option «label». 2 résultats disponibles."
+		},
+		"en": {
+			"0": "You are currently focused on option «label». There are 0 results available.",
+			"1": "You are currently focused on option «label». There are 1 results available.",
+			"2": "You are currently focused on option «label». There are 2 results available."
+		}
+	},
+	"SELECT_ARIA_VALUES": {
+		"fr": "Option «values», sélectionnée.",
+		"en": "Option «values», selected."
+	},
+	"SELECT_CATEGORY": {
+		"fr": "Sélectionner un collège",
+		"en": "Select a category"
+	},
+	"SELECT_EFFECTOR": {
+		"fr": "Sélectionner un effecteur",
+		"en": "Select an effector"
+	},
+	"SELECT_PLACEHOLDER": {
+		"fr": "Sélectionner…",
+		"en": "Please select"
+	},
+	"SELECT_ROLE": {
+		"fr": "Sélectionner un rôle",
+		"en": "Select a role"
+	},
+	"SETTINGS_GROUP_CONTENT": {
+		"fr": "Contenu",
+		"en": "Content"
+	},
+	"SETTINGS_GROUP_PEOPLE": {
+		"fr": "Personnes",
+		"en": "People"
+	},
+	"SETTINGS_GROUP_SITE": {
+		"fr": "Site",
+		"en": "Site"
+	},
+	"SETTINGS_MENU": {
+		"fr": "Réglages",
+		"en": "Settings"
+	},
+	"SETTINGS_MESSAGING": {
+		"fr": "Messagerie",
+		"en": "Messaging"
+	},
+	"SET_NEW_PASSWORD": {
+		"fr": "Créer un nouveau mot de passe",
+		"en": "Set new password"
+	},
+	"SIGNIN": {
+		"fr": "Se connecter",
+		"en": "Sign in"
+	},
+	"SIGNINGIN": {
+		"fr": "Connexion en cours...",
+		"en": "Signing in..."
+	},
+	"SITES_ALL": {
+		"fr": "Tous les sites",
+		"en": "All sites"
+	},
+	"SITES_PLURAL": {
+		"fr": "Sites",
+		"en": "Sites"
+	},
+	"SITES_SINGULAR": {
+		"fr": "Site",
+		"en": "Site"
+	},
+	"SITES_TITLE": {
+		"fr": "Sites",
+		"en": "Sites"
+	},
+	"SITE_COUNT": {
+		"fr": {
+			"0": "site",
+			"1": "site",
+			"2": "sites"
+		},
+		"en": {
+			"0": "sites",
+			"1": "site",
+			"2": "sites"
+		}
+	},
+	"SKELETON_AUTOCOMPLETE_EMPTY_STATE": {
+		"fr": "Aucun résultat trouvé",
+		"en": "No results found"
+	},
+	"SLUG_SUGGESTIONS": {
+		"fr": "Adresses disponibles :",
+		"en": "Available addresses:"
+	},
+	"SORT_LABEL": {
+		"fr": "Trier",
+		"en": "Sort"
+	},
+	"STATUS_ACTIVE": {
+		"fr": "Actif",
+		"en": "Active"
+	},
+	"STATUS_ENDED": {
+		"fr": "Terminé",
+		"en": "Ended"
+	},
+	"TAGS_AT_CREATION_CONFIRM": {
+		"fr": "Valider les étiquettes",
+		"en": "Confirm the tags"
+	},
+	"TAGS_AT_CREATION_HELP": {
+		"fr": "Précisez dès maintenant les étiquettes propres à cette catégorie : elles permettent de retrouver l'entrée dans l'annuaire.",
+		"en": "Add the tags specific to this category now: they help find the entry in the directory."
+	},
+	"TAGS_AT_CREATION_NONE": {
+		"fr": "Aucune étiquette",
+		"en": "No tag"
+	},
+	"TAGS_AT_CREATION_SKIP": {
+		"fr": "Passer",
+		"en": "Skip"
+	},
+	"TAGS_AT_CREATION_TITLE": {
+		"fr": "Étiquettes",
+		"en": "Tags"
+	},
+	"TAGS_UNAVAILABLE": {
+		"fr": "Les étiquettes n'ont pas pu être chargées.",
+		"en": "The tags could not be loaded."
+	},
+	"TAG_NOT_FOR_TYPE": {
+		"fr": "Une étiquette choisie ne correspond pas à cette catégorie.",
+		"en": "A chosen tag does not match this category."
+	},
+	"TAG_UNKNOWN": {
+		"fr": "Une étiquette choisie n'existe plus.",
+		"en": "A chosen tag no longer exists."
+	},
+	"TIMELINE_TITLE": {
+		"fr": "Chronologie",
+		"en": "Timeline"
+	},
+	"TOLOGIN": {
+		"fr": "Se connecter",
+		"en": "Login"
+	},
+	"USERS_ACCESS_RESTRICTED": {
+		"fr": "Accès restreint aux super-utilisateurs et administrateurs.",
+		"en": "Access restricted to super-users and administrators."
+	},
+	"USERS_DESELECT_ALL": {
+		"fr": "Tout désélectionner",
+		"en": "Deselect all"
+	},
+	"USERS_EXPORTING": {
+		"fr": "Export en cours…",
+		"en": "Exporting…"
+	},
+	"USERS_EXPORT_LISTMONK_TOGGLE": {
+		"fr": "Exporter vers Listmonk",
+		"en": "Export to Listmonk"
+	},
+	"USERS_EXPORT_SELECTION": {
+		"fr": {
+			"0": "Exporter 0 utilisateur",
+			"1": "Exporter 1 utilisateur",
+			"2": "Exporter 2 utilisateurs"
+		},
+		"en": {
+			"0": "Export 0 users",
+			"1": "Export 1 user",
+			"2": "Export 2 users"
+		}
+	},
+	"USERS_FILTERED_COUNT": {
+		"fr": "«shown» sur «total»",
+		"en": "«shown» of «total»"
+	},
+	"USERS_FILTER_ALL": {
+		"fr": "Tous",
+		"en": "All"
+	},
+	"USERS_FILTER_LABEL": {
+		"fr": "Filtrer par rôle",
+		"en": "Filter by role"
+	},
+	"USERS_NO_RESULT": {
+		"fr": "Aucun utilisateur ne correspond.",
+		"en": "No user matches."
+	},
+	"USERS_SELECTED_COUNT": {
+		"fr": "«selected» / «total» sélectionné(s)",
+		"en": "«selected» / «total» selected"
+	},
+	"USERS_SELECT_ALL": {
+		"fr": "Tout sélectionner",
+		"en": "Select all"
+	},
+	"USER_GUIDE": {
+		"fr": "guide utilisateur",
+		"en": "user guide"
+	},
+	"USER_INVITATION_LINK": {
+		"fr": "Voir l'invitation",
+		"en": "View the invitation"
+	},
+	"USER_NO_INVITATION": {
+		"fr": "Aucune invitation liée à cet utilisateur n'a été trouvée.",
+		"en": "No invitation linked to this user was found."
+	},
+	"USER_PICTURE_VISIBILITY": {
+		"fr": "Cette photo est vue par les équipiers et les administrateurs du site, dans la liste des membres et dans la messagerie.",
+		"en": "This photo is seen by the site's staff and administrators, in the member list and in the messaging."
+	},
+	"USER_PROFILE": {
+		"fr": "Profil de «userName»",
+		"en": "«userName» profile"
+	},
+	"USER_ROLE": {
+		"fr": "Rôle",
+		"en": "Role"
+	},
+	"USER_SORT_NEWEST": {
+		"fr": "Plus récents d'abord",
+		"en": "Newest first"
+	},
+	"USER_SORT_OLDEST": {
+		"fr": "Plus anciens d'abord",
+		"en": "Oldest first"
+	},
+	"VACANT": {
+		"fr": "Vacant.",
+		"en": "Vacant."
+	},
+	"WEBSITE": {
+		"fr": "site web",
+		"en": "website"
+	},
+	"WEB_ADDRESS": {
+		"fr": "Adresse web",
+		"en": "web address"
+	},
+	"YES": {
+		"fr": "oui",
+		"en": "yes"
+	},
+	"admin_entries_active": {
+		"fr": {
+			"0": "active",
+			"1": "active",
+			"2": "actives"
+		},
+		"en": {
+			"0": "active",
+			"1": "active",
+			"2": "active"
+		}
+	},
+	"admin_entries_col_access": {
+		"fr": "Accès",
+		"en": "Access"
+	},
+	"admin_entries_col_created": {
+		"fr": "Création",
+		"en": "Created"
+	},
+	"admin_entries_col_creator": {
+		"fr": "Créée par",
+		"en": "Created by"
+	},
+	"admin_entries_col_directories": {
+		"fr": "Annuaires",
+		"en": "Directories"
+	},
+	"admin_entries_col_facility": {
+		"fr": "Structure",
+		"en": "Facility"
+	},
+	"admin_entries_col_modified": {
+		"fr": "Modification",
+		"en": "Modified"
+	},
+	"admin_entries_col_owner": {
+		"fr": "Propriétaire",
+		"en": "Owner"
+	},
+	"admin_entries_col_person": {
+		"fr": "Personne",
+		"en": "Person"
+	},
+	"admin_entries_col_state": {
+		"fr": "État",
+		"en": "State"
+	},
+	"admin_entries_col_type": {
+		"fr": "Type",
+		"en": "Type"
+	},
+	"admin_entries_deactivated_on": {
+		"fr": "Désactivée le",
+		"en": "Deactivated on"
+	},
+	"admin_entries_filter_state": {
+		"fr": "Filtrer par état",
+		"en": "Filter by state"
+	},
+	"admin_entries_inactive": {
+		"fr": {
+			"0": "inactive",
+			"1": "inactive",
+			"2": "inactives"
+		},
+		"en": {
+			"0": "inactive",
+			"1": "inactive",
+			"2": "inactive"
+		}
+	},
+	"admin_entries_no_owner": {
+		"fr": "aucun",
+		"en": "none"
+	},
+	"admin_entries_none": {
+		"fr": "Aucune entrée",
+		"en": "No entries"
+	},
+	"admin_entries_subtitle": {
+		"fr": "Toutes les entrées de l'annuaire, actives et inactives",
+		"en": "Every entry in the directory, active and inactive"
+	},
+	"admin_entries_title": {
+		"fr": "Entrées",
+		"en": "Entries"
+	},
+	"admin_entries_total": {
+		"fr": {
+			"0": "entrée",
+			"1": "entrée",
+			"2": "entrées"
+		},
+		"en": {
+			"0": "entries",
+			"1": "entry",
+			"2": "entries"
+		}
+	},
+	"admin_entries_without_owner": {
+		"fr": {
+			"0": "sans propriétaire",
+			"1": "sans propriétaire",
+			"2": "sans propriétaire"
+		},
+		"en": {
+			"0": "without owner",
+			"1": "without owner",
+			"2": "without owner"
+		}
+	},
+	"batch_email": {
+		"fr": "e-mail groupé",
+		"en": "batch email"
+	},
+	"category": {
+		"fr": {
+			"0": "catégorie",
+			"1": "catégorie",
+			"2": "catégories"
+		},
+		"en": {
+			"0": "categories",
+			"1": "category",
+			"2": "categories"
+		}
+	},
+	"create_entry_cta": {
+		"fr": "Créer votre entrée!",
+		"en": "Create your entry!"
+	},
+	"creator": {
+		"fr": "Créateur",
+		"en": "Creator"
+	},
+	"from": {
+		"fr": "de",
+		"en": "from"
+	},
+	"invitation": {
+		"fr": {
+			"0": "invitation",
+			"1": "invitation",
+			"2": "invitations"
+		},
+		"en": {
+			"0": "invitations",
+			"1": "invitation",
+			"2": "invitations"
+		}
+	},
+	"invitee_noun": {
+		"fr": {
+			"0": "invitation",
+			"1": "invitation",
+			"2": "invitations"
+		},
+		"en": {
+			"0": "invitations",
+			"1": "invitation",
+			"2": "invitations"
+		}
+	},
+	"mention_ipa": {
+		"fr": {
+			"0": "mention",
+			"1": "mention",
+			"2": "mentions"
+		},
+		"en": {
+			"0": "specialties",
+			"1": "specialty",
+			"2": "specialties"
+		}
+	},
+	"my_entries": {
+		"fr": {
+			"0": "mon entrée",
+			"1": "mon entrée",
+			"2": "mes entrées"
+		},
+		"en": {
+			"0": "my entries",
+			"1": "my entry",
+			"2": "my entries"
+		}
+	},
+	"no_entry": {
+		"fr": "Aucune entrée.",
+		"en": "No entry."
+	},
+	"owner": {
+		"fr": "Propriétaire",
+		"en": "Owner"
+	},
+	"selected": {
+		"fr": {
+			"0": "sélectionné",
+			"1": "sélectionné",
+			"2": "sélectionnés"
+		},
+		"en": {
+			"0": "selected",
+			"1": "selected",
+			"2": "selected"
+		}
+	},
+	"sent_emails": {
+		"fr": "e-mails envoyés",
+		"en": "sent emails"
+	},
+	"signin_cta": {
+		"fr": "Pour tester, connectez-vous !",
+		"en": "To test, sign in!"
+	},
+	"signout": {
+		"fr": "Se déconnecter",
+		"en": "Sign out"
+	},
+	"slug": {
+		"fr": "permalien",
+		"en": "slug"
+	},
+	"tag": {
+		"fr": {
+			"0": "étiquette",
+			"1": "étiquette",
+			"2": "étiquettes"
+		},
+		"en": {
+			"0": "tags",
+			"1": "tag",
+			"2": "tags"
+		}
+	},
+	"user_noun": {
+		"fr": {
+			"0": "Utilisateur",
+			"1": "Utilisateur",
+			"2": "Utilisateurs"
+		},
+		"en": {
+			"0": "Users",
+			"1": "User",
+			"2": "Users"
+		}
+	},
+	"with": {
+		"fr": "avec",
+		"en": "with"
+	}
+}
