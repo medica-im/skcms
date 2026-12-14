@@ -236,6 +236,9 @@ export default defineConfig(({ mode }) => {
 				$var: path.resolve('./src/var')
 			}
 		},
+		// Only reached when a picture is cropped: found that late, it is optimized mid-run and Vite
+		// reloads every page open on that server, a BDD scenario's included (2026-12-14).
+		optimizeDeps: { include: ['cropperjs'] },
 		server: {
 			host: true,
 			// Vite rejects requests whose Host header it doesn't recognize
