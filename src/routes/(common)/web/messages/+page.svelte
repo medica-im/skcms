@@ -30,15 +30,16 @@
 	import { getLocale } from '$prgld/runtime.js';
 	import { formatShortDateTime } from '#lib/utils/dateTimeFormat.ts';
 	import { author, originParts } from '#lib/Messaging/senders.ts';
-	import type { Message, OriginKind } from '#lib/Messaging/types.ts';
+	import type { Message } from '#lib/Messaging/types.ts';
 	import {
 		deleteMessage,
 		reportSpam,
 		deleteSentMessage,
 		markSeen,
-		setMessageStatus,
-		setNotifyWithBody
+		setMessageStatus
 	} from '$src/messaging.remote.ts';
+	import PersonalSettings from '#lib/Messaging/PersonalSettings.svelte';
+	import DirectOffNote from '#lib/Messaging/DirectOffNote.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -46,12 +47,6 @@
 	let selectedUid: string | null = $state(null);
 	const selected = $derived(data.messages.find((message) => message.uid === selectedUid) ?? null);
 	const unverified = $derived(selected ? !author(selected).verified : false);
-
-	const kindWords: Record<OriginKind, () => string> = {
-		site: () => m.MESSAGING_INBOX_KIND_SITE(),
-		entry: () => m.MESSAGING_INBOX_KIND_ENTRY(),
-		user: () => m.MESSAGING_INBOX_KIND_USER()
-	};
 
 	const quarantineWords: Record<string, () => string> = {
 		flagged_link: () => m.MESSAGING_QUARANTINE_FLAGGED_LINK(),
@@ -123,8 +118,10 @@
 		untrack(() => refreshAll());
 	});
 
+	// Opting out of direct messages stops sending them too: no new message, no reply in the app.
+	const directOff = $derived(!!data.direct?.inbox && !data.direct.inbox.enabled);
 	const canWriteFirst = $derived(
-		['staff', 'administrator', 'superuser'].includes(page.data?.user?.role)
+		!directOff && ['staff', 'administrator', 'superuser'].includes(page.data?.user?.role)
 	);
 
 	const shown = $derived(data.messages.filter((message) => matches(data.folder, message)));
@@ -152,6 +149,9 @@
 				<div class="ml-auto"><Compose /></div>
 			{/if}
 		</header>
+		{#if directOff && !data.settings}
+			<DirectOffNote />
+		{/if}
 
 		<div class="grid min-h-0 flex-1 md:grid-cols-[15rem_minmax(0,1fr)]">
 			<aside class="overflow-y-auto border-surface-500/20 p-2 max-md:hidden md:border-r" data-testid="folder-column">
@@ -161,37 +161,8 @@
 		{#if !data.inboxes.length && !data.sent && !data.settings}
 			<p class="p-6 text-surface-700-200-token" data-testid="no-inbox">{m.MESSAGING_INBOX_NONE()}</p>
 		{:else if data.settings}
-			<div class="min-h-0 flex-1 overflow-y-auto p-4 sm:p-6" data-testid="messaging-settings">
-				<div class="mx-auto max-w-2xl space-y-4">
-					<h2 class="text-lg font-semibold">{m.MESSAGING_SETTINGS_NOTIFY_TITLE()}</h2>
-					<p class="text-surface-700-200-token">{m.MESSAGING_SETTINGS_NOTIFY_HELP()}</p>
-					<ul class="divide-y divide-surface-500/20 rounded-container-token border border-surface-500/20">
-						{#each data.inboxes as summary (summary.inbox.uid)}
-							<li>
-								<label class="flex min-h-11 items-center gap-3 px-4 py-3">
-									<input
-										class="checkbox"
-										type="checkbox"
-										checked={summary.with_body}
-										onchange={(event) =>
-											change(
-												setNotifyWithBody({
-													uid: summary.inbox.uid,
-													with_body: event.currentTarget.checked
-												})
-											)}
-									/>
-									<span class="min-w-0">
-										{#if data.inboxes.length > 1}
-											<span class="block font-semibold">{kindWords[summary.inbox.kind]()}</span>
-										{/if}
-										<span class="block">{m.MESSAGING_NOTIFY_WITH_BODY()}</span>
-									</span>
-								</label>
-							</li>
-						{/each}
-					</ul>
-				</div>
+			<div class="min-h-0 flex-1 overflow-y-auto p-4 sm:p-6">
+				<PersonalSettings direct={data.direct} inboxes={data.inboxes} onchanged={() => change(Promise.resolve())} />
 			</div>
 		{:else}
 			<div class="grid min-h-0 flex-1 md:grid-rows-[minmax(11rem,40%)_minmax(0,1fr)]">
@@ -332,7 +303,7 @@
 								<!-- Answering: the address is on the button, so nobody has to guess where it goes. -->
 								{#if selected.sender_email || selected.sender_phone || selected.sender_user_uid}
 									<div class="flex flex-wrap items-center gap-2">
-										{#if selected.sender_user_uid}
+										{#if selected.sender_user_uid && !directOff}
 											{#key selected.uid}
 												<ReplyDialog
 													uid={selected.uid}

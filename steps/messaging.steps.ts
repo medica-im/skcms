@@ -21,7 +21,7 @@ async function until(action: () => Promise<unknown>, probe: () => Promise<unknow
 let typed: Record<string, string> = {};
 
 /** What a scenario leaves behind, so the After hook can put it back. */
-const own: { orgUid?: string; inboxUid?: string; touched: boolean } = { touched: false };
+const own: { orgUid?: string; inboxUid?: string; touched: boolean; directOff?: boolean } = { touched: false };
 
 /** Rows these scenarios create are recognisable by this, and only by this. */
 const E2E_HASH = 'e2e';
@@ -329,19 +329,57 @@ const folder = (page: Page, key: string) => page.getByTestId(`folder-${key}`).lo
 
 When('I open the settings folder', async ({ page }) => {
 	await folder(page, 'settings').click();
-	await expect(page.getByTestId('messaging-settings')).toBeVisible();
+	await expect(page.getByTestId('personal-settings')).toBeVisible();
 });
 
-Then(
-	'I can choose whether the notification email includes the body of the message',
-	async ({ page }) => {
-		const box = page.getByTestId('messaging-settings').getByRole('checkbox').first();
-		await expect(box).toBeVisible();
-		await expect(page.getByTestId('messaging-settings')).toContainText(
-			"Inclure le corps du message dans l'e-mail de notification"
-		);
-	}
-);
+const directSettings = (page: Page) => page.getByTestId('personal-settings').getByTestId('settings-direct');
+
+Then('direct messages are on and emailed to me', async ({ page }) => {
+	await expect(directSettings(page).getByTestId('direct-enabled')).toBeChecked();
+	await expect(directSettings(page).getByTestId('notify-email')).toBeChecked();
+});
+
+Then('I can choose whether that email includes the message', async ({ page }) => {
+	await expect(directSettings(page).getByTestId('notify-with-body')).toBeVisible();
+});
+
+When('I turn direct messages off', async ({ page }) => {
+	own.directOff = true;
+	const toggle = directSettings(page).getByTestId('direct-enabled');
+	// Enabled only once hydrated: before that a click flips the box and nothing is saved.
+	await expect(toggle).toBeEnabled();
+	const saved = page.waitForResponse(
+		(r) => r.request().method() === 'POST' && r.url().includes('/_app/remote/')
+	);
+	await toggle.click();
+	await saved;
+	await expect(toggle).not.toBeChecked();
+});
+
+Then('no email choice for direct messages is offered', async ({ page }) => {
+	await expect(directSettings(page).getByTestId('direct-off-help')).toBeVisible();
+	await expect(directSettings(page).getByTestId('notify-email')).toHaveCount(0);
+});
+
+Then('the messaging says direct messages are off and leads to the settings', async ({ page }) => {
+	const note = page.getByTestId('direct-off-note');
+	await expect(note).toBeVisible();
+	await note.getByRole('link', { name: 'Réglages' }).click();
+	await expect(page.getByTestId('personal-settings')).toBeVisible();
+	await expect(page.getByTestId('direct-off-note')).toHaveCount(0);
+});
+
+Then('I cannot start a new message', async ({ page }) => {
+	await expect(page.getByTestId('personal-settings')).toBeVisible();
+	await expect(page.getByTestId('compose-open')).toHaveCount(0);
+});
+
+/** The staff test user is shared by every scenario: one that turned direct messages off turns them back on. */
+After(async ({ baseURL }) => {
+	if (!own.directOff) return;
+	own.directOff = false;
+	await api(baseURL, 'staff', 'PATCH', '/me/direct-inbox', { enabled: true });
+});
 
 Given('I use a phone', async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 844 });

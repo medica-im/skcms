@@ -14,6 +14,7 @@ export type MessageKey =
 	| 'MESSAGING_FORM_ERROR_RATE_LIMITED'
 	| 'MESSAGING_FORM_ERROR_AUDIENCE'
 	| 'MESSAGING_FORM_ERROR_CLOSED'
+	| 'MESSAGING_FORM_ERROR_DIRECT_OFF'
 	| 'MESSAGING_FORM_ERROR_GENERIC';
 
 export interface Explained {
@@ -42,7 +43,8 @@ const REFUSALS: Record<string, MessageKey> = {
 	altcha: 'MESSAGING_FORM_ERROR_ALTCHA',
 	rate_limited: 'MESSAGING_FORM_ERROR_RATE_LIMITED',
 	audience: 'MESSAGING_FORM_ERROR_AUDIENCE',
-	inbox_closed: 'MESSAGING_FORM_ERROR_CLOSED'
+	inbox_closed: 'MESSAGING_FORM_ERROR_CLOSED',
+	direct_messages_off: 'MESSAGING_FORM_ERROR_DIRECT_OFF'
 };
 
 const isDetail = (detail: unknown): detail is { code: string; problems: Problem[] } =>

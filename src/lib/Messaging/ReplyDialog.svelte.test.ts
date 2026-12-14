@@ -69,6 +69,19 @@ describe('ReplyDialog', () => {
 		await expect.element(answer()).toHaveValue('Oui, à 10 h.');
 	});
 
+	it('says to answer by email or phone when the member no longer receives direct messages', async () => {
+		remote.replyToMessage.mockResolvedValue({ success: false, status: 409 });
+		render(ReplyDialog, props);
+		await opener().click();
+		await answer().fill('Oui, à 10 h.');
+
+		await page.getByRole('button', { name: 'Envoyer la réponse' }).click();
+
+		await expect
+			.element(page.getByRole('alert'))
+			.toHaveTextContent('Cette personne ne reçoit plus de messages directs');
+	});
+
 	it('cannot send an empty answer', async () => {
 		render(ReplyDialog, props);
 		await opener().click();

@@ -69,17 +69,40 @@ Feature: Reading the messages sent to the site
       Then the activity lists the message
       And the page shows neither "Texte secret." nor "Jean Dupont"
 
-  Rule: The notification choice lives in its own folder
+  Rule: Each member's notification choices live in their own folder
 
-    Whether the notification email carries the body of a message is the reader's own
-    choice, made once, so it sits in the settings folder and not in the way of the list.
+    A new message is emailed to its readers until they turn that off, for each place their
+    messages come from; while it is, they choose whether the email carries the message or
+    only says there is one. Only what applies to them is offered. The choices are made once,
+    so they sit in the settings folder and not in the way of the list.
 
-    Scenario: A reader finds it under « Réglages », not in the list
-      Given I am signed in with the role "staff"
+    Scenario: A reader finds them under « Réglages », not in the list
+      Given the site offers direct messages
+      And I am signed in with the role "staff"
       When I open my messages
       Then the notification choice is not in the list
       When I open the settings folder
-      Then I can choose whether the notification email includes the body of the message
+      Then direct messages are on and emailed to me
+      And I can choose whether that email includes the message
+
+  Rule: A member who turns direct messages off neither receives nor sends them
+
+    Turned off, they disappear from the list of members to write to and lose « Nouveau
+    message »; only the switch is left in their settings. Their entries' contact forms and the
+    site's contact page are not direct messages and stay as they are. The dashboard says so.
+
+    Scenario: Turning direct messages off leaves only the switch, and no new message
+      Given the site offers direct messages
+      And I am signed in with the role "staff"
+      When I open my messages
+      And I open the settings folder
+      And I turn direct messages off
+      Then no email choice for direct messages is offered
+      And I cannot start a new message
+      When I open my messages
+      Then the messaging says direct messages are off and leads to the settings
+      When I open my dashboard on a screen of 1280 by 900 pixels
+      Then my dashboard says direct messages are off
 
   Rule: On a phone a message opens full screen and stays open
 

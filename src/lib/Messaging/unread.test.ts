@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { catchUpOnOpen, parseInboxEvent, totalUnread } from './unread';
 
-const summary = (unread: number) => ({ unread, unwanted: 0, with_body: false, inbox: {} as never });
+const summary = (unread: number) => ({ unread, unwanted: 0, with_body: false, notify: true, entry: null, inbox: {} as never });
 
 describe('the unread count', () => {
 	it('adds up the inboxes the user reads', () => {

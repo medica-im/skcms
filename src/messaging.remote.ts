@@ -36,9 +36,9 @@ export const deleteSentMessage = command(Uid, ({ uid }) => call(`/me/sent/${uid}
 
 export const reportSpam = command(Uid, ({ uid }) => call(`/messages/${uid}/spam`, 'POST'));
 
-export const setNotifyWithBody = command(
-	z.object({ uid: z.string().min(1), with_body: z.boolean() }),
-	({ uid, with_body }) => call(`/me/inboxes/${uid}`, 'PATCH', { with_body })
+export const setReaderPrefs = command(
+	z.object({ uid: z.string().min(1), notify: z.boolean().optional(), with_body: z.boolean().optional() }),
+	({ uid, ...prefs }) => call(`/me/inboxes/${uid}`, 'PATCH', prefs)
 );
 
 export const saveEntryInbox = command(

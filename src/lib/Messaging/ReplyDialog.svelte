@@ -18,6 +18,8 @@
 	let answer = $state('');
 	let sending = $state(false);
 	let failed = $state(false);
+	/** Refused because the member no longer receives direct messages, or left: email or phone is left. */
+	let refused = $state(false);
 	/** Shown beside the button once the answer went, until the dialog opens again: no timer to outrun. */
 	let sent = $state(false);
 
@@ -67,6 +69,7 @@
 			const outcome = await replyToMessage({ uid, body: answer });
 			if (!outcome.success) {
 				failed = true;
+				refused = outcome.status === 409;
 				return;
 			}
 			answer = '';
@@ -119,7 +122,9 @@
 				bind:value={answer}
 			></textarea>
 			{#if failed}
-				<p class="text-error-700-200-token" role="alert">{m.MESSAGING_REPLY_ERROR()}</p>
+				<p class="text-error-700-200-token" role="alert">
+					{refused ? m.MESSAGING_REPLY_REFUSED() : m.MESSAGING_REPLY_ERROR()}
+				</p>
 			{/if}
 			<div class="flex flex-wrap items-center gap-3">
 				<button type="submit" class="btn min-h-11 px-4 variant-filled-primary" disabled={sending || !answer.trim()}>

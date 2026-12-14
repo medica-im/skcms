@@ -7,6 +7,7 @@
 	import { APP_URL } from '#lib/utils/appUrl.ts';
 	import { saveEntryInbox } from '$src/messaging.remote.ts';
 	import FormDialog from './FormDialog.svelte';
+	import ReaderPrefs from './ReaderPrefs.svelte';
 	import type { Audience, ContactInbox, PersonalInbox } from './types';
 
 	let { entryUid, editMode = false }: { entryUid: string; editMode?: boolean } = $props();
@@ -45,6 +46,13 @@
 
 	onMount(refresh);
 
+	/** The owner's own email choices for this entry, while its form is open. */
+	const mine = $derived.by(() => {
+		const inbox = owned?.inbox;
+		const me = owned?.readers.find((reader) => reader.uid === page.data.user?.uid);
+		return owned?.available && inbox?.enabled && me ? { inbox, notify: me.notify, with_body: me.with_body } : null;
+	});
+
 	const changed = $derived(
 		(owned?.inbox?.enabled ?? false) !== enabled || chosen(owned?.inbox?.audience) !== audience
 	);
@@ -72,7 +80,7 @@
 			<p>{m.MESSAGING_ENTRY_NOT_OFFERED()}</p>
 		{:else}
 			<label class="flex min-h-11 items-center gap-3">
-				<input class="checkbox" type="checkbox" bind:checked={enabled} />
+				<input class="checkbox" type="checkbox" bind:checked={enabled} data-testid="entry-form-enabled" />
 				<span>{m.MESSAGING_ENTRY_SETTINGS_ENABLED()}</span>
 			</label>
 			<label class="label">
@@ -107,6 +115,12 @@
 			</div>
 		{/if}
 	</form>
+	{#if mine}
+		<section class="card p-4 space-y-2 my-4" data-testid="entry-notify-settings">
+			<h4 class="h4">{m.MESSAGING_SETTINGS_NOTIFY_TITLE()}</h4>
+			<ReaderPrefs summary={mine} />
+		</section>
+	{/if}
 {:else if contact?.open && contact.uid}
 	<div class="my-4 space-y-3" data-testid="entry-contact">
 		<FormDialog

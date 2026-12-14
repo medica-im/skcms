@@ -78,6 +78,16 @@ Then('the Google panel still shows my Google name', async ({ page }) => {
 	await expect(page.getByTestId('provider-name')).toHaveText(googleName);
 });
 
-Then('the box accepting direct messages is checked', async ({ page }) => {
-	await expect(page.getByTestId('direct-inbox-settings').getByRole('checkbox')).toBeChecked({ timeout: 15_000 });
+Then('my dashboard does not say direct messages are off', async ({ page }) => {
+	await expect(page.getByTestId('messaging-settings-shortcut')).toBeVisible({ timeout: 15_000 });
+	await expect(page.getByTestId('messaging-summary-direct-off')).toHaveCount(0);
+});
+
+Then('my dashboard says direct messages are off', async ({ page }) => {
+	await expect(page.getByTestId('messaging-summary-direct-off')).toBeVisible({ timeout: 15_000 });
+});
+
+Then('my dashboard leads to my messaging settings', async ({ page }) => {
+	await page.getByTestId('messaging-settings-shortcut').click();
+	await expect(page.getByTestId('personal-settings')).toBeVisible();
 });

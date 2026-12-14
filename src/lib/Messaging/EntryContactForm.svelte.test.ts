@@ -11,9 +11,9 @@ import { page } from 'vitest/browser';
  * an entry stored that way reads as the team until its owner saves.
  */
 
-const remote = vi.hoisted(() => ({ saveEntryInbox: vi.fn() }));
+const remote = vi.hoisted(() => ({ saveEntryInbox: vi.fn(), setReaderPrefs: vi.fn() }));
 vi.mock('../../messaging.remote', () => remote);
-vi.mock('$app/state', () => ({ page: { data: { session: { user: {} } } } }));
+vi.mock('$app/state', () => ({ page: { data: { session: { user: {} }, user: { uid: 'u1' } } } }));
 
 import EntryContactForm from './EntryContactForm.svelte';
 
@@ -23,7 +23,11 @@ const answers = (inbox: { enabled: boolean; audience: string } | null, available
 		vi.fn(async (url: string) => {
 			const body = String(url).endsWith('/contact-inbox')
 				? { uid: null, open: false }
-				: { available, inbox: inbox && { uid: 'i1', kind: 'entry', org_uid: 'o', ...inbox }, readers: [] };
+				: {
+						available,
+						inbox: inbox && { uid: 'i1', kind: 'entry', org_uid: 'o', ...inbox },
+						readers: [{ uid: 'u1', email: 'u1@example.org', name: 'U1', with_body: false, notify: true }]
+					};
 			return new Response(JSON.stringify(body), { status: 200 });
 		})
 	);
@@ -33,7 +37,7 @@ beforeEach(() => remote.saveEntryInbox.mockReset());
 afterEach(() => vi.unstubAllGlobals());
 
 const menu = () => page.getByTestId('entry-audience');
-const box = () => page.getByRole('checkbox');
+const box = () => page.getByTestId('entry-form-enabled');
 
 describe('EntryContactForm settings', () => {
 	it('greys out who may write while the form is off, and says why', async () => {
@@ -94,5 +98,33 @@ describe('EntryContactForm settings', () => {
 		await page.getByRole('button', { name: 'Enregistrer' }).click();
 
 		expect(remote.saveEntryInbox).toHaveBeenCalledWith({ entry: 'e1', enabled: true, audience: 'staff' });
+	});
+});
+
+/**
+ * As a convenience, the owner also finds here, while the form is open, whether a new message
+ * of this entry is emailed to them and with what: the same choice as its row in Réglages.
+ */
+describe('EntryContactForm email choices', () => {
+	beforeEach(() => remote.setReaderPrefs.mockReset().mockResolvedValue({ success: true, status: 204 }));
+
+	it('offers the owner the email choices of an open form', async () => {
+		answers({ enabled: true, audience: 'public' });
+		render(EntryContactForm, { entryUid: 'e1', editMode: true });
+		const prefs = page.getByTestId('entry-notify-settings');
+
+		await expect.element(prefs.getByTestId('notify-email')).toBeChecked();
+
+		await prefs.getByTestId('notify-with-body').click();
+
+		expect(remote.setReaderPrefs).toHaveBeenCalledWith({ uid: 'i1', with_body: true });
+	});
+
+	it('offers none while the form is closed', async () => {
+		answers({ enabled: false, audience: 'public' });
+		render(EntryContactForm, { entryUid: 'e1', editMode: true });
+		await expect.element(menu()).toBeDisabled();
+
+		await expect.element(page.getByTestId('entry-notify-settings')).not.toBeInTheDocument();
 	});
 });

@@ -80,6 +80,10 @@ export interface InboxSummary {
 	/** Held back as unwanted and not looked at yet. */
 	unwanted: number;
 	with_body: boolean;
+	/** Whether a new message is emailed to this reader: on until they turn it off. */
+	notify: boolean;
+	/** For an entry inbox, whom it is about, to tell an owner's several entries apart. */
+	entry: Origin | null;
 }
 
 export interface Member {
@@ -90,6 +94,7 @@ export interface Member {
 
 export interface Reader extends Member {
 	with_body: boolean;
+	notify: boolean;
 }
 
 export interface SiteSettings {

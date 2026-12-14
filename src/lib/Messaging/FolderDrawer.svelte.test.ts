@@ -29,7 +29,7 @@ import { foldersFor, type Place } from './folders';
 import type { InboxSummary } from './types';
 
 const summary = (kind: 'site' | 'entry' | 'user', unread = 0, unwanted = 0): InboxSummary =>
-	({ inbox: { uid: kind, kind, enabled: true, audience: 'public', org_uid: 'o' }, unread, unwanted, with_body: false });
+	({ inbox: { uid: kind, kind, enabled: true, audience: 'public', org_uid: 'o' }, unread, unwanted, with_body: false, notify: true, entry: null });
 
 const props = (place: Place = { folder: 'contact', unwanted: false }) => ({
 	folders: foldersFor([summary('site', 2), summary('user')], place),

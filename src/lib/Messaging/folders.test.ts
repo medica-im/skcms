@@ -11,7 +11,7 @@ import { foldersFor, matches, parseFolder } from './folders';
 import type { InboxSummary } from './types';
 
 const summary = (kind: 'site' | 'entry' | 'user', unread = 0, unwanted = 0): InboxSummary =>
-	({ inbox: { uid: kind, kind, enabled: true, audience: 'public', org_uid: 'o' }, unread, unwanted, with_body: false });
+	({ inbox: { uid: kind, kind, enabled: true, audience: 'public', org_uid: 'o' }, unread, unwanted, with_body: false, notify: true, entry: null });
 
 const params = (query: string) => new URLSearchParams(query);
 const all = { folder: 'all', unwanted: false } as const;

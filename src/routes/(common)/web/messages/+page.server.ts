@@ -3,7 +3,7 @@ import { resolve } from '$app/paths';
 import { authReq } from '#lib/utils/request.ts';
 import { variables } from '#lib/utils/constants.ts';
 import { parseFolder } from '#lib/Messaging/folders.ts';
-import type { InboxSummary, Message } from '#lib/Messaging/types.ts';
+import type { InboxSummary, Message, PersonalInbox } from '#lib/Messaging/types.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ url, cookies, locals, fetch }) => {
@@ -21,6 +21,8 @@ export const load: PageServerLoad = async ({ url, cookies, locals, fetch }) => {
 		return response.json();
 	};
 
+	// First: it makes the member's own inbox when the site offers direct messages, so it is among those read below.
+	const direct = await get<PersonalInbox>('/me/direct-inbox');
 	const inboxes = (await get<InboxSummary[]>('/me/inboxes')) ?? [];
 	// The folder read: everything, a kind of inbox (alone or its held-back messages), sent or settings.
 	const { folder, unwanted } = parseFolder(url.searchParams);
@@ -33,5 +35,5 @@ export const load: PageServerLoad = async ({ url, cookies, locals, fetch }) => {
 			? ((await get<Message[]>('/me/sent')) ?? [])
 			: ((await get<Message[]>(`/messages?quarantined=${unwanted}`)) ?? []);
 
-	return { inboxes, messages, folder, unwanted, sent, settings };
+	return { direct, inboxes, messages, folder, unwanted, sent, settings };
 };

@@ -36,10 +36,14 @@ Feature: A member's dashboard
       Then my dashboard shows the display name "Équipier E2E"
       And the Google panel still shows my Google name
 
-  Rule: Direct messages are accepted until a member opts out
+  Rule: The dashboard says how the messaging is set, and the settings are in the messaging
 
-    Scenario: A member who never chose accepts them
+    The choices themselves live in the messaging's « Réglages » folder; the dashboard only
+    says what differs from how they come, and leads there.
+
+    Scenario: A member who never chose has nothing turned off
       Given the site offers direct messages
       And I am signed in with the role "staff"
       When I open my dashboard on a screen of 1280 by 900 pixels
-      Then the box accepting direct messages is checked
+      Then my dashboard does not say direct messages are off
+      And my dashboard leads to my messaging settings

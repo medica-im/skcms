@@ -53,7 +53,8 @@ describe('a refusal that is not about the fields', () => {
 		[400, 'altcha', 'MESSAGING_FORM_ERROR_ALTCHA'],
 		[429, 'rate_limited', 'MESSAGING_FORM_ERROR_RATE_LIMITED'],
 		[403, 'audience', 'MESSAGING_FORM_ERROR_AUDIENCE'],
-		[404, 'inbox_closed', 'MESSAGING_FORM_ERROR_CLOSED']
+		[404, 'inbox_closed', 'MESSAGING_FORM_ERROR_CLOSED'],
+		[409, 'direct_messages_off', 'MESSAGING_FORM_ERROR_DIRECT_OFF']
 	])('%i %s has its own sentence', (status, code, key) => {
 		expect(explain(status, { code, problems: [] })).toEqual({ fields: {}, suggestion: null, general: key });
 	});
