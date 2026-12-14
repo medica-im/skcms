@@ -52,6 +52,11 @@ export interface Link {
 	 * with an ArchiveBadge. `active: false` instead hides the link.
 	 */
 	archive?: boolean;
+	/**
+	 * Listed in the menu for everyone, but the page opens only for staff and up
+	 * (requireMember in its +page.server.ts). Kept out of the sitemap.
+	 */
+	reserved?: boolean;
 	preload?: string;
 	/**
 	 * Pages below this one that the breadcrumb may name.

@@ -6,14 +6,14 @@ import { base } from '#lib/utils/base.ts';
 import type { MenuNavCat } from '#lib/interfaces/variables.interface.ts';
 import type { SitemapUrl } from './sitemap';
 
-/** Every category page and every page the menu shows a link to, once, in menu order. */
+/** Every category page and every public page the menu shows a link to, once, in menu order. */
 export function menuPaths(menu: MenuNavCat[]): string[] {
 	const paths = new Set<string>();
 	for (const category of menu) {
 		for (const nav of category.list) {
 			if (nav.href) paths.add(nav.href);
 			for (const link of nav.list) {
-				if (link.active !== false) paths.add(link.href);
+				if (link.active !== false && !link.reserved) paths.add(link.href);
 			}
 		}
 	}

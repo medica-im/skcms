@@ -38,7 +38,8 @@ const menu = [
 				list: [
 					link('/education-sante'),
 					link('/education-sante/parentalite', { archive: true }),
-					link('/education-sante/hidden', { active: false })
+					link('/education-sante/hidden', { active: false }),
+					link('/education-sante/equipe', { reserved: true })
 				]
 			}
 		]
@@ -56,6 +57,10 @@ describe('menuPaths', () => {
 
 	it('leaves out a link the menu hides', () => {
 		expect(menuPaths(menu)).not.toContain('/education-sante/hidden');
+	});
+
+	it('leaves out a link the menu shows but only staff can open', () => {
+		expect(menuPaths(menu)).not.toContain('/education-sante/equipe');
 	});
 });
 
