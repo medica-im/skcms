@@ -40,6 +40,15 @@ describe('DismissibleAlert', () => {
 		expect(document.cookie).toContain('dismissed-alerts=closed-before,association-alert-v1');
 	});
 
+	it('can be closed with a tap target of at least 44px, for older visitors', async () => {
+		render(DismissibleAlert, { id: 'association-alert-v1', children });
+
+		const close = page.getByRole('button', { name: 'Fermer' }).element().getBoundingClientRect();
+
+		expect(close.width).toBeGreaterThanOrEqual(44);
+		expect(close.height).toBeGreaterThanOrEqual(44);
+	});
+
 	it('closes without asking when the alert is only a result to acknowledge', async () => {
 		// The warning about cookies suits an announcement closed for good; a
 		// reminder's report is read once and done with.

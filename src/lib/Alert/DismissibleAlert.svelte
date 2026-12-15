@@ -50,14 +50,18 @@
 <style lang="postcss">
 	.dismissible-alert {
 		position: relative;
-		padding: 1.5rem 2.5rem 1.5rem 1.5rem;
+		padding: 1.5rem 3rem 1.5rem 1.5rem;
 		border-radius: var(--theme-rounded-container);
 	}
 	.close-btn {
 		position: absolute;
-		top: 0.5rem;
-		right: 0.5rem;
-		padding: 0.25rem;
+		top: 0.25rem;
+		right: 0.25rem;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 2.75rem;
+		height: 2.75rem;
 		cursor: pointer;
 		background: none;
 		border: none;
