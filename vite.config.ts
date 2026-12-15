@@ -87,7 +87,12 @@ export default defineConfig(({ mode }) => {
 					dir: ENV_DIR ?? process.cwd()
 				},
 				files: {
-					routes: ROUTES_DIR
+					routes: ROUTES_DIR,
+					// A site's own static files, served from the root of its domain
+					// under their own names: the address a share card or a crawler
+					// keeps must not change with each build, as the hashed names of
+					// imported assets do.
+					assets: `${ROUTES_DIR}/(skvar)/(var)/static`
 				},
 				version: {
 					// What the running app compares itself against: the client polls
