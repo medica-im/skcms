@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { isHttpError, isRedirect } from '@sveltejs/kit';
+import { resolve } from '$app/paths';
 import { requireMember } from './requireMember';
 
 const event = (session: object | null, role?: string) => ({
@@ -21,7 +22,7 @@ describe('requireMember', () => {
 	it('sends an anonymous visitor to sign in, then back to the page', async () => {
 		const e = await thrown(requireMember(event(null), 'reserved-forbidden'));
 		expect(isRedirect(e)).toBe(true);
-		expect(isRedirect(e) && e.location).toBe('/signin?redirectTo=/reserved/page');
+		expect(isRedirect(e) && e.location).toBe(`${resolve('/signin')}?redirectTo=/reserved/page`);
 	});
 
 	it.each(['registered', 'anonymous'])('refuses a signed-in %s user with a 403 naming them', async (role) => {
