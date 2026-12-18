@@ -1,4 +1,5 @@
 import { error, redirect } from '@sveltejs/kit';
+import { resolve } from '$app/paths';
 import { userRoles } from './roles';
 
 type ReservedEvent = {
@@ -17,7 +18,7 @@ type ReservedEvent = {
 export async function requireMember({ url, locals, parent }: ReservedEvent, type: string) {
 	const session = await locals.auth();
 	if (!session) {
-		redirect(303, `/signin?redirectTo=${url.pathname}`);
+		redirect(303, resolve(`signin?redirectTo=${url.pathname}`));
 	}
 	const { user } = await parent();
 	if (!userRoles(user?.role).Member) {
