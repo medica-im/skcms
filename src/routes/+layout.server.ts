@@ -5,7 +5,7 @@ import { authReq } from '#lib/utils/request.ts';
 import { getEntries } from '#lib/api.ts';
 import { getSituationsV2 } from '#lib/store/directoryStore.ts';
 import { getOpenGraph } from '#lib/store/openGraphStore.ts';
-import { DISMISSED_COOKIE, parseDismissed } from '#lib/Alert/dismissed.ts';
+import { DISMISSED_COOKIE, parseDismissed, snoozedIds } from '#lib/Alert/dismissed.ts';
 import type { Organization } from '#lib/interfaces/organization.ts';
 import type { LayoutServerLoad } from './$types';
 import type { User } from '#lib/interfaces/user.interface.ts';
@@ -102,7 +102,10 @@ export const load: LayoutServerLoad = async ({ locals, cookies, fetch, depends }
 		labels: labels,
 		openGraph: openGraph,
 		situations: situations,
-		dismissedAlerts: parseDismissed(cookies.get(DISMISSED_COOKIE)),
+		dismissedAlerts: [
+			...parseDismissed(cookies.get(DISMISSED_COOKIE)),
+			...snoozedIds(cookies.getAll())
+		],
 		// What the page was actually rendered with, so the theme switcher can
 		// start on it. The `theme` cookie is HttpOnly and unreadable from the
 		// browser, which is why this has to travel in the payload.

@@ -6,7 +6,43 @@
  * down for every visitor.)
  */
 import { describe, expect, it } from 'vitest';
-import { DISMISSED_COOKIE, dismissedCookie, parseDismissed } from './dismissed';
+import {
+	DISMISSED_COOKIE,
+	dismissedCookie,
+	parseDismissed,
+	snoozedCookie,
+	snoozedIds
+} from './dismissed';
+
+describe('snoozedCookie', () => {
+	it('keeps an alert closed for the given time only, on every page', () => {
+		expect(snoozedCookie('create-entry', 86400, true)).toBe(
+			'dismissed-alert-create-entry=1; Path=/; Max-Age=86400; SameSite=Lax; Secure'
+		);
+	});
+
+	it('is not marked Secure over plain http', () => {
+		expect(snoozedCookie('create-entry', 3600, false)).toBe(
+			'dismissed-alert-create-entry=1; Path=/; Max-Age=3600; SameSite=Lax'
+		);
+	});
+});
+
+describe('snoozedIds', () => {
+	it('reads the alerts still snoozed from the cookies of the request', () => {
+		expect(
+			snoozedIds([
+				{ name: 'dismissed-alert-create-entry', value: '1' },
+				{ name: 'dismissed-alerts', value: 'heatwave' },
+				{ name: 'theme', value: 'dark' }
+			])
+		).toEqual(['create-entry']);
+	});
+
+	it('reads no snoozed alert when there is none', () => {
+		expect(snoozedIds([])).toEqual([]);
+	});
+});
 
 describe('parseDismissed', () => {
 	it('reads the ids from the cookie', () => {

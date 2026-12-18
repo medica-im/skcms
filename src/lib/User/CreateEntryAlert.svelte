@@ -6,13 +6,26 @@
 	import type { Entry } from '#lib/store/directoryStoreInterface.ts';
 	import * as m from '$msgs';
 	import { base } from '#lib/utils/base.ts';
+	import { snoozedCookie } from '#lib/Alert/dismissed.ts';
+
+	const ID = 'create-entry';
+
+	let {
+		/** Seconds the alert stays away once closed. */
+		snoozeFor = 24 * 60 * 60
+	}: { snoozeFor?: number } = $props();
 
 	const user = $derived(page.data.user);
 	const entries: Entry[] = $derived(page.data.entries ?? []);
 	const hasEntry = $derived(
 		user?.uid && entries.some((e: Entry) => e.owner?.includes(user.uid) || e.creator?.includes(user.uid))
 	);
-	let visible = $state(true);
+	let visible = $state(!page.data.dismissedAlerts?.includes(ID));
+
+	function close() {
+		visible = false;
+		document.cookie = snoozedCookie(ID, snoozeFor, location.protocol === 'https:');
+	}
 </script>
 
 {#if user?.uid && !hasEntry && visible}
@@ -27,7 +40,7 @@
 
 			<button
 				class="btn-icon btn-icon-sm variant-soft"
-				onclick={() => visible = false}
+				onclick={close}
 			><Fa icon={faXmark} /></button>
 		</aside>
 	</div>
