@@ -11,10 +11,13 @@
 	// (api/routers/avatar.py), so a replaced picture arrives with a URL of its
 	// own and ordinary caching does the right thing.
 	let avatarUrl = $derived(avatarSrc(avatar, size, PUBLIC_URL));
+	let alt = $derived(
+		avatar?.raw || avatar?.lg || avatar?.sm ? `${m.ADDRESSBOOK_A11Y_PROFILE_PIC_OF()} ${name}` : ''
+	);
 </script>
 
 <img
 	src={avatarUrl}
-	alt="{m.ADDRESSBOOK_A11Y_PROFILE_PIC_OF()}  {name}"
+	{alt}
 	class="{size=="sm" ? "h-44 w-44" : "h-72 w-72"} rounded-lg lg:rounded-none lg:rounded-tl-lg"
 />
