@@ -126,3 +126,14 @@ describe('release-staging.sh uses it', () => {
 		expect(reads('scripts/check-staging.sh')).toHaveLength(0);
 	});
 });
+
+describe('the release cache clear', () => {
+	it.each(['scripts/release-staging.sh', 'scripts/release-production.sh'])(
+		'%s runs redis-cli without a shell in the redis container, whose hardened image has none',
+		(path) => {
+			const script = readFileSync(resolve(ROOT, path), 'utf8');
+			expect(script).not.toMatch(/exec -T redis (ba)?sh\b/);
+			expect(script).toMatch(/exec -T redis redis-cli --scan/);
+		}
+	);
+});

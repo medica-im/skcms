@@ -354,8 +354,8 @@ clear_site_cache() {
     # the domain sits in the middle and only a doubly-wildcarded pattern finds
     # it.
     n="$(ssh "$host" \
-        "cd '$dir' && docker compose -f '$BACKEND_COMPOSE' exec -T redis sh -c \
-         \"redis-cli --scan --pattern '*v2:*$name*' | xargs -r redis-cli DEL\"" 2>/dev/null | tail -1)"
+        "cd '$dir' && docker compose -f '$BACKEND_COMPOSE' exec -T redis redis-cli --scan --pattern '*v2:*$name*' \
+         | xargs -r docker compose -f '$BACKEND_COMPOSE' exec -T redis redis-cli DEL" 2>/dev/null | tail -1)"
 
     # Never fatal: the cache is a performance layer, and the worst case is the
     # stale-payload 500 this exists to prevent — which the link check would

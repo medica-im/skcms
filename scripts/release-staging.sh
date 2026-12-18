@@ -373,8 +373,8 @@ clear_site_cache() {
     # and the endpoint, and suffixes it with directory and role, so the hostname
     # sits in the middle.
     n="$(ssh "$BACKEND_HOST" \
-        "cd '$BACKEND_DIR' && docker compose -f '$BACKEND_COMPOSE' exec -T redis sh -c \
-         \"redis-cli --scan --pattern '*v2:*$host*' | xargs -r redis-cli DEL\"" 2>/dev/null | tail -1)"
+        "cd '$BACKEND_DIR' && docker compose -f '$BACKEND_COMPOSE' exec -T redis redis-cli --scan --pattern '*v2:*$host*' \
+         | xargs -r docker compose -f '$BACKEND_COMPOSE' exec -T redis redis-cli DEL" 2>/dev/null | tail -1)"
 
     # An empty result means one of two things, and they need different answers.
     # `xargs -r` prints nothing when there is nothing to delete, so a site with
