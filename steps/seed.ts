@@ -89,23 +89,22 @@ export async function djangoShell(
  * key with its version (":1:v2:entries:…"), so an anchored pattern silently
  * matches nothing and the scenario reads a stale list.
  */
-export function clearApiCache(): Promise<void> {
-	return new Promise((resolve) => {
+export async function clearApiCache(): Promise<void> {
+	const keys = (await redisCli('--scan', '--pattern', '*v2:*')).split('\n').filter(Boolean);
+	if (keys.length) await redisCli('DEL', ...keys);
+}
+
+/** redis-cli in the redis container, called directly: its hardened image has no shell. */
+function redisCli(...args: string[]): Promise<string> {
+	return new Promise((resolve, reject) => {
 		execFile(
 			'docker',
-			[
-				'compose',
-				'-f',
-				COMPOSE_FILE,
-				'exec',
-				'-T',
-				'redis',
-				'sh',
-				'-c',
-				"redis-cli --scan --pattern '*v2:*' | xargs -r redis-cli DEL"
-			],
+			['compose', '-f', COMPOSE_FILE, 'exec', '-T', 'redis', 'redis-cli', ...args],
 			{ cwd: BACKEND_DIR, timeout: 30_000 },
-			() => resolve()
+			(error, stdout, stderr) => {
+				if (error) return reject(new Error(`redis-cli failed: ${stderr || error.message}`));
+				resolve(stdout);
+			}
 		);
 	});
 }
