@@ -7,10 +7,10 @@
  * layout. A failure must be said under the field, and forgotten once a
  * search works again.
  */
-import { describe, it, expect, vi, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import '../../../app.postcss';
 import { render } from 'vitest-browser-svelte';
-import { page } from 'vitest/browser';
+import { page, userEvent, type Locator } from 'vitest/browser';
 import { writable } from 'svelte/store';
 import * as m from '$msgs';
 
@@ -28,22 +28,45 @@ vi.mock('../Directory/context', () => {
 });
 
 import Geocoder from './Geocoder.svelte';
+import { getAddressFeature, getGeoInputAddress } from '../Directory/context';
 
 const answering = (status: number, body: unknown = { features: [] }) =>
 	vi.fn(async () => new Response(JSON.stringify(body), { status }));
+
+beforeEach(() => {
+	getAddressFeature().set(null);
+	getGeoInputAddress().set(null);
+});
 
 afterEach(() => {
 	vi.unstubAllGlobals();
 });
 
-async function search(text: string) {
-	const input = page.getByRole('searchbox');
-	await input.fill(text);
-}
+/**
+ * Types `text` until `done` holds, by fill rather than click or type.
+ *
+ * Firefox keeps a single keyboard focus for content inside iframes across the
+ * parallel test files, and withholds focus events from a window that is not
+ * focused: under load a fill now and then left the text in the field with no
+ * search behind it. fill sets the value and fires input, and is safe to repeat.
+ */
+const searchUntil = (text: string, done: () => boolean) =>
+	expect
+		.poll(
+			async () => {
+				if (!done()) await userEvent.fill(page.getByRole('searchbox'), text);
+				return done();
+			},
+			{ interval: 200, timeout: 10_000 }
+		)
+		.toBe(true);
+
+const shows = (locator: Locator) => () => locator.query() !== null;
+const hides = (locator: Locator) => () => locator.query() === null;
 
 describe('Geocoder, with a notice', () => {
 	it('shows it only once the field is used', async () => {
-		render(Geocoder, { limitToZip: false, notice: 'Corrige une erreur.' });
+		await render(Geocoder, { limitToZip: false, notice: 'Corrige une erreur.' });
 		await expect.element(page.getByText('Corrige une erreur.')).not.toBeInTheDocument();
 
 		await page.getByRole('searchbox').click();
@@ -52,7 +75,7 @@ describe('Geocoder, with a notice', () => {
 	});
 
 	it('shows nothing when it has none', async () => {
-		render(Geocoder, { limitToZip: false });
+		await render(Geocoder, { limitToZip: false });
 
 		await page.getByRole('searchbox').click();
 
@@ -77,22 +100,20 @@ describe('Geocoder, for a commune whose name is shared by several departments', 
 
 	it('offers only the addresses of the given department', async () => {
 		vi.stubGlobal('fetch', answering(200, homonyms));
-		render(Geocoder, { commune: 'Châteauvieux', departmentCode: '05', limitToZip: false });
+		await render(Geocoder, { commune: 'Châteauvieux', departmentCode: '05', limitToZip: false });
 
-		await search('1 rue');
+		await searchUntil('1 rue', shows(page.getByText('1 Rue des Alpes')));
 
-		await expect.element(page.getByText('1 Rue des Alpes')).toBeVisible();
 		await expect.element(page.getByText('1 Rue du Moulin')).not.toBeInTheDocument();
 		await expect.element(page.getByText('1 Rue du Var')).not.toBeInTheDocument();
 	});
 
 	it('offers every homonym when no department is given', async () => {
 		vi.stubGlobal('fetch', answering(200, homonyms));
-		render(Geocoder, { commune: 'Châteauvieux', limitToZip: false });
+		await render(Geocoder, { commune: 'Châteauvieux', limitToZip: false });
 
-		await search('1 rue');
+		await searchUntil('1 rue', shows(page.getByText('1 Rue du Moulin')));
 
-		await expect.element(page.getByText('1 Rue du Moulin')).toBeVisible();
 		await expect.element(page.getByText('1 Rue des Alpes')).toBeVisible();
 	});
 });
@@ -100,9 +121,9 @@ describe('Geocoder, for a commune whose name is shared by several departments', 
 describe('Geocoder, when the address service fails', () => {
 	it('says so when the service answers an error', async () => {
 		vi.stubGlobal('fetch', answering(504));
-		render(Geocoder, { limitToZip: false });
+		await render(Geocoder, { limitToZip: false });
 
-		await search('2 rue de Andelaroche');
+		await searchUntil('2 rue de Andelaroche', shows(page.getByRole('alert')));
 
 		await expect
 			.element(page.getByRole('alert'))
@@ -116,25 +137,21 @@ describe('Geocoder, when the address service fails', () => {
 				throw new TypeError('Failed to fetch');
 			})
 		);
-		render(Geocoder, { limitToZip: false });
+		await render(Geocoder, { limitToZip: false });
 
-		await search('2 rue de Andelaroche');
-
-		await expect.element(page.getByRole('alert')).toBeInTheDocument();
+		await searchUntil('2 rue de Andelaroche', shows(page.getByRole('alert')));
 	});
 
 	it('forgets the failure once a search works again', async () => {
 		const fetchFn = answering(504);
 		vi.stubGlobal('fetch', fetchFn);
-		render(Geocoder, { limitToZip: false });
-		await search('2 rue de Andelaroche');
-		await expect.element(page.getByRole('alert')).toBeInTheDocument();
+		await render(Geocoder, { limitToZip: false });
+		await searchUntil('2 rue de Andelaroche', shows(page.getByRole('alert')));
 
 		fetchFn.mockImplementation(
 			async () => new Response(JSON.stringify({ features: [] }), { status: 200 })
 		);
-		await search('2 rue de Andelaroches');
 
-		await expect.element(page.getByRole('alert')).not.toBeInTheDocument();
+		await searchUntil('2 rue de Andelaroches', hides(page.getByRole('alert')));
 	});
 });

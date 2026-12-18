@@ -205,6 +205,9 @@ $addressFeature: {JSON.stringify($addressFeature)}-->
 		onfocus={() => {
 			used = true;
 		}}
+		onpointerdown={() => {
+			used = true;
+		}}
 		oninput={() => {
 			fetchGeojson();
 		}}

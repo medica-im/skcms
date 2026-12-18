@@ -7,7 +7,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import '../../../../app.postcss';
 import { render } from 'vitest-browser-svelte';
-import { page } from 'vitest/browser';
+import { page, type Locator } from 'vitest/browser';
 import TemplatePreview from './TemplatePreview.svelte';
 import { previewEmailTemplate } from '../../../../emailTemplate.remote';
 
@@ -39,6 +39,25 @@ const lastRequest = () => vi.mocked(previewEmailTemplate).mock.lastCall?.[0];
 const name = () => page.getByRole('textbox', { name: 'Nom de la personne invitée' });
 const email = () => page.getByRole('textbox', { name: 'Adresse e-mail de la personne invitée' });
 
+/**
+ * Fills `field` with `value` until `done` holds.
+ *
+ * Firefox keeps a single keyboard focus for content inside iframes across the
+ * parallel test files, so under load a fill can lose its input event. fill is
+ * safe to repeat: the same value changes no state, so it does not restart the
+ * preview's 600 ms wait, which the interval outlasts.
+ */
+const fillUntil = (field: () => Locator, value: string, done: () => boolean) =>
+	expect
+		.poll(
+			async () => {
+				if (!done()) await field().fill(value);
+				return done();
+			},
+			{ interval: 1000, timeout: 10_000 }
+		)
+		.toBe(true);
+
 describe('TemplatePreview', () => {
 	beforeEach(() => {
 		vi.mocked(previewEmailTemplate).mockReset();
@@ -47,11 +66,11 @@ describe('TemplatePreview', () => {
 	});
 
 	it('opens on an example name and address, already rendered', async () => {
-		render(TemplatePreview, { draft, example });
+		await render(TemplatePreview, { draft, example });
 		await expect.element(name()).toHaveValue('Camille Fontaine');
 		await expect.element(email()).toHaveValue('camille.fontaine@example.org');
 		await expect
-			.poll(() => lastRequest())
+			.poll(() => lastRequest(), { timeout: 5000 })
 			.toMatchObject({
 				invitee_name: 'Camille Fontaine',
 				invitee_email: 'camille.fontaine@example.org'
@@ -62,33 +81,33 @@ describe('TemplatePreview', () => {
 	});
 
 	it('renders again when the address is changed', async () => {
-		render(TemplatePreview, { draft, example });
-		await expect.poll(() => lastRequest()).toBeDefined();
-		await email().fill('jean.dupont@example.fr');
-		await expect.poll(() => lastRequest()?.invitee_email).toBe('jean.dupont@example.fr');
+		await render(TemplatePreview, { draft, example });
+		await expect.poll(() => lastRequest(), { timeout: 5000 }).toBeDefined();
+		await fillUntil(
+			email,
+			'jean.dupont@example.fr',
+			() => lastRequest()?.invitee_email === 'jean.dupont@example.fr'
+		);
 		await expect
 			.element(page.getByTestId('preview-subject'))
 			.toHaveTextContent('Invitation jean.dupont@example.fr');
 	});
 
 	it('follows the address while it is still being typed', async () => {
-		render(TemplatePreview, { draft, example });
-		await expect.poll(() => lastRequest()).toBeDefined();
-		await email().fill('jean.dupont');
-		await expect.poll(() => lastRequest()?.invitee_email).toBe('jean.dupont');
+		await render(TemplatePreview, { draft, example });
+		await expect.poll(() => lastRequest(), { timeout: 5000 }).toBeDefined();
+		await fillUntil(email, 'jean.dupont', () => lastRequest()?.invitee_email === 'jean.dupont');
 	});
 
 	it('renders again when the name is changed', async () => {
-		render(TemplatePreview, { draft, example });
-		await expect.poll(() => lastRequest()).toBeDefined();
-		await name().fill('Jean Dupont');
-		await expect.poll(() => lastRequest()?.invitee_name).toBe('Jean Dupont');
+		await render(TemplatePreview, { draft, example });
+		await expect.poll(() => lastRequest(), { timeout: 5000 }).toBeDefined();
+		await fillUntil(name, 'Jean Dupont', () => lastRequest()?.invitee_name === 'Jean Dupont');
 	});
 
 	it('falls back to the backend example when the address is emptied', async () => {
-		render(TemplatePreview, { draft, example });
-		await expect.poll(() => lastRequest()).toBeDefined();
-		await email().fill('');
-		await expect.poll(() => lastRequest()?.invitee_email).toBeUndefined();
+		await render(TemplatePreview, { draft, example });
+		await expect.poll(() => lastRequest(), { timeout: 5000 }).toBeDefined();
+		await fillUntil(email, '', () => lastRequest()?.invitee_email === undefined);
 	});
 });
