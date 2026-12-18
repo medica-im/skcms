@@ -42,7 +42,7 @@
 		<DismissibleAlert id={a.id} variant="variant-ghost-tertiary" onclose={() => close(a.id)}>
 			<div class="flex w-full flex-col gap-3 md:flex-row md:items-center md:gap-4">
 				{#if a.icon}
-					<div class="hidden shrink-0 md:block"><Fa icon={a.icon} size="2x" /></div>
+					<div class="hidden shrink-0 md:block"><Fa icon={a.icon} style="font-size:2em" /></div>
 				{/if}
 				<div class="flex-1 space-y-1">
 					<h3 class="h3 flex items-center gap-2">
