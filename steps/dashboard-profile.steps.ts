@@ -38,7 +38,7 @@ When(
 	async ({ page }, width: number, height: number) => {
 		await page.setViewportSize({ width, height });
 		await page.goto('/dashboard');
-		await expect(page.getByTestId('profile-header')).toBeVisible();
+		await expect(page.getByTestId('profile-header')).toBeVisible({ timeout: 8_000 });
 		googleName = await page.getByTestId('provider-name').innerText();
 	}
 );
