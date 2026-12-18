@@ -4,6 +4,8 @@ import { authReq } from '#lib/utils/request.ts';
 import { variables } from '#lib/utils/constants.ts';
 import type { EntryGenerator, PageServerLoad } from './$types';
 import type { Facility } from '#lib/interfaces/facility.interface.ts';
+import { serverView } from '#lib/entries/loadEntries.ts';
+import { siteView } from '#lib/entries/views.ts';
 
 function isHexUUID(h: string) {
 	return h.match(/^[a-f0-9]{32}$/i) !== null;
@@ -20,7 +22,8 @@ function isHexUUID(h: string) {
  * The facility is fetched once and its uid used straight away, so the two
  * always describe the same facility.
  */
-export const load: PageServerLoad = async ({ params, fetch, cookies }) => {
+export const load: PageServerLoad = async (event) => {
+	const { params, fetch, cookies, parent } = event;
 	const slug = params.slug;
 	if (!slug) {
 		error(404, 'Slug manquant.');
@@ -43,10 +46,13 @@ export const load: PageServerLoad = async ({ params, fetch, cookies }) => {
 		});
 	}
 	const facility = (await response.json()) as Facility;
+	const { labels } = await parent();
+	if (labels === undefined) throw new Error('labels undefined');
 
 	return {
 		facility: facility,
-		canEdit: await canEdit(facility?.uid, cookies)
+		canEdit: await canEdit(facility?.uid, cookies),
+		...(await serverView(event, siteView(facility?.uid, labels)))
 	};
 };
 

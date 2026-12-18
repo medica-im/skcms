@@ -37,7 +37,7 @@
 	let commune: SelectType | undefined = $state();
 	let communeUid: string | undefined = $derived(commune?.value);
 	let facilityCount: number = $state(0);
-	const entries: Entry[] = $derived(page.data.entries);
+	const entries: Entry[] = $derived(page.data.entries ?? []);
 	let filteredEffectors: Effector[]|undefined = $derived.by(()=> 	{
 		if (data?.effectors) {
 			return getFilteredEffectors(data.effectors)

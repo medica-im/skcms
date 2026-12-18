@@ -39,9 +39,9 @@ describe('the wizard is never a dead end', () => {
 });
 
 describe('after a successful clone', () => {
-	it('invalidates the entries the layout loaded', () => {
-		// `app:entries` is declared by src/routes/+layout.server.ts and
-		// +layout.ts — the directory listing and the admin table read it.
+	it('invalidates the entries the pages loaded', () => {
+		// `app:entries` is declared by every page load that reads the entries
+		// (lib/entries/loadEntries.ts) — the directory listing and the admin table.
 		expect(source).toMatch(/invalidate\(\s*['"]app:entries['"]\s*\)/);
 	});
 

@@ -14,13 +14,9 @@ export async function getEntries(fetch: Fetch, cookies: Cookies) {
 			throw new Error(`Response status: ${response.status}`);
 		}
 		entries = (await response.json()) as Entry[];
-		if (entries) console.log('entries layout.server.ts', entries[0].name);
 		return entries;
 	} catch (error: any) {
-		console.error(
-			'There was an error while retrieving entries from layout.server.ts',
-			error.message
-		);
+		console.error('There was an error while retrieving entries on the server', error.message);
 	}
 	return entries || [];
 }

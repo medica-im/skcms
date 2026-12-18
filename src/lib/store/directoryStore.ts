@@ -27,13 +27,16 @@ export function normalize(x: string) {
 		.normalize('NFD')
 		.replace(/\p{Diacritic}/gu, '');
 }
-export const distanceEffectorsF = (entries: Entry[], addressFeature: AddressFeature | null) => {
+export const distanceEffectorsF = (
+	entries: Entry[] | undefined,
+	addressFeature: AddressFeature | null
+) => {
 	const targetGeoJSON = addressFeature?.geometry?.coordinates;
 	if (!targetGeoJSON) {
 		return {};
 	}
 	const distanceOfEffector: DistanceEffectors = {};
-	for (const entry of entries) {
+	for (const entry of entries ?? []) {
 		let longitude = entry.address.longitude;
 		let latitude = entry.address.latitude;
 		if (!longitude || !latitude) {

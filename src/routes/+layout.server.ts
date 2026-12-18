@@ -2,7 +2,6 @@ import { error, isHttpError } from '@sveltejs/kit';
 import { isGatewayFailure, unreachableMessage } from '#lib/Web/Clone/peerStatus.ts';
 import { ORIGIN } from '#lib/utils/origin.ts';
 import { authReq } from '#lib/utils/request.ts';
-import { getEntries } from '#lib/api.ts';
 import { getSituationsV2 } from '#lib/store/directoryStore.ts';
 import { getOpenGraph } from '#lib/store/openGraphStore.ts';
 import { DISMISSED_COOKIE, parseDismissed, snoozedIds } from '#lib/Alert/dismissed.ts';
@@ -14,7 +13,6 @@ import type { Directory } from '#lib/interfaces/directory.interface.ts';
 
 export const load: LayoutServerLoad = async ({ locals, cookies, fetch, depends }) => {
 	depends('app:entries');
-
 	// A visitor with no session is always answered 401, so they are not asked.
 	// The session is read from the cookie, with no round trip.
 	const getUser = async (session: Promise<unknown>): Promise<User | undefined> => {
@@ -69,8 +67,8 @@ export const load: LayoutServerLoad = async ({ locals, cookies, fetch, depends }
 		'directory'
 	).then(async (directory) => ({
 		directory,
-		// globalThis.fetch, not SvelteKit's event fetch, for the same reason as
-		// entries below: the event fetch's same-origin check compares against the
+		// globalThis.fetch, not SvelteKit's event fetch, as for the entries
+		// (lib/entries/loadEntries.ts): the event fetch's same-origin check compares against the
 		// scheme Vite itself sees, which does not account for TLS terminated by a
 		// proxy in front of it.
 		situations: directory?.inputField.situation
@@ -80,11 +78,9 @@ export const load: LayoutServerLoad = async ({ locals, cookies, fetch, depends }
 
 	const sessionRequest = locals.auth();
 
-	const [user, entries, organization, { directory, situations }, labels, openGraph, session] =
+	const [user, organization, { directory, situations }, labels, openGraph, session] =
 		await Promise.all([
 			getUser(sessionRequest),
-			// here retrieving entries with auth works with http://localhost and pnpm run dev
-			getEntries(globalThis.fetch, cookies),
 			getJson<Organization>(`${ORIGIN}/api/v2/organization`, 'organization'),
 			directoryAndSituations,
 			getJson<Labels>(`${ORIGIN}/api/v2/effector-type-labels`, 'labels'),
@@ -98,7 +94,6 @@ export const load: LayoutServerLoad = async ({ locals, cookies, fetch, depends }
 		session: session,
 		organization: organization,
 		directory: directory,
-		entries: entries,
 		labels: labels,
 		openGraph: openGraph,
 		situations: situations,

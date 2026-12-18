@@ -12,7 +12,7 @@
 	let { rCFFE }: { rCFFE: CategorizedEntries } = $props();
 
 	const categories: Type[] = uniq(
-		page.data.entries.map((e: Entry) => e.effector_type)
+		(page.data.entries ?? []).map((e: Entry) => e.effector_type)
 	).sort(function (a: Type, b: Type) {
 		return a.uid.localeCompare(b.uid);
 	});

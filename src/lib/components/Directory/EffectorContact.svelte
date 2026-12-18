@@ -134,7 +134,7 @@
 			</div>
 			<div class="flex-none space-y-2">
 				{#if fullentry?.avatar}
-					<Avatar {avatar} name={data.name} size="lg" />
+					<Avatar {avatar} name={fullentry.name} size="lg" />
 				{/if}
 				{#if $editMode}
 					<AvatarUploadModal
@@ -291,7 +291,7 @@
 			</div>
 		</div>
 	{/if}
-	<Affiliates uid={fullentry.uid}/>
+	<Affiliates members={data.affiliates ?? []} />
 	{#if r.Admin || fullentry.owner?.includes(page.data?.user?.uid)}
 		<AccessControl access={fullentry.access} editMode={$editMode} />
 	{/if}

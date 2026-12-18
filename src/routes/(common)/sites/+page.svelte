@@ -7,7 +7,7 @@
 	import FacilityCard from '#lib/Facility/FacilityCard.svelte';
 	import { SvelteSet } from 'svelte/reactivity';
 	import type { FacilityIntersect } from '$src/lib/interfaces/facility.interface';
-	import type { Address, Avatar } from '#lib/interfaces/facility.interface.ts';
+	import type { Address, Avatar, PlaceImage } from '#lib/interfaces/facility.interface.ts';
 	import type { SocialNetwork } from '#lib/interfaces/socialnetwork.interface.ts';
 	import type { Website } from '#lib/interfaces/website.interface.ts';
 	import type { Email } from '#lib/interfaces/email.interface.ts';
@@ -30,6 +30,7 @@
 		socialnetworks: SocialNetwork[] | null;
 		websites: Website[] | null;
 		avatar: Avatar | null;
+		image: PlaceImage | null;
 		emails: Email[] | null;
 		phones: Phone[] | null;
 		entries: string[];
@@ -48,6 +49,7 @@
 			socialnetworks: SocialNetwork[] | null,
 			websites: Website[] | null,
 			avatar: Avatar | null,
+			image: PlaceImage | null,
 			emails: Email[] | null,
 			phones: Phone[] | null,
 			entries: string[]
@@ -65,6 +67,7 @@
 			this.socialnetworks = socialnetworks;
 			this.websites = websites;
 			this.avatar = avatar;
+			this.image = image;
 			this.emails = emails;
 			this.phones = phones;
 			this.entries = entries;
@@ -90,6 +93,7 @@
 				f.socialnetworks,
 				f.websites,
 				f.avatar,
+				f.image,
 				f.emails,
 				f.phones,
 				f.entries

@@ -1,24 +1,27 @@
-import { facilityEntries, findSecretariat } from '#lib/components/Directory/sites.ts';
 import { fetchSchedules } from '#lib/Schedule/scheduleApi.ts';
+import { browserView } from '#lib/entries/loadEntries.ts';
+import { siteView } from '#lib/entries/views.ts';
 import type { PageLoad } from './$types';
 
 /**
  * The facility and `canEdit` come from the server load: the latter needs the
  * session cookie, which only the server can read.
  *
- * What stays here is `entryMap`, and deliberately so. It is built from the
- * layout's `entries`, which the universal layout re-fetches in the browser and
- * only falls back to the server's copy — reading them through a server load
- * would see the server copy alone, which comes back empty on staging.
+ * The entries at the facility and its secretariat are computed again here: in
+ * the browser this refetches the directory and recomputes them, since the
+ * server's copy comes back empty on staging.
  */
-export const load: PageLoad = async ({ data, parent, fetch }) => {
-	const { entries, labels } = await parent();
-	if (entries === undefined) throw new Error('entries undefined');
+export const load: PageLoad = async (event) => {
+	const { data, parent, fetch } = event;
+	const { labels } = await parent();
 	if (labels === undefined) throw new Error('labels undefined');
-	const secretariat = findSecretariat(entries, data.facility?.uid);
+	const { entryMap, secretariat } = await browserView(event, siteView(data.facility?.uid, labels), {
+		entryMap: data.entryMap,
+		secretariat: data.secretariat
+	});
 	return {
 		...data,
-		entryMap: facilityEntries(entries, data.facility?.uid, labels),
+		entryMap,
 		secretariat,
 		secretariatSchedules: secretariat ? await fetchSchedules(fetch, secretariat.uid) : []
 	};

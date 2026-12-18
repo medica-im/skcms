@@ -215,8 +215,8 @@
 		// something forces a refetch. Invalidating here means the links in the
 		// results list below lead somewhere that already knows about them.
 		//
-		// Both keys: `app:entries` is declared by the root layout, and
-		// `app:facilities` by the home page, which is what draws the map.
+		// Both keys: `app:entries` is declared by every page load that reads the
+		// entries, and `app:facilities` by the home page, which draws the map.
 		if (res.results.some((x: { status: string }) => x.status === 'created')) {
 			await Promise.all([invalidate('app:entries'), invalidate('app:facilities')]);
 		}

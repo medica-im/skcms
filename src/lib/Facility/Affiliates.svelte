@@ -7,15 +7,9 @@
 	import { cardCatEntries } from '#lib/components/Directory/directory.ts';
 	import type { Entry } from '#lib/store/directoryStoreInterface.ts';
 
-	let { uid }: { uid: string } = $props();
+	let { members }: { members: Entry[] } = $props();
 
-	const affiliates = $derived.by(() => {
-		const entries: Entry[] = (page.data.entries ?? []).filter(
-			(e: Entry) => e.memberships?.includes(uid) && e.uid !== uid
-		);
-		if (!entries.length) return null;
-		return cardCatEntries(entries, page.data.labels);
-	});
+	const affiliates = $derived(members.length ? cardCatEntries(members, page.data.labels) : null);
 </script>
 
 {#if affiliates}

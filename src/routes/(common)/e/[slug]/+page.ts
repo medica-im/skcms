@@ -3,7 +3,8 @@ import { variables } from '#lib/utils/constants.ts';
 import DefaultComponent from '#lib/components/Directory/EffectorContact.svelte';
 import CareHomePage from '#lib/Directory/CareHomePage.svelte';
 import UsldPage from '#lib/Directory/UsldPage.svelte';
-import { getMemberships } from '#lib/components/Directory/directory.ts';
+import { browserEntries } from '#lib/entries/loadEntries.ts';
+import { entryNeighbours, type EntryNeighbours } from '#lib/entries/entryNeighbours.ts';
 import { error } from '@sveltejs/kit';
 import { browser } from '$app/env';
 import { fetchCareHome } from '#lib/utils/fetchCareHome.ts';
@@ -14,12 +15,17 @@ import { entryImageUrl, entryJsonLd } from '#lib/seo/entryJsonLd.ts';
 
 export const load: PageLoad = async ({ fetch, params, depends, parent, data, url }) => {
 	depends('entry:now');
-	const { entries } = await parent();
-	if (entries === undefined) throw new Error('entries undefined');
+	const { user } = await parent();
 	let componentData;
 	let component;
 	let fullentry: EntryFull | undefined;
-	let memberships: Entry[] | null;
+	let neighbours: EntryNeighbours = {
+		memberships: data.memberships,
+		affiliates: data.affiliates,
+		listed: data.listed
+	};
+	// Only a signed-in editor's page holds the whole list (see page.server.test.ts).
+	let entries: Entry[] | undefined = data.entries;
 	// Always the server load's answer, on both branches below. Resolving the
 	// owner/creator users needs the request's cookies, which exist only on the
 	// server, and the client-side refetch of the entry does not change who owns
@@ -40,11 +46,15 @@ export const load: PageLoad = async ({ fetch, params, depends, parent, data, url
 			});
 		}
 		fullentry = (await res.json()) as EntryFull;
-		memberships = fullentry.memberships ? getMemberships(entries, fullentry.memberships) : null;
+		const refetched = await browserEntries(fetch);
+		if (refetched) {
+			neighbours = entryNeighbours(refetched, fullentry, params.slug);
+			entries = user ? refetched : undefined;
+		}
 	} else {
 		fullentry = data.fullentry;
-		memberships = data.memberships;
 	}
+	const { memberships, affiliates, listed } = neighbours;
 	const careHomeSlugArray = ['ehpad', 'usld'];
 	if (careHomeSlugArray.includes(fullentry.effector_type.slug)) {
 		const careHomeData = await fetchCareHome(fetch, fullentry.effector_uid);
@@ -61,6 +71,7 @@ export const load: PageLoad = async ({ fetch, params, depends, parent, data, url
 		componentData = {
 			fullentry,
 			memberships,
+			affiliates,
 			users,
 			// From the server load only: the permission is per user and needs
 			// the request's cookies, like users above.
@@ -72,7 +83,6 @@ export const load: PageLoad = async ({ fetch, params, depends, parent, data, url
 	}
 	// The list row carries what the full entry lacks: the type's raw_label
 	// (the acronym the title prefers) and the department.
-	const listed = entries.find((e: Entry) => e.entrySlug === params.slug);
 	const metaSource = {
 		...fullentry,
 		effector_type: { ...fullentry.effector_type, raw_label: listed?.effector_type?.raw_label },
@@ -86,6 +96,7 @@ export const load: PageLoad = async ({ fetch, params, depends, parent, data, url
 	const description = entryDescription(metaSource);
 	const site = { origin: url.origin, base: base() };
 	return {
+		...(entries && { entries }),
 		componentData,
 		component,
 		canonicalUrl,

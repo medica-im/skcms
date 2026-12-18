@@ -3,6 +3,7 @@ import { filterEntries } from './directory.ts';
 import { genderedLabel } from '#lib/store/directoryStore.ts';
 import type { Entry } from '#lib/store/directoryStoreInterface.ts';
 import type { Labels } from '#lib/interfaces/label.interace.ts';
+import { browserView, serverView } from '#lib/entries/loadEntries.ts';
 
 /**
  * The data for /annuaire/[slug]: the organization's members of one effector
@@ -28,4 +29,25 @@ export function effectorTypePage(
 		types,
 		label: genderedLabel(filtered, labels, slug)
 	};
+}
+
+type PageEvent = { params: { slug?: string }; parent: () => Promise<Record<string, any>> };
+
+async function pageOf({ params, parent }: PageEvent) {
+	const { organization, labels } = await parent();
+	if (organization === undefined) throw new Error('organization undefined');
+	if (labels === undefined) throw new Error('labels undefined');
+	return (entries: Entry[]) => effectorTypePage(params.slug ?? '', { organization, entries, labels });
+}
+
+/** /annuaire/[slug]'s +page.server.ts: the page carries that occupation's members only. */
+export async function effectorTypeServerLoad(event: PageEvent & Parameters<typeof serverView>[0]) {
+	return serverView(event, await pageOf(event));
+}
+
+/** /annuaire/[slug]'s +page.ts. */
+export async function effectorTypeUniversalLoad(
+	event: PageEvent & Parameters<typeof browserView>[0] & { data: ReturnType<typeof effectorTypePage> }
+) {
+	return browserView(event, await pageOf(event), event.data);
 }

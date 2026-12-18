@@ -3,6 +3,8 @@ import { error, redirect } from '@sveltejs/kit';
 import { resolve } from '$app/paths';
 import { authReq } from '#lib/utils/request.ts';
 import { resolveOwnerCreator } from '#lib/Web/Users/ownerCreator.ts';
+import { serverEntries } from '#lib/entries/loadEntries.ts';
+import { entryNeighbours } from '#lib/entries/entryNeighbours.ts';
 import type { EntryFull } from '#lib/store/directoryStoreInterface.ts';
 import { currentSlugFor, type TypeEditPermission } from '#lib/Web/Entry/entryType.ts';
 import type { ApiSchedule } from '#lib/Schedule/scheduleApi.ts';
@@ -11,8 +13,8 @@ import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ fetch, params, cookies, parent, depends, url }) => {
 	depends('entry:now');
-	const { entries, user } = await parent();
-	if (entries === undefined) throw new Error('entries undefined');
+	const { user } = await parent();
+	const entriesRequest = serverEntries(cookies);
 	const fullentryUrl = `${variables.BASE_URI}/api/v2/fullentries/slug/${params.slug}`;
 	const request = authReq(fullentryUrl, 'GET', cookies);
 	const res = await globalThis.fetch(request);
@@ -31,11 +33,8 @@ export const load: PageServerLoad = async ({ fetch, params, cookies, parent, dep
 		});
 	}
 	const fullentry = (await res.json()) as EntryFull;
-	const memberships = fullentry.memberships
-		? entries.filter((e) => {
-				return fullentry.memberships?.includes(e.uid);
-			})
-		: undefined;
+	const entries = await entriesRequest;
+	const neighbours = entryNeighbours(entries, fullentry, params.slug);
 	// Resolved here rather than in the panel that shows them: a component
 	// awaiting a remote query renders its pending branch during SSR and never
 	// resolves there. See resolveOwnerCreator for the whole story.
@@ -105,7 +104,8 @@ export const load: PageServerLoad = async ({ fetch, params, cookies, parent, dep
 
 	return {
 		fullentry,
-		memberships,
+		...neighbours,
+		...(user && { entries }),
 		users,
 		typeEdit,
 		slugEdit,

@@ -8,8 +8,8 @@ import { dirname, resolve } from 'node:path';
  *
  * The directory map plots each entry's own coordinates —
  * createEntriesMapData in $lib/components/Map/mapData.ts reads
- * entry.address.latitude/longitude — and those entries come from the root
- * layout's load, which declares `depends('app:entries')`. So correcting a
+ * entry.address.latitude/longitude — and those entries come from the page's
+ * load, which declares `depends('app:entries')`. So correcting a
  * facility's GPS in the modal on /sites/{slug} leaves every pin on the annuaire
  * at the old position until something re-runs that load.
  *
@@ -60,7 +60,7 @@ describe('UpdateFacilityModal', () => {
 		expect(
 			body,
 			'a saved facility does not refresh the entries: the directory map keeps ' +
-				'the old pin until something re-runs the layout load. Fire ' +
+				'the old pin until something re-runs the page load. Fire ' +
 				"invalidate('app:entries') in the enhance callback, as " +
 				'AvatarUploadModal and AccessControl do.'
 		).toContain("invalidate('app:entries')");

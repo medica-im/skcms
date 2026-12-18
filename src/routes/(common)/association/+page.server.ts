@@ -6,9 +6,12 @@ import type {
 	OrganizationRole
 } from '#lib/interfaces/v2/association.ts';
 import type { Labels } from '#lib/interfaces/label.interace.ts';
+import { serverView } from '#lib/entries/loadEntries.ts';
+import { associationView } from '#lib/entries/views.ts';
 import type { PageServerLoad } from './$types';
 
-export const load: PageServerLoad = async ({ fetch, parent }) => {
+export const load: PageServerLoad = async (event) => {
+	const { fetch, parent } = event;
 	const { organization } = await parent();
 	const entryUid = organization?.uid;
 
@@ -58,6 +61,7 @@ export const load: PageServerLoad = async ({ fetch, parent }) => {
 		boardMembers,
 		organizationRoles,
 		membershipCategories,
-		organizationRoleLabels
+		organizationRoleLabels,
+		memberEntries: await serverView(event, associationView(officers, boardMembers))
 	};
 };

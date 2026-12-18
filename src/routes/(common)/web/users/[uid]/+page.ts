@@ -1,8 +1,10 @@
 import { ORIGIN } from '#lib/utils/origin.ts';
 import type { PageLoad } from './$types';
+import { entriesUniversalLoad } from '#lib/entries/loadEntries.ts';
 import type { User, AccessHistory } from '$src/lib/interfaces/v2/user';
 
-export const load: PageLoad = async ({ params, fetch }) => {
+export const load: PageLoad = async (event) => {
+	const { params, fetch } = event;
 	let userDetail: User | undefined;
 	try {
 		const endpointUrl = `${ORIGIN}/api/v2/users/${params.uid}`;
@@ -41,6 +43,7 @@ export const load: PageLoad = async ({ params, fetch }) => {
 
 	return {
 		userDetail: userDetail,
-		accessHistory
+		accessHistory,
+		entries: (await entriesUniversalLoad(event)).entries
 	};
 };

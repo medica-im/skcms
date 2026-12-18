@@ -53,7 +53,7 @@
 		console.log('tags', tagsParam);
 		if (!tagsParam) return;
 		const tagUids: string[] = JSON.parse(tagsParam);
-		const tags = page.data.entries
+		const tags = (page.data.entries ?? [])
 			.map((e: Entry) => e.tags)
 			.flat()
 			.filter(arrayFilterUnique((t: Tag) => t.uid))
@@ -77,7 +77,7 @@
 	function handleChange(selected: SelectType | SelectType[] | undefined) {
 		if (selected) {
 			const uids = Array.isArray(selected) ? selected.map((e) => e.value) : [selected.value];
-			const tags: Tag[] = page.data.entries
+			const tags: Tag[] = (page.data.entries ?? [])
 				.flatMap((e: Entry) => e.tags ?? [])
 				.filter(arrayFilterUnique((t: Tag) => t.uid))
 				.filter((t: Tag) => uids.includes(t.uid));

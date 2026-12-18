@@ -1,6 +1,7 @@
 import { redirect } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import { resolve } from '$app/paths';
+import { entriesServerLoad } from '#lib/entries/loadEntries.ts';
 
 // The gate, and only the gate.
 //
@@ -15,10 +16,10 @@ import { resolve } from '$app/paths';
 // cookie rides along on a relative request on its own, whereas fetching it
 // here would have to hand-set a cookie header that SvelteKit's event fetch
 // then strips whenever it reads the request as same-origin.
-export const load: PageServerLoad = async ({ url, locals }) => {
+export const load: PageServerLoad = async ({ url, locals, cookies, depends }) => {
 	const session = await locals.auth();
 	if (!session) {
 		redirect(303, resolve(`signin?redirectTo=${url.pathname}`));
 	}
-	return { session };
+	return { session, ...(await entriesServerLoad({ cookies, depends })) };
 };

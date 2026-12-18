@@ -5,6 +5,7 @@ import type { User } from '$src/lib/interfaces/user.interface';
 import type { Effector } from '$src/lib/interfaces/v2/effector';
 import type { PageServerLoad } from './$types';
 import { resolve } from '$app/paths';
+import { entriesServerLoad } from '#lib/entries/loadEntries.ts';
 
 export const ssr = false;
 
@@ -55,5 +56,5 @@ export const load: PageServerLoad = async ({
 		console.log(`web/entry/+page.ts: ${JSON.stringify(effectors)}`);
 	}
 
-	return { effectors, user, session };
+	return { effectors, user, session, ...(await entriesServerLoad({ cookies, depends })) };
 };

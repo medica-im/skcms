@@ -36,7 +36,7 @@
 		});
 	});
 
-	const entries: Entry[] = $derived(page.data?.entries || []);
+	const entries: Entry[] = $derived(data.memberEntries);
 	const activeOfficers = $derived((data.officers || []).filter((o) => !o.stop));
 	const activeBoardMembers = $derived((data.boardMembers || []).filter((bm) => !bm.stop));
 </script>

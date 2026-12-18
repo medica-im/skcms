@@ -6,6 +6,7 @@ import type { User } from '$src/lib/interfaces/user.interface';
 import type { Effector } from '$src/lib/interfaces/v2/effector';
 import type { PageServerLoad } from './$types';
 import { resolve } from '$app/paths';
+import { entriesServerLoad } from '#lib/entries/loadEntries.ts';
 
 export const ssr = false;
 
@@ -65,6 +66,7 @@ export const load: PageServerLoad = async ({
 		user,
 		session,
 		initialFacility: prefill.facility,
-		initialEffector: prefill.effector
+		initialEffector: prefill.effector,
+		...(await entriesServerLoad({ cookies, depends }))
 	};
 };

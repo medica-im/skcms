@@ -17,7 +17,6 @@ const serverData = {
 	session: null,
 	organization: { name: 'CPTS' },
 	directory: { inputField: { situation: false } },
-	entries: [],
 	labels: {},
 	openGraph: { title: 'Maison de santé' },
 	situations: undefined,

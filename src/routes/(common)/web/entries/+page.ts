@@ -1,15 +1,17 @@
 import { ORIGIN } from '#lib/utils/origin.ts';
 import type { AdminFields } from '#lib/Web/Entries/entriesTable.ts';
+import { entriesUniversalLoad } from '#lib/entries/loadEntries.ts';
 import type { PageLoad } from './$types';
 
 // The page renders in the browser only: the table is a sortable, filterable
-// view over data the root layout has already fetched, and there is nothing
-// here worth server-rendering for a crawler that will never be allowed in.
+// view over the directory's entries, and there is nothing here worth
+// server-rendering for a crawler that will never be allowed in.
 export const ssr = false;
 
 // The signed-out redirect is in +page.server.ts, which runs before any of
 // this is sent to the browser.
-export const load: PageLoad = async ({ fetch }) => {
+export const load: PageLoad = async (event) => {
+	const { fetch } = event;
 	// /admin/entries carries only what page.data.entries lacks — the creation
 	// date, when the page last changed, the deactivation fields and the names
 	// behind the creator/owner uids. The page merges the two by uid.
@@ -41,9 +43,8 @@ export const load: PageLoad = async ({ fetch }) => {
 		console.error(`admin entries from +page.ts: ${error.message}`);
 	}
 
-	// `adminFields`, not `entries`: page.data merges this route's data over the
-	// layout's, so returning `entries` here replaced the layout's public feed
-	// with these seven-field rows — and every selector that reads
-	// commune, effector_type or facility crashed on undefined.
-	return { adminFields };
+	// `adminFields`, not `entries`: `entries` is the directory's public feed,
+	// and these seven-field rows in its place crashed every selector that
+	// reads commune, effector_type or facility on undefined.
+	return { ...(await entriesUniversalLoad(event)), adminFields };
 };
