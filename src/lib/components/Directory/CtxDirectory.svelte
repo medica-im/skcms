@@ -54,6 +54,7 @@
 	import { directoryJsonLd } from '#lib/seo/directoryJsonLd.ts';
 	import { provideCardDisplay, type CardDisplay } from './cardDisplay.ts';
 	import { base } from '#lib/utils/base.ts';
+	import NoImageIndex from '#lib/seo/NoImageIndex.svelte';
 	import type {
 		Entry,
 		AddressFeature,
@@ -294,6 +295,7 @@
 	<link rel="canonical" href={canonicalUrl} />
 </svelte:head>
 
+<NoImageIndex />
 <LDTag schema={jsonLd} />
 
 <FullDirectory
